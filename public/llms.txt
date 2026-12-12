@@ -2,19 +2,16 @@
 
 > Diseño y desarrollo web de lo que una plantilla no resuelve: webs y experiencias 3D que cargan rápido en el móvil, que Google entiende y que puede usar cualquiera, también con teclado o lector de pantalla, y accesibilidad web (WCAG 2.2 AA, Ley 11/2023 y European Accessibility Act), que de paso deja la web lista para que los agentes de IA puedan usarla. Profesional independiente en España. Trabaja en castellano y en inglés.
 
-Contacto: contacto@jpiedra.com. Precios de accesibilidad (sin IVA): diagnóstico exprés 290 €, auditoría completa desde 1.200 €, remediación desde 1.800 €, conformidad continua 149 € o 349 € al mes.
+Contacto: contacto@jpiedra.com. Experiencias 3D: proyectos desde 1.500 €. Accesibilidad: diagnóstico exprés de 290 € + IVA para administraciones públicas y empresas; la auditoría completa, la corrección y el seguimiento se presupuestan después del diagnóstico.
 
 ## Especialidades
 
 - [Experiencias web 3D](https://jpiedra.com/experiencias-3d/): catálogos, visores de producto y salas inmersivas en el navegador, accesibles desde el primer día.
-- [Accesibilidad web](https://jpiedra.com/accesibilidad-web/): auditoría y corrección según WCAG 2.2 AA y la Ley 11/2023, con precios y preguntas frecuentes.
-
-## Dudas frecuentes
-
-- [Lo que me preguntan antes de empezar](https://jpiedra.com/clasica/#dudas): velocidad en el móvil, diseño adaptable, accesibilidad y ley, Google, precio y con quién hablas.
+- [Accesibilidad web](https://jpiedra.com/accesibilidad-web/): diagnóstico exprés en 48 horas laborables para administraciones públicas (RD 1112/2018) y empresas (Ley 11/2023), con preguntas frecuentes.
 
 ## Pruebas
 
+- [Villa Meridiana](https://luxuryvilla.jpiedra.com/es/): una casa de lujo sobre plano que se recorre en un día, del amanecer a la noche, con el sol en tiempo real. [Cómo está hecha](https://luxuryvilla.jpiedra.com/making-of/) (en inglés).
 - [Configurador de cocina en 3D](https://jpiedra.com/caso-configurador-cocina-3d/): una cocina abierta al comedor y al salón que se recorre en el navegador, con 74 acabados con precio, estilos, comparador a pantalla partida, día y noche, casa vacía y presupuesto en vivo. Vídeo, cómo está hecho (luz calculada en Blender, por capas) y rendimiento medido en el móvil. [Demo en vivo](https://3d.jpiedra.com/).
 - [Caso real de auditoría de accesibilidad](https://jpiedra.com/caso-auditoria-accesibilidad/): una gran web turística auditada a fondo, anonimizada.
 - [VETA](https://vetaatlas.com/): catálogo cerámico en WebGL 2 con estancia 3D. Cumple WCAG 2.2 AA; [ficha de accesibilidad](https://jpiedra.com/fichas-accesibilidad/veta/) con los 17 fallos que tenía, su arreglo y la comprobación.
@@ -33,5 +30,4 @@ Contacto: contacto@jpiedra.com. Precios de accesibilidad (sin IVA): diagnóstico
 
 ## Optional
 
-- [Versión clásica](https://jpiedra.com/clasica/) / [Classic version](https://jpiedra.com/en/classic/): la misma web sin WebGL / the same site without WebGL.
 - [Declaración de accesibilidad](https://jpiedra.com/accesibilidad/): grado de conformidad de jpiedra.com.

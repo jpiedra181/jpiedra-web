@@ -2,7 +2,7 @@ import type { Lang } from '../types';
 import { siteConfig, canonicalPath } from '../config/site';
 
 // Datos estructurados (schema.org) que comparten las páginas de servicio. La
-// persona se declara entera en la home (SurveyHome.astro) y aquí se enlaza por
+// persona se declara entera en la home (HomePage.astro) y aquí se enlaza por
 // su @id.
 const PERSON_ID = `${siteConfig.url}/#javier-piedra`;
 

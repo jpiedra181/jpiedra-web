@@ -4,13 +4,16 @@ import type { Lang } from "../../types"
 import { routesFor } from "../../config/site"
 import Button from "../ui/Button.astro"
 
-// Recorrido de la home (dic-2026, en construcción). Un escenario fijo (el
-// cielo, la maqueta 3D y su póster) y, encima, el texto de cada escena en HTML,
-// que es lo que leen Google y los lectores de pantalla. El 3D es decoración:
-// sin él, la página dice lo mismo.
+// Recorrido de la home (dic-2026), en src/components/pages/HomePage.astro. Un escenario fijo con una capa por escena
+// (la villa en 3D y los demás proyectos en vídeo que avanza con el scroll) y,
+// encima, el texto de cada escena en HTML, que es lo que leen Google y los
+// lectores de pantalla. Lo visual es decoración: sin ello, la página dice lo
+// mismo.
 //
-// Fase 1: portada y escena de la villa. Siguen la cocina, VETA, Inside the
-// Frame y el cierre.
+// Escenas: portada y villa (3D en tiempo real), cocina, superficies (VETA) y
+// galería (Inside the Frame, que da paso a la accesibilidad). Los vídeos son
+// grabaciones de cada demo publicada (public/home/).
+// Después, el cierre con los dos caminos.
 interface Props {
     lang: Lang
 }
@@ -25,17 +28,81 @@ const COPY = {
         subtitle: "Webs con experiencias 3D que tu cliente recorre desde el móvil, y webs que puede usar todo el mundo.",
         cta3d: "Experiencias 3D",
         ctaA11y: "Accesibilidad web",
-        hint: "Desliza para recorrer la villa",
-        villa: {
-            label: "01 · Vivienda sobre plano",
-            title: "Una casa que aún no existe, recorrida antes de construirla.",
-            text: "Villa Meridiana se visita en un día, del amanecer a la noche. Así se vende una vivienda antes de poner el primer ladrillo.",
-            open: "Recorrer la villa",
-            openUrl: "https://luxuryvilla.jpiedra.com/es/",
-            more: "Ver experiencias 3D",
-            newWindow: "se abre en una pestaña nueva",
+        hint: "Desliza para recorrer los proyectos",
+        newWindow: "se abre en una pestaña nueva",
+        scenes: [
+            {
+                id: "villa",
+                label: "01 · Vivienda sobre plano",
+                title: "Una casa que aún no existe, recorrida antes de construirla.",
+                text: "Villa Meridiana se visita en un día, del amanecer a la noche. Así se vende una vivienda antes de poner el primer ladrillo.",
+                open: "Recorrer la villa",
+                openUrl: "https://luxuryvilla.jpiedra.com/es/",
+                more: "Ver experiencias 3D",
+                moreUrl: routes.immersive,
+            },
+            {
+                id: "cocina",
+                label: "02 · Cocinas e interiorismo",
+                title: "Que el cliente elija sin tener que imaginar.",
+                text: "Ardela, un configurador de cocina: cada acabado se cambia con un clic y el presupuesto se actualiza al momento. Y dos versiones a pantalla partida para decidir.",
+                open: "Abrir el configurador",
+                openUrl: "https://3d.jpiedra.com/?lang=es",
+                more: "Ver experiencias 3D",
+                moreUrl: routes.immersive,
+                video: "/home/cocina.mp4",
+                poster: "/home/cocina-poster.jpg",
+            },
+            {
+                id: "superficies",
+                label: "03 · Materiales y producto",
+                title: "Que se note el tacto a través de la pantalla.",
+                text: "VETA, un atlas de 48 superficies: una luz que sigue al cursor distingue el pulido del mate y del estructurado. Se elige antes de pedir muestras.",
+                open: "Explorar VETA",
+                openUrl: "https://vetaatlas.com/",
+                more: "Ver experiencias 3D",
+                moreUrl: routes.immersive,
+                video: "/home/superficies.mp4",
+                poster: "/home/superficies-poster.jpg",
+            },
+            {
+                id: "galeria",
+                label: "04 · Museos y patrimonio",
+                title: "Y que pueda vivirlo cualquiera, también quien no ve.",
+                text: "Inside the Frame convierte cuatro cuadros en lugares donde estar. Se recorre con teclado y con lector de pantalla, y cumple WCAG 2.2 AA: accesible no quiere decir aburrida.",
+                open: "Entrar en la galería",
+                openUrl: "https://artgallery360.art/",
+                more: "Accesibilidad web",
+                moreUrl: routes.accessibility,
+                video: "/home/galeria.mp4",
+                poster: "/home/galeria-poster.jpg",
+            },
+        ],
+        close: {
+            eyebrow: "¿Por dónde empezamos?",
+            title: "Dos caminos. Elige el tuyo.",
+            paths: [
+                {
+                    name: "Experiencias 3D",
+                    text: "Viviendas, cocinas, materiales y salas que tu cliente recorre antes de comprar.",
+                    price: "Proyectos desde 1.500 €",
+                    cta: "Pide presupuesto",
+                    href: `${routes.immersive}#contact`,
+                },
+                {
+                    name: "Accesibilidad web",
+                    text: "Para administraciones y empresas: qué está roto en tu web y a quién deja fuera, en 48 horas laborables.",
+                    price: "Diagnóstico exprés · 290 € + IVA",
+                    cta: "Pide el diagnóstico",
+                    href: `${routes.accessibility}#contact`,
+                },
+            ],
+            facts: [
+                { value: "99–100", label: "de rendimiento en el móvil (Inside the Frame)" },
+                { value: "WCAG 2.2 AA", label: "VETA e Inside the Frame, auditados" },
+                { value: "24 h", label: "laborables para responderte" },
+            ],
         },
-        next: "Siguiente escena en construcción: la cocina, las superficies y la galería.",
     },
     en: {
         eyebrow: "Javier Piedra · Web design and development",
@@ -43,80 +110,217 @@ const COPY = {
         subtitle: "Websites with 3D experiences your customers walk through on their phone, and websites anyone can use.",
         cta3d: "3D experiences",
         ctaA11y: "Web accessibility",
-        hint: "Scroll to walk through the villa",
-        villa: {
-            label: "01 · Homes sold off-plan",
-            title: "A house that doesn’t exist yet, walked through before it’s built.",
-            text: "You visit Villa Meridiana in one day, from sunrise to night. That’s how a home sells before the first brick is laid.",
-            open: "Walk through the villa",
-            openUrl: "https://luxuryvilla.jpiedra.com/",
-            more: "See 3D experiences",
-            newWindow: "opens in a new tab",
+        hint: "Scroll through the projects",
+        newWindow: "opens in a new tab",
+        scenes: [
+            {
+                id: "villa",
+                label: "01 · Homes sold off-plan",
+                title: "A house that doesn’t exist yet, walked through before it’s built.",
+                text: "You visit Villa Meridiana in one day, from sunrise to night. That’s how a home sells before the first brick is laid.",
+                open: "Walk through the villa",
+                openUrl: "https://luxuryvilla.jpiedra.com/",
+                more: "See 3D experiences",
+                moreUrl: routes.immersive,
+            },
+            {
+                id: "cocina",
+                label: "02 · Kitchens and interiors",
+                title: "Let customers choose without having to imagine.",
+                text: "Ardela, a kitchen configurator: every finish changes with one click and the budget updates instantly. Plus two versions on a split screen to decide.",
+                open: "Open the configurator",
+                openUrl: "https://3d.jpiedra.com/?lang=en",
+                more: "See 3D experiences",
+                moreUrl: routes.immersive,
+                video: "/home/cocina.mp4",
+                poster: "/home/cocina-poster.jpg",
+            },
+            {
+                id: "superficies",
+                label: "03 · Materials and products",
+                title: "Let them feel the texture through the screen.",
+                text: "VETA, an atlas of 48 surfaces: a light that follows the cursor tells polished from matte and textured. Customers choose before ordering samples.",
+                open: "Explore VETA",
+                openUrl: "https://vetaatlas.com/",
+                more: "See 3D experiences",
+                moreUrl: routes.immersive,
+                video: "/home/superficies.mp4",
+                poster: "/home/superficies-poster.jpg",
+            },
+            {
+                id: "galeria",
+                label: "04 · Museums and heritage",
+                title: "And let anyone live it, including people who can’t see.",
+                text: "Inside the Frame turns four paintings into places to be. You can explore it with a keyboard and a screen reader, and it meets WCAG 2.2 AA: accessible doesn’t mean boring.",
+                open: "Enter the gallery",
+                openUrl: "https://artgallery360.art/",
+                more: "Web accessibility",
+                moreUrl: routes.accessibility,
+                video: "/home/galeria.mp4",
+                poster: "/home/galeria-poster.jpg",
+            },
+        ],
+        close: {
+            eyebrow: "Where do we start?",
+            title: "Two paths. Pick yours.",
+            paths: [
+                {
+                    name: "3D experiences",
+                    text: "Homes, kitchens, materials and rooms your customers walk through before they buy.",
+                    price: "Projects from €1,500",
+                    cta: "Get a quote",
+                    href: `${routes.immersive}#contact`,
+                },
+                {
+                    name: "Web accessibility",
+                    text: "For public bodies and companies: what’s broken on your website and who it leaves out, in 48 working hours.",
+                    price: "Express check · €290 + VAT",
+                    cta: "Request the check",
+                    href: `${routes.accessibility}#contact`,
+                },
+            ],
+            facts: [
+                { value: "99–100", label: "mobile performance (Inside the Frame)" },
+                { value: "WCAG 2.2 AA", label: "VETA and Inside the Frame, audited" },
+                { value: "24 h", label: "working hours to get back to you" },
+            ],
         },
-        next: "Next scene in progress: the kitchen, the surfaces and the gallery.",
     },
 }
 const copy = COPY[lang]
+const [villa, ...videoScenes] = copy.scenes
 ---
 
 <section class="journey" data-journey aria-labelledby="journey-title">
     <div class="journey-stage" data-journey-stage aria-hidden="true">
-        <img
-            class="journey-poster"
-            src="/home/villa-poster.webp"
-            srcset="/home/villa-poster-640.webp 640w, /home/villa-poster.webp 1280w"
-            sizes="100vw"
-            alt=""
-            fetchpriority="low"
-            decoding="async"
-        />
-        <canvas class="journey-canvas" data-journey-canvas></canvas>
+        <div class="journey-layer is-active" data-layer="villa">
+            <img
+                class="journey-poster"
+                src="/home/villa-poster.webp"
+                srcset="/home/villa-poster-640.webp 640w, /home/villa-poster.webp 1280w"
+                sizes="100vw"
+                alt=""
+                decoding="async"
+            />
+            <canvas class="journey-canvas" data-journey-canvas></canvas>
+        </div>
+        {
+            videoScenes.map((scene) => (
+                <div class="journey-layer" data-layer={scene.id}>
+                    <video
+                        class="journey-video"
+                        data-src={scene.video}
+                        poster={scene.poster}
+                        muted
+                        playsinline
+                        preload="none"
+                        disablepictureinpicture
+                        tabindex="-1"
+                    />
+                </div>
+            ))
+        }
         <div class="journey-shade"></div>
     </div>
 
     <div class="journey-steps">
-        <div class="journey-step journey-step--hook">
-            <div class="journey-copy">
-                <p class="journey-eyebrow">{copy.eyebrow}</p>
-                <h1 id="journey-title" class="journey-title">{copy.title}</h1>
-                <p class="journey-subtitle">{copy.subtitle}</p>
-                <div class="button-pair journey-ctas">
-                    <Button href={routes.immersive} variant="primary">
-                        {copy.cta3d}
-                        <span aria-hidden="true">→</span>
-                    </Button>
-                    <Button href={routes.accessibility} variant="outline">
-                        {copy.ctaA11y}
-                    </Button>
+        <div class="journey-chapter" data-chapter="villa">
+            <div class="journey-step journey-step--hook">
+                <div class="journey-copy">
+                    <p class="journey-eyebrow">{copy.eyebrow}</p>
+                    <h1 id="journey-title" class="journey-title">{copy.title}</h1>
+                    <p class="journey-subtitle">{copy.subtitle}</p>
+                    <div class="button-pair journey-ctas">
+                        <Button href={routes.immersive} variant="primary">
+                            {copy.cta3d}
+                            <span aria-hidden="true">→</span>
+                        </Button>
+                        <Button href={routes.accessibility} variant="outline">
+                            {copy.ctaA11y}
+                        </Button>
+                    </div>
+                    <p class="journey-hint" aria-hidden="true">
+                        <span class="journey-hint-line"></span>{copy.hint}
+                    </p>
                 </div>
-                <p class="journey-hint" aria-hidden="true">
-                    <span class="journey-hint-line"></span>{copy.hint}
-                </p>
+            </div>
+
+            <div class="journey-step journey-step--scene">
+                <div class="journey-copy">
+                    <p class="journey-label">{villa.label}</p>
+                    <h2 class="journey-scene-title">{villa.title}</h2>
+                    <p class="journey-text">{villa.text}</p>
+                    <div class="journey-links">
+                        <a class="journey-link journey-link--primary" href={villa.openUrl} target="_blank" rel="noopener">
+                            {villa.open}
+                            <span aria-hidden="true">↗</span>
+                            <span class="sr-only">({copy.newWindow})</span>
+                        </a>
+                        <a class="journey-link" href={villa.moreUrl}>
+                            {villa.more}
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="journey-step journey-step--scene">
-            <div class="journey-copy">
-                <p class="journey-label">{copy.villa.label}</p>
-                <h2 class="journey-scene-title">{copy.villa.title}</h2>
-                <p class="journey-text">{copy.villa.text}</p>
-                <div class="journey-links">
-                    <a class="journey-link journey-link--primary" href={copy.villa.openUrl} target="_blank" rel="noopener">
-                        {copy.villa.open}
-                        <span aria-hidden="true">↗</span>
-                        <span class="sr-only">({copy.villa.newWindow})</span>
-                    </a>
-                    <a class="journey-link" href={routes.immersive}>
-                        {copy.villa.more}
-                        <span aria-hidden="true">→</span>
-                    </a>
+        {
+            videoScenes.map((scene) => (
+                <div class="journey-chapter" data-chapter={scene.id}>
+                    <div class="journey-step journey-step--scene">
+                        <div class="journey-copy">
+                            <p class="journey-label">{scene.label}</p>
+                            <h2 class="journey-scene-title">{scene.title}</h2>
+                            <p class="journey-text">{scene.text}</p>
+                            <div class="journey-links">
+                                <a class="journey-link journey-link--primary" href={scene.openUrl} target="_blank" rel="noopener">
+                                    {scene.open}
+                                    <span aria-hidden="true">↗</span>
+                                    <span class="sr-only">({copy.newWindow})</span>
+                                </a>
+                                <a class="journey-link" href={scene.moreUrl}>
+                                    {scene.more}
+                                    <span aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+            ))
+        }
+    </div>
+</section>
 
-        <div class="journey-step journey-step--next">
-            <p class="journey-next">{copy.next}</p>
-        </div>
+<section id={lang === "en" ? "paths" : "caminos"} class="journey-close" aria-labelledby="journey-close-title">
+    <div class="journey-close-inner">
+        <p class="journey-eyebrow">{copy.close.eyebrow}</p>
+        <h2 id="journey-close-title" class="journey-close-title">{copy.close.title}</h2>
+        <ul role="list" class="journey-paths">
+            {
+                copy.close.paths.map((path) => (
+                    <li class="journey-path">
+                        <h3 class="journey-path-name">{path.name}</h3>
+                        <p class="journey-path-text">{path.text}</p>
+                        <p class="journey-path-price">{path.price}</p>
+                        <a class="journey-path-cta" href={path.href}>
+                            {path.cta}
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+        <dl class="journey-facts">
+            {
+                copy.close.facts.map((fact) => (
+                    <div>
+                        <dt>{fact.value}</dt>
+                        <dd>{fact.label}</dd>
+                    </div>
+                ))
+            }
+        </dl>
     </div>
 </section>
 
@@ -133,16 +337,36 @@ const copy = COPY[lang]
         background: linear-gradient(to bottom, var(--sky-top, #1b2333) 0%, var(--sky-horizon, #d6804e) 78%);
     }
 
+    .journey-layer {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.9s ease;
+    }
+
+    .journey-layer.is-active {
+        opacity: 1;
+    }
+
+    .journey-layer[data-layer]:not([data-layer="villa"]) {
+        background: var(--color-bg-primary);
+    }
+
     .journey-poster,
-    .journey-canvas {
+    .journey-canvas,
+    .journey-video {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
     }
 
-    .journey-poster {
+    .journey-poster,
+    .journey-video {
         object-fit: cover;
+    }
+
+    .journey-poster {
         transition: opacity 0.9s ease;
     }
 
@@ -159,12 +383,12 @@ const copy = COPY[lang]
         opacity: 0;
     }
 
-    /* Velo para que el texto se lea sobre cualquier hora del día. */
+    /* Velo para que el texto se lea sobre cualquier escena. */
     .journey-shade {
         position: absolute;
         inset: 0;
         background:
-            linear-gradient(90deg, rgb(11 15 20 / 0.82) 0%, rgb(11 15 20 / 0.45) 42%, transparent 68%),
+            linear-gradient(90deg, rgb(11 15 20 / 0.86) 0%, rgb(11 15 20 / 0.5) 42%, transparent 70%),
             linear-gradient(0deg, rgb(11 15 20 / 0.7) 0%, transparent 35%);
     }
 
@@ -187,11 +411,6 @@ const copy = COPY[lang]
         min-height: 170svh;
         align-items: flex-start;
         padding-top: 55svh;
-    }
-
-    .journey-step--next {
-        min-height: 60svh;
-        align-items: flex-end;
     }
 
     .journey-copy {
@@ -292,20 +511,124 @@ const copy = COPY[lang]
         text-decoration-color: currentColor;
     }
 
-    .journey-link:focus-visible {
+    .journey-link:focus-visible,
+    .journey-path-cta:focus-visible {
         outline: 2px solid #fff;
         outline-offset: 4px;
         border-radius: 2px;
     }
 
-    .journey-next {
+    /* Cierre: los dos caminos, sin escenario detrás. */
+    .journey-close {
+        position: relative;
+        z-index: 1;
+        padding: clamp(6rem, 14vw, 10rem) 1.5rem;
+        background: var(--color-bg-primary);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .journey-close-inner {
+        max-width: 80rem;
+        margin: 0 auto;
+    }
+
+    .journey-close-title {
+        margin-top: 1.25rem;
+        font-family: var(--font-heading);
+        font-size: clamp(2.5rem, 5.5vw, 4.75rem);
+        line-height: 1.04;
+        color: var(--color-text-primary);
+    }
+
+    .journey-paths {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 3.5rem;
+    }
+
+    .journey-path {
+        display: flex;
+        flex-direction: column;
+        gap: 0.875rem;
+        padding: clamp(1.75rem, 3.5vw, 2.75rem);
+        border: 1px solid var(--color-accent-line);
+        border-radius: 1.25rem;
+        background: var(--color-bg-surface);
+    }
+
+    .journey-path-name {
+        font-family: var(--font-heading);
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--color-text-primary);
+    }
+
+    .journey-path-text {
+        max-width: 28rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    .journey-path-price {
+        font-size: 0.9375rem;
+        color: var(--color-accent);
+    }
+
+    .journey-path-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        align-self: flex-start;
+        min-height: 44px;
+        margin-top: auto;
+        padding: 0.75rem 1.5rem;
+        border-radius: 999px;
+        background: var(--color-accent);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--color-bg-primary);
+        transition: background-color 0.2s ease;
+    }
+
+    .journey-path-cta:hover {
+        background: var(--color-accent-hover);
+    }
+
+    .journey-facts {
+        display: grid;
+        gap: 1.5rem;
+        margin-top: 4rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .journey-facts dt {
+        font-family: var(--font-heading);
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        line-height: 1;
+        color: var(--color-accent);
+    }
+
+    .journey-facts dd {
+        margin-top: 0.5rem;
         font-size: 0.875rem;
         color: var(--color-text-secondary);
     }
 
+    @media (min-width: 48rem) {
+        .journey-paths {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .journey-facts {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
     @media (max-width: 48rem) {
         .journey-shade {
-            background: linear-gradient(0deg, rgb(11 15 20 / 0.9) 0%, rgb(11 15 20 / 0.55) 45%, rgb(11 15 20 / 0.1) 75%);
+            background: linear-gradient(0deg, rgb(11 15 20 / 0.92) 0%, rgb(11 15 20 / 0.6) 45%, rgb(11 15 20 / 0.1) 75%);
         }
 
         .journey-step {
@@ -318,12 +641,21 @@ const copy = COPY[lang]
             padding-top: 0;
         }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        .journey-layer,
+        .journey-poster,
+        .journey-canvas {
+            transition: none;
+        }
+    }
 </style>
 
 <script>
     import { gsap } from "gsap"
     import { ScrollTrigger } from "gsap/ScrollTrigger"
     import { applySky, canRunScene, createVillaScene } from "../../scripts/journey/villa-scene"
+    import { createVideoScrubber } from "../../scripts/journey/video-scrub"
 
     gsap.registerPlugin(ScrollTrigger)
 
@@ -332,27 +664,77 @@ const copy = COPY[lang]
     const canvas = root?.querySelector<HTMLCanvasElement>("[data-journey-canvas]")
 
     if (root && stage && canvas) {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        const layers = new Map(
+            [...stage.querySelectorAll<HTMLElement>("[data-layer]")].map((layer) => [layer.dataset.layer!, layer]),
+        )
+        const chapters = [...root.querySelectorAll<HTMLElement>("[data-chapter]")]
+        const triggers: ScrollTrigger[] = []
         let scene: Awaited<ReturnType<typeof createVillaScene>> | undefined
 
-        applySky(stage, 0)
-        const trigger = ScrollTrigger.create({
-            trigger: root,
-            start: "top top",
-            end: "bottom bottom",
-            onUpdate: (self) => {
-                applySky(stage, self.progress)
-                scene?.setProgress(self.progress)
-            },
+        const activate = (id: string) => {
+            layers.forEach((layer, key) => layer.classList.toggle("is-active", key === id))
+        }
+
+        chapters.forEach((chapter) => {
+            const id = chapter.dataset.chapter!
+            const layer = layers.get(id)
+            const video = layer?.querySelector<HTMLVideoElement>("video")
+            const scrubber = video && !reduceMotion ? createVideoScrubber(video) : undefined
+
+            // La capa cambia cuando el capítulo ocupa la mitad de la pantalla.
+            triggers.push(
+                ScrollTrigger.create({
+                    trigger: chapter,
+                    start: "top 50%",
+                    end: "bottom 50%",
+                    onToggle: (self) => self.isActive && activate(id),
+                }),
+            )
+
+            if (id === "villa") {
+                applySky(stage, 0)
+                triggers.push(
+                    ScrollTrigger.create({
+                        trigger: chapter,
+                        start: "top top",
+                        end: "bottom bottom",
+                        onUpdate: (self) => {
+                            applySky(stage, self.progress)
+                            scene?.setProgress(self.progress)
+                        },
+                    }),
+                )
+                return
+            }
+
+            if (!scrubber) return
+            // El vídeo se pide cuando se acerca su capítulo, no antes.
+            triggers.push(
+                ScrollTrigger.create({
+                    trigger: chapter,
+                    start: "top 250%",
+                    once: true,
+                    onEnter: () => scrubber.load(),
+                }),
+                ScrollTrigger.create({
+                    trigger: chapter,
+                    start: "top bottom",
+                    end: "bottom top",
+                    onUpdate: (self) => scrubber.seek(self.progress),
+                }),
+            )
         })
 
         // El 3D llega cuando la página ya está pintada y el navegador libre: el
         // titular (HTML) es lo primero que se ve.
         if (canRunScene()) {
+            const villaTrigger = triggers[1]
             const start = () =>
                 createVillaScene(canvas, () => stage.classList.add("is-live"))
                     .then((handle) => {
                         scene = handle
-                        handle.setProgress(trigger.progress)
+                        handle.setProgress(villaTrigger.progress)
                     })
                     .catch(() => stage.classList.remove("is-live"))
             if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2000 })
@@ -362,7 +744,7 @@ const copy = COPY[lang]
         document.addEventListener(
             "astro:before-swap",
             () => {
-                trigger.kill()
+                triggers.forEach((trigger) => trigger.kill())
                 scene?.destroy()
             },
             { once: true },

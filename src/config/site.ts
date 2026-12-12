@@ -12,20 +12,17 @@ export const siteConfig = {
   defaultLang: 'es' as const,
 };
 
-// Rutas en español. La home es el levantamiento en 3D; la versión clásica
-// (mismo contenido sin WebGL) lleva los proyectos, "Sobre mí" y el contacto.
-// Cada especialidad tiene su propia landing. Todas con barra final, que es la
+// Rutas en español. La home es el recorrido por los proyectos y reparte a las
+// dos landings, que llevan cada una su formulario. Todas con barra final, que es la
 // URL canónica: sin ella, Netlify responde con una redirección 301 a cada clic.
 export const routes = {
   home: '/',
-  classic: '/clasica/',
   immersive: '/experiencias-3d/',
   accessibility: '/accesibilidad-web/',
   blog: '/blog/',
-  work: '/clasica/#proyectos',
-  about: '/clasica/#about',
-  questions: '/clasica/#dudas',
-  contact: '/clasica/#contact',
+  // «Hablemos» desde una página sin formulario: los dos caminos del final de
+  // la home. En las landings, el menú lo cambia por su propio formulario.
+  contact: '/#caminos',
   pricing: '/accesibilidad-web/#precios',
   caseStudy: '/caso-auditoria-accesibilidad/',
   configuratorCase: '/caso-configurador-cocina-3d/',
@@ -37,14 +34,10 @@ export type SiteRoutes = typeof routes;
 // española): en inglés enlaza a la versión española.
 export const routesEn: SiteRoutes = {
   home: '/en/',
-  classic: '/en/classic/',
   immersive: '/en/3d-experiences/',
   accessibility: '/en/web-accessibility/',
   blog: '/blog/',
-  work: '/en/classic/#proyectos',
-  about: '/en/classic/#about',
-  questions: '/en/classic/#questions',
-  contact: '/en/classic/#contact',
+  contact: '/en/#paths',
   pricing: '/en/web-accessibility/#pricing',
   caseStudy: '/en/accessibility-audit-case/',
   configuratorCase: '/en/3d-kitchen-configurator-case/',
@@ -69,7 +62,7 @@ export interface PagePair {
 
 export const pagePairs: PagePair[] = pagePairsData;
 
-// "/clasica/" y "/clasica" son la misma página.
+// "/blog/" y "/blog" son la misma página.
 export const normalizePath = (path: string) => (path.length > 1 ? path.replace(/\/+$/, '') : path);
 
 export function pairFor(path: string): PagePair | undefined {

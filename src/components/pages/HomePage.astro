@@ -1,0 +1,68 @@
+---
+import type { Lang } from "../../types"
+import BaseLayout from "../layout/BaseLayout.astro"
+import Journey from "../home/Journey.astro"
+import { siteConfig } from "../../config/site"
+import { ogImageFor } from "../../lib/seo-schema"
+
+// La home (dic-2026): un recorrido por los cuatro proyectos que impresiona y
+// reparte a cada visitante a su landing (Experiencias 3D o Accesibilidad web).
+// Sustituye a la home del mapa de la sierra y a la versión clásica.
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+
+const META = {
+    es: {
+        title: "Javier Piedra · Experiencias web 3D y accesibilidad web",
+        description:
+            "Webs con experiencias 3D que tu cliente recorre desde el móvil, y webs accesibles para administraciones y empresas. Cuatro proyectos en línea para probar.",
+    },
+    en: {
+        title: "Javier Piedra · 3D web experiences and web accessibility",
+        description:
+            "Websites with 3D experiences your customers walk through on their phone, and accessible websites for public bodies and companies. Four live projects to try.",
+    },
+}
+const meta = META[lang]
+
+// Datos estructurados de la marca: la persona y el sitio web.
+const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": `${siteConfig.url}/#javier-piedra`,
+            name: "Javier Piedra",
+            url: siteConfig.url,
+            email: siteConfig.email,
+            jobTitle: lang === "es" ? "Diseñador y desarrollador web" : "Web designer and developer",
+            knowsAbout:
+                lang === "es"
+                    ? ["Experiencias web 3D", "WebGL", "Accesibilidad web", "WCAG 2.2", "Ley 11/2023"]
+                    : ["3D web experiences", "WebGL", "Web accessibility", "WCAG 2.2", "European Accessibility Act"],
+            sameAs: [siteConfig.socials.linkedin, siteConfig.socials.github],
+        },
+        {
+            "@type": "WebSite",
+            "@id": `${siteConfig.url}/#website`,
+            name: "Javier Piedra",
+            url: siteConfig.url,
+            inLanguage: ["es", "en"],
+            publisher: { "@id": `${siteConfig.url}/#javier-piedra` },
+        },
+    ],
+}
+---
+
+<BaseLayout
+    lang={lang}
+    title={meta.title}
+    description={meta.description}
+    ogImage={ogImageFor("clasica", lang)}
+    structuredData={structuredData}
+>
+    <Journey lang={lang} />
+</BaseLayout>

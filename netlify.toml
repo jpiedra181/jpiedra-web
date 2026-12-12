@@ -5,9 +5,9 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Datos del terreno de la home (MDT, agua, pueblos): cambian muy rara vez.
+# Recursos de la home (maqueta 3D, vídeos y pósters): cambian muy rara vez.
 [[headers]]
-  for = "/levantamiento/*"
+  for = "/home/*"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 
@@ -73,4 +73,21 @@
 [[redirects]]
   from = "/te-aplica-ley-11-2023"
   to = "/accesibilidad-web/"
+  status = 301
+
+# Nueva home (dic-2026): el recorrido por los proyectos sustituye a la home del
+# mapa y a la versión clásica, que repetía su contenido sin WebGL.
+[[redirects]]
+  from = "/clasica"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/en/classic"
+  to = "/en/"
+  status = 301
+
+[[redirects]]
+  from = "/prototipo/recorrido"
+  to = "/"
   status = 301

@@ -10,7 +10,3 @@ export const penalaraMassif = heroMap as ContourMapData
 export const penalaraSummit = penalaraMap as ContourMapData
 export const sietePicosSummit = sietePicosMap as ContourMapData
 export const laGranjaToPenalara = granjaPenalaraProfile as ElevationProfileData
-
-// Rejilla de cotas del plano del hero (enteros de 16 bits, little-endian),
-// para leer la altitud bajo el cursor. Solo se descarga si hay ratón.
-export const penalaraHeightGridUrl = "/levantamiento/penalara-cotas.bin"
