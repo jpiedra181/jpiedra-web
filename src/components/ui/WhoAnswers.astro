@@ -45,11 +45,6 @@ const PORTRAIT_SIZE = 72
         <p class="who-name">{siteConfig.name}</p>
         <p class="who-role">{copy.role}</p>
         <p class="who-text">{copy.text}</p>
-        <a class="who-link" href={siteConfig.socials.linkedin} target="_blank" rel="noopener me">
-            {copy.linkedin}
-            <span aria-hidden="true">↗</span>
-            <span class="sr-only">({copy.newWindow})</span>
-        </a>
     </div>
 </div>
 
@@ -99,29 +94,5 @@ const PORTRAIT_SIZE = 72
         font-size: 0.9375rem;
         line-height: 1.6;
         color: var(--color-text-secondary);
-    }
-
-    .who-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        min-height: 44px;
-        margin-top: 0.25rem;
-        font-size: 0.9375rem;
-        font-weight: 500;
-        color: var(--color-text-primary);
-        text-decoration: underline;
-        text-decoration-color: rgb(232 200 114 / 0.5);
-        text-underline-offset: 0.35em;
-    }
-
-    .who-link:hover {
-        text-decoration-color: currentColor;
-    }
-
-    .who-link:focus-visible {
-        outline: 2px solid #fff;
-        outline-offset: 4px;
-        border-radius: 2px;
     }
 </style>
