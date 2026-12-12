@@ -22,7 +22,6 @@ Contacto: contacto@jpiedra.com. Precios de accesibilidad (sin IVA): diagnóstico
 
 ## Herramientas y contenido
 
-- [¿Te aplica la Ley 11/2023?](https://jpiedra.com/te-aplica-ley-11-2023/): autoevaluador de 7 preguntas sobre la obligación legal de accesibilidad en España.
 - [Blog](https://jpiedra.com/blog/): artículos sobre accesibilidad web y la Ley 11/2023.
 
 ## English

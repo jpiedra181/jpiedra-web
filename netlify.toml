@@ -66,3 +66,11 @@
   from = "/en/ai-agents"
   to = "/en/web-accessibility/#ai-agents"
   status = 301
+
+# El autoevaluador de la Ley 11/2023 se retira (dic-2026): la landing de
+# accesibilidad tiene un solo objetivo, el diagnóstico exprés. Quien llegue
+# por un enlace antiguo aterriza en ella.
+[[redirects]]
+  from = "/te-aplica-ley-11-2023"
+  to = "/accesibilidad-web/"
+  status = 301

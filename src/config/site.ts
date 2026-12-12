@@ -21,7 +21,6 @@ export const routes = {
   classic: '/clasica/',
   immersive: '/experiencias-3d/',
   accessibility: '/accesibilidad-web/',
-  law: '/te-aplica-ley-11-2023/',
   blog: '/blog/',
   work: '/clasica/#proyectos',
   about: '/clasica/#about',
@@ -34,14 +33,13 @@ export const routes = {
 
 export type SiteRoutes = typeof routes;
 
-// Las mismas páginas en inglés. El autoevaluador y el blog solo existen en
-// español (tratan la ley española): en inglés enlazan a la versión española.
+// Las mismas páginas en inglés. El blog solo existe en español (trata la ley
+// española): en inglés enlaza a la versión española.
 export const routesEn: SiteRoutes = {
   home: '/en/',
   classic: '/en/classic/',
   immersive: '/en/3d-experiences/',
   accessibility: '/en/web-accessibility/',
-  law: '/te-aplica-ley-11-2023/',
   blog: '/blog/',
   work: '/en/classic/#proyectos',
   about: '/en/classic/#about',

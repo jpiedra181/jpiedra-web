@@ -11,7 +11,7 @@
 //   cambio_idioma     clic en el selector ES/EN
 //   scroll_profundo   el visitante llega al 75 % de la página
 //   formulario_inicio / formulario_envio / formulario_error
-//   autoevaluador_*   cada fase del autoevaluador de la Ley 11/2023
+//   selector_sector   cambio entre administración y empresa (landing de accesibilidad)
 
 type EventData = Record<string, string | number | boolean>;
 

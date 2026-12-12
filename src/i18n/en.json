@@ -3,7 +3,6 @@
     "audit": "Audit",
     "blog": "Blog",
     "contact": "Let’s talk",
-    "law": "Does Law 11/2023 apply to you?",
     "services": "Services",
     "immersive": "3D experiences",
     "accessibility": "Accessibility"
@@ -972,26 +971,6 @@
           ]
         }
       }
-    },
-    "law": {
-      "label": "The law",
-      "title": "And if that’s not enough, there’s the law.",
-      "intro": "It shouldn’t be the first reason, but it isn’t optional either. Here’s what it says.",
-      "facts": [
-        {
-          "value": "Since 2025",
-          "label": "The European Accessibility Act has applied since 28 June 2025 to online shops, banking, transport and other consumer services in the EU. Microenterprises that only provide services are exempt."
-        },
-        {
-          "value": "€90,000",
-          "label": "Maximum fine in Spain for a serious infringement, which is what failing accessibility amounts to. If it’s repeated after a formal notice, it becomes very serious: up to €1,000,000. Each EU country sets its own penalties."
-        },
-        {
-          "value": "1 year",
-          "label": "In Spain, without access to public grants and subsidies after a serious infringement, on top of the fine."
-        }
-      ],
-      "sources": "Directive (EU) 2019/882. In Spain: Law 11/2023, article 30, which refers to Royal Legislative Decree 1/2013 (articles 81, 83 and 85)."
     },
     "caseStudy": {
       "eyebrow": "Real proof",

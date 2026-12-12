@@ -321,8 +321,7 @@ export function initRouteSteps(): void {
 }
 
 // Visualizaciones de datos de las landings: cifras que cuentan, la rejilla de
-// personas que se van en silencio, barras, el dial del autoevaluador y el
-// marcador del caso de estudio. En el HTML está siempre el estado final: sin
+// personas que se van en silencio, barras y el marcador del caso de estudio. En el HTML está siempre el estado final: sin
 // JavaScript o con movimiento reducido se ve tal cual.
 const COUNT_DURATION = 1.6;
 const DATA_VISUAL_START = 'top 80%';
@@ -371,12 +370,6 @@ export function initDataVisuals(): void {
 
     gsap.utils.toArray<HTMLElement>('[data-bar] > span').forEach((fill) => {
       gsap.from(fill, { scaleX: 0, duration: 1.4, ease: EASE_OUT, scrollTrigger: once(fill) });
-    });
-
-    gsap.utils.toArray<HTMLElement>('[data-dial]').forEach((dial) => {
-      gsap.timeline({ scrollTrigger: once(dial) })
-        .from(dial.querySelectorAll('.dial-segment'), { opacity: 0.1, duration: 0.45, stagger: 0.16, ease: 'power1.out' })
-        .from(dial.querySelector('.dial-center'), { opacity: 0, scale: 0.85, duration: 0.8, ease: EASE_OUT }, 0.2);
     });
 
     gsap.utils.toArray<HTMLElement>('[data-scores]').forEach((scores) => {

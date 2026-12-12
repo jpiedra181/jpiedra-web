@@ -2,7 +2,6 @@
   "nav": {
     "audit": "Auditoría",
     "blog": "Blog",
-    "law": "¿Te aplica la Ley 11/2023?",
     "services": "Servicios",
     "immersive": "Experiencias 3D",
     "accessibility": "Accesibilidad",
@@ -329,8 +328,7 @@
       "label": "Servicios",
       "blog": "Blog",
       "immersive": "Experiencias web 3D",
-      "accessibility": "Accesibilidad web",
-      "law": "¿Te aplica la Ley 11/2023?"
+      "accessibility": "Accesibilidad web"
     },
     "legal": {
       "label": "Legal",
@@ -893,9 +891,7 @@
         },
         {
           "question": "¿Me obliga la ley a que sea accesible?",
-          "answer": "Si eres un organismo público, sí: lo exige el RD 1112/2018. Si eres una empresa, depende de lo que vendas y de tu tamaño. Lo que yo te entrego cumple WCAG 2.2 AA en cualquier caso.",
-          "linkText": "Compruébalo en siete preguntas",
-          "linkHref": "/te-aplica-ley-11-2023/"
+          "answer": "Si eres un organismo público, sí: lo exige el RD 1112/2018. Si eres una empresa, depende de lo que vendas y de tu tamaño. Lo que yo te entrego cumple WCAG 2.2 AA en cualquier caso."
         },
         {
           "question": "¿Y si el 3D no me aporta nada?",
@@ -1029,35 +1025,6 @@
           ]
         }
       }
-    },
-    "law": {
-      "label": "La ley",
-      "title": "Y si con eso no basta, está la ley.",
-      "intro": "No debería ser el primer motivo, pero tampoco es opcional. Esto es lo que dice, con su artículo.",
-      "facts": [
-        {
-          "value": "Desde 2025",
-          "label": "La Ley 11/2023 se aplica desde el 28 de junio de 2025 a las webs de comercio electrónico, banca, transporte y otros servicios al consumidor. Las microempresas que solo prestan servicios quedan fuera."
-        },
-        {
-          "value": "90.000 €",
-          "label": "Multa máxima por una infracción grave, que es lo que supone incumplir la accesibilidad. Si se repite tras un requerimiento, pasa a muy grave: hasta 1.000.000 €."
-        },
-        {
-          "value": "1 año",
-          "label": "Sin poder optar a ayudas y subvenciones públicas tras una infracción grave, además de la multa."
-        }
-      ],
-      "sources": "Ley 11/2023, artículo 30, que remite al Real Decreto Legislativo 1/2013 (artículos 81, 83 y 85). Texto consolidado del BOE."
-    },
-    "autoevaluador": {
-      "eyebrow": "¿La Ley 11/2023 te afecta?",
-      "title": "Lo descubres en 2 minutos",
-      "text": "He montado un autoevaluador con las 7 preguntas exactas que determinan tu situación legal según la normativa verificada contra el BOE. Sin registro previo. En 2 minutos tienes dictamen claro y, si quieres, un PDF con el plan de acción detallado.",
-      "cta": "Hacer el autoevaluador",
-      "microcopy": "7 preguntas. Sin registro previo. El email solo te lo pido al final si quieres el PDF.",
-      "dialLabel": "7 preguntas",
-      "dialTime": "2 min"
     },
     "caseStudy": {
       "eyebrow": "Prueba real",
