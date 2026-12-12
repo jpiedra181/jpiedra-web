@@ -81,7 +81,7 @@ const MEDIA: Record<string, { video: string; poster: string; caption: string }> 
                             {item.title}
                         </h3>
                         <p class="text-sm font-medium text-accent mt-3">{item.audience}</p>
-                        <p class="text-base lg:text-lg text-text-secondary leading-relaxed mt-6">{item.description}</p>
+                        <p class="text-base lg:text-lg text-text-secondary leading-relaxed mt-6 max-w-[42rem]">{item.description}</p>
                     </li>
                 ))
             }
@@ -94,7 +94,10 @@ const MEDIA: Record<string, { video: string; poster: string; caption: string }> 
         position: relative;
         display: flex;
         flex-direction: column;
-        padding: 2rem;
+        padding: 1.5rem;
+        /* Hueco abajo para el número decorativo: sin él, en tarjetas
+           estrechas el «01» caía encima de las últimas líneas del texto. */
+        padding-bottom: 5.5rem;
         border: 1px solid var(--color-border);
         border-radius: 1rem;
         background: var(--color-bg-surface);
@@ -233,9 +236,15 @@ const MEDIA: Record<string, { video: string; poster: string; caption: string }> 
         }
     }
 
+    @media (min-width: 30rem) {
+        .usecase {
+            padding: 2rem 2rem 5.5rem;
+        }
+    }
+
     @media (min-width: 64rem) {
         .usecase {
-            padding: 3rem;
+            padding: 3rem 3rem 7.5rem;
         }
 
         .usecase-number {

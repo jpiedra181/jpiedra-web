@@ -210,7 +210,9 @@ const villaHost = new URL(villaUrl).host
 
     .ih-title {
         margin-top: 1.5rem;
-        font-size: clamp(3.25rem, 9.2vw, 9.5rem);
+        /* También según el alto: en un móvil en horizontal (844 × 390) el
+           titular llenaba la pantalla y dejaba los botones fuera. */
+        font-size: clamp(3.25rem, min(9.2vw, 16svh), 9.5rem);
         line-height: 0.95;
         letter-spacing: -0.02em;
     }

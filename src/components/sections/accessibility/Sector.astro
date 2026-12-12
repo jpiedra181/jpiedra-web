@@ -124,6 +124,17 @@ const DEFAULT_SECTOR = "empresa"
         display: none;
     }
 
+    /* En móviles estrechos «Administración pública» y «Empresa» no caben en
+       una fila: la píldora se partía en dos renglones desiguales. Una debajo
+       de otra, a todo lo ancho. */
+    @media (max-width: 29.99rem) {
+        .sector-tabs:not([hidden]) {
+            display: grid;
+            gap: 0.375rem;
+            border-radius: 1.75rem;
+        }
+    }
+
     .sector-tab {
         min-height: 44px;
         padding: 0.625rem 1.5rem;
@@ -253,7 +264,7 @@ const DEFAULT_SECTOR = "empresa"
 
     .sector-sources {
         margin-top: 2rem;
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         color: var(--color-text-secondary);
     }
 

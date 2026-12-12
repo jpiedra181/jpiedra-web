@@ -201,7 +201,7 @@ const total = String(SCENES.length).padStart(2, "0")
                                     <span class="sc-details-icon" aria-hidden="true" />
                                 </summary>
                                 <div class="sc-details-body">
-                                    <p class="text-text-secondary leading-relaxed">{study.description}</p>
+                                    <p class="text-text-secondary leading-relaxed max-w-[42rem]">{study.description}</p>
                                     <dl class="sc-facts sc-facts--more">
                                         {rest.map((fact) => (
                                             <div class="sc-fact">
@@ -436,7 +436,12 @@ const total = String(SCENES.length).padStart(2, "0")
         gap: 1rem 1.5rem;
     }
 
+    /* 44 px de alto como el resto de botones y enlaces sueltos: con 20 px
+       era fácil fallar el toque en el móvil. */
     .sc-secondary {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
         font-size: 0.875rem;
         color: var(--color-text-secondary);
         text-decoration: underline;

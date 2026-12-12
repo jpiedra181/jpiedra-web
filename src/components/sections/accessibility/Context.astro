@@ -106,7 +106,7 @@ const people = Array.from({ length: 100 }, (_, index) => TELLERS.has(index))
             }
         </ul>
 
-        <p data-reveal class="font-body text-xs lg:text-sm text-text-secondary mt-8 md:mt-10 max-w-[45rem]">
+        <p data-reveal class="font-body text-sm text-text-secondary mt-8 md:mt-10 max-w-2xl">
             {copy.sources}
         </p>
     </div>
@@ -190,6 +190,19 @@ const people = Array.from({ length: 100 }, (_, index) => TELLERS.has(index))
         line-height: 1;
         color: var(--color-accent);
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    /* Tres columnas en tableta (768-1023 px): con la cifra a 6vw, «4,32 M»
+       no cabía y la «M» bajaba a otra línea, descuadrando las tarjetas. */
+    @media (min-width: 48rem) and (max-width: 63.99rem) {
+        .stat {
+            padding: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.75rem;
+        }
     }
 
     .stat-description {

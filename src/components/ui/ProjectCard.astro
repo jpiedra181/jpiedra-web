@@ -85,7 +85,7 @@ const sheetNumber = index === undefined ? undefined : pad(index + 1)
                     src={image}
                     alt={imageAlt}
                     widths={[640, 960, 1280]}
-                    sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 100vw"
+                    sizes="(min-width: 120rem) 32vw, (min-width: 1280px) 600px, (min-width: 1024px) 45vw, 100vw"
                     class={imageClasses}
                     loading="lazy"
                 />
@@ -123,7 +123,7 @@ const sheetNumber = index === undefined ? undefined : pad(index + 1)
                 </p>
             )
         }
-        <p class="project-description text-text-secondary leading-relaxed mb-6">
+        <p class="project-description text-text-secondary leading-relaxed mb-6 max-w-[42rem]">
             {description}
         </p>
         {
@@ -170,7 +170,7 @@ const sheetNumber = index === undefined ? undefined : pad(index + 1)
                 <a
                     href={secondaryHref}
                     hreflang={secondaryHreflang}
-                    class="project-sheet-link mt-4 flex w-fit items-center gap-2 text-sm text-text-secondary hover:text-accent underline underline-offset-4 decoration-accent-line hover:decoration-accent transition-colors duration-200 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    class="project-sheet-link mt-2 flex w-fit min-h-11 items-center gap-2 text-sm text-text-secondary hover:text-accent underline underline-offset-4 decoration-accent-line hover:decoration-accent transition-colors duration-200 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                     {secondaryCta}
                     <span aria-hidden="true">→</span>

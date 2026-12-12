@@ -51,7 +51,9 @@ legalItems.push({
 
 <footer class="border-t border-border py-12">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <!-- Top: services + legal + socials -->
+        <!-- Top: services + legal + socials. En pantallas táctiles cada enlace
+             mide 44 px de alto (con texto de 20 px y 8 de separación era fácil
+             pulsar el de al lado); desde 1024 px, la lista compacta de siempre. -->
         <div
             class="flex flex-col md:flex-row md:items-start md:justify-between gap-10 md:gap-8"
         >
@@ -65,14 +67,14 @@ legalItems.push({
                 >
                     {t.footer.services.label}
                 </h2>
-                <ul class="flex flex-col gap-2">
+                <ul class="flex flex-col lg:gap-2">
                     {
                         servicesItems.map((item) => (
                             <li>
                                 <a
                                     href={item.href}
                                     hreflang={item.hreflang}
-                                    class="text-sm text-text-secondary hover:text-accent transition-colors duration-200"
+                                    class="inline-flex items-center min-h-11 lg:min-h-0 text-sm text-text-secondary hover:text-accent transition-colors duration-200"
                                 >
                                     {item.label}
                                 </a>
@@ -89,13 +91,13 @@ legalItems.push({
                 >
                     {t.footer.legal.label}
                 </h2>
-                <ul class="flex flex-col gap-2">
+                <ul class="flex flex-col lg:gap-2">
                     {
                         legalItems.map((item) => (
                             <li>
                                 <a
                                     href={item.href}
-                                    class="text-sm text-text-secondary hover:text-accent transition-colors duration-200"
+                                    class="inline-flex items-center min-h-11 lg:min-h-0 text-sm text-text-secondary hover:text-accent transition-colors duration-200"
                                 >
                                     {item.label}
                                 </a>

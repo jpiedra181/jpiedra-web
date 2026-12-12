@@ -448,6 +448,10 @@ const [villa, ...videoScenes] = copy.scenes
 
     .journey-copy {
         max-width: 38rem;
+        /* El fondo es una escena viva (3D o vídeo): el velo no garantiza el
+           contraste en todos los fotogramas, sobre todo con el sol detrás en
+           móviles en horizontal. Una sombra suave lo asegura. */
+        text-shadow: 0 1px 14px rgb(11 15 20 / 0.65);
     }
 
     .journey-eyebrow,
@@ -665,7 +669,9 @@ const [villa, ...videoScenes] = copy.scenes
 
     @media (max-width: 48rem) {
         .journey-shade {
-            background: linear-gradient(0deg, rgb(11 15 20 / 0.92) 0%, rgb(11 15 20 / 0.6) 45%, rgb(11 15 20 / 0.1) 75%);
+            /* En vertical el texto ocupa casi toda la altura: el titular
+               caía sobre el sol del render con apenas un 10 % de velo. */
+            background: linear-gradient(0deg, rgb(11 15 20 / 0.92) 0%, rgb(11 15 20 / 0.72) 50%, rgb(11 15 20 / 0.45) 100%);
         }
 
         .journey-step {

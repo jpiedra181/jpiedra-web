@@ -38,8 +38,8 @@ const POSTER_WIDTH = 1280
 const poster = await getImage({ src: media.poster, width: POSTER_WIDTH, format: "webp" })
 const posterForSearch = await getImage({ src: media.poster, width: POSTER_WIDTH, format: "jpg" })
 
-const FEATURE_IMAGE_WIDTHS = [480, 720, 960, 1280]
-const FEATURE_IMAGE_SIZES = "(min-width: 80rem) 37rem, (min-width: 48rem) calc(50vw - 4rem), calc(100vw - 3rem)"
+const FEATURE_IMAGE_WIDTHS = [480, 720, 960, 1280, 1600]
+const FEATURE_IMAGE_SIZES = "(min-width: 120rem) 31vw, (min-width: 80rem) 37rem, (min-width: 48rem) calc(50vw - 4rem), calc(100vw - 3rem)"
 
 const structuredData = [
     breadcrumbSchema([
@@ -218,7 +218,7 @@ const structuredData = [
                     ))
                 }
             </ul>
-            <p class="text-sm text-text-secondary mt-14">{c.features.pricesNote}</p>
+            <p class="text-sm text-text-secondary mt-14 max-w-2xl">{c.features.pricesNote}</p>
         </div>
     </section>
 
@@ -256,8 +256,8 @@ const structuredData = [
                     <Image
                         src={media.whiteLabel}
                         alt={c.brand.imageAlt}
-                        widths={[640, 960, 1280]}
-                        sizes="(min-width: 80rem) 42rem, (min-width: 64rem) 55vw, calc(100vw - 3rem)"
+                        widths={[640, 960, 1280, 1600]}
+                        sizes="(min-width: 120rem) 35vw, (min-width: 80rem) 42rem, (min-width: 64rem) 55vw, calc(100vw - 3rem)"
                         loading="lazy"
                         class="w-full h-auto"
                     />
@@ -374,7 +374,7 @@ const structuredData = [
                             src={lighthouseReport}
                             alt={c.data.imageAlt}
                             widths={[640, 960, 1280, 1600]}
-                            sizes="(min-width: 80rem) 44rem, (min-width: 64rem) 55vw, calc(100vw - 3rem)"
+                            sizes="(min-width: 120rem) 37vw, (min-width: 80rem) 44rem, (min-width: 64rem) 55vw, calc(100vw - 3rem)"
                             loading="lazy"
                             class="w-full h-auto"
                         />
@@ -382,7 +382,7 @@ const structuredData = [
                     <figcaption class="text-sm text-text-secondary mt-4">{c.data.imageCaption}</figcaption>
                 </figure>
             </div>
-            <p class="text-sm text-text-secondary mt-14 max-w-3xl">{c.data.note}</p>
+            <p class="text-sm text-text-secondary mt-14 max-w-2xl">{c.data.note}</p>
             <p class="text-sm text-text-muted mt-4 max-w-3xl">{c.credits}</p>
         </div>
     </section>
@@ -539,6 +539,21 @@ const structuredData = [
         border: 1px solid var(--color-border);
         border-radius: 1rem;
         background: var(--color-bg-surface);
+        /* Por si algún dato no cabe: que se desplace la tabla, no la página. */
+        overflow-x: auto;
+    }
+
+    /* En 320 px las tres columnas no cabían con 1,5rem de margen interior: la
+       de «Después» se salía de la tarjeta. */
+    @media (max-width: 29.99rem) {
+        .case-table-wrap {
+            padding: 1rem 0.75rem;
+        }
+
+        .case-table-wrap .case-table th,
+        .case-table-wrap .case-table td {
+            padding-inline: 0.375rem;
+        }
     }
 
     .case-table {

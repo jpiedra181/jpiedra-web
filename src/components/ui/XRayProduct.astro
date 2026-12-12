@@ -65,6 +65,10 @@ const { copy } = Astro.props
     .xray-stage {
         position: relative;
         aspect-ratio: 16 / 10.5;
+        /* Las filas de la ficha (XRayCard) tienen alto fijo: en columnas
+           estrechas (481-560 px y 1024-1100 px) la proporción daba menos alto
+           que la ficha y el botón de la cesta se salía por abajo. */
+        min-height: 20.5rem;
         --lens-x: 50%;
         --lens-y: 50%;
         --lens-r: 0px;
@@ -198,7 +202,7 @@ const { copy } = Astro.props
 
     .xray-caption {
         max-width: 38rem;
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         line-height: 1.6;
         color: var(--color-text-secondary);
     }

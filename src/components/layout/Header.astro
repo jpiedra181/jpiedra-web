@@ -54,7 +54,7 @@ const homeLabel = lang === "es" ? "Javier Piedra, inicio" : "Javier Piedra, home
                 navItems.map((item) => (
                     <a
                         href={item.href}
-                        class="text-sm text-text-secondary hover:text-accent transition-colors duration-200 tracking-wide uppercase"
+                        class="inline-flex items-center min-h-11 text-sm text-text-secondary hover:text-accent transition-colors duration-200 tracking-wide uppercase"
                     >
                         {item.label}
                     </a>
@@ -102,7 +102,7 @@ const homeLabel = lang === "es" ? "Javier Piedra, inicio" : "Javier Piedra, home
 <div
     id="mobile-menu"
     inert
-    class="fixed inset-0 z-[55] bg-bg-primary/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"
+    class="fixed inset-0 z-[55] bg-bg-primary/98 backdrop-blur-xl flex flex-col items-center justify-[safe_center] overflow-y-auto py-6 gap-8 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"
 >
     {
         navItems.map((item) => (

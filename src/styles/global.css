@@ -97,6 +97,20 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* Pantallas grandes (2K, 4K sin escalar, televisores): todo el sitio está
+   medido en rem, así que basta con crecer la letra base para que la
+   composición sea la misma que en 1920 px, en vez de una columna de 1280 px
+   con letra de 16 px perdida en el centro. Crece algo menos que la pantalla
+   (16 px a 1920, 20 a 2560, 28 a 3840): un monitor grande se mira de más
+   lejos, pero no tanto como para duplicarlo todo. max() respeta a quien ha
+   subido el tamaño de letra del navegador. Las media queries en rem siguen
+   midiendo con los 16 px iniciales, así que los cortes no se mueven. */
+@media (min-width: 120rem) {
+  html {
+    font-size: max(100%, 0.25rem + 0.625vw);
+  }
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--color-bg-primary);

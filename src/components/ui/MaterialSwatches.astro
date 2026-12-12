@@ -161,7 +161,7 @@ const restImages = await Promise.all(
     }
 
     .swatches-legend span {
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         line-height: 1.45;
         color: var(--color-text-secondary);
     }
@@ -219,8 +219,9 @@ const restImages = await Promise.all(
             aspect-ratio: 1 / 0.95;
         }
 
-        .swatches-legend span {
-            font-size: 0.75rem;
+        /* Tres columnas estrechas: menos separación antes que letra de 12 px. */
+        .swatches-legend {
+            gap: 0.75rem;
         }
     }
 </style>
