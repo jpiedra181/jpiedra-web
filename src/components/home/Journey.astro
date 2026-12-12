@@ -50,8 +50,10 @@ const COPY = {
                 openUrl: "https://3d.jpiedra.com/?lang=es",
                 more: "Ver experiencias 3D",
                 moreUrl: routes.immersive,
-                video: "/home/cocina.mp4",
-                poster: "/home/cocina-poster.jpg",
+                video: "/home/cocina-1080.mp4",
+                videoMobile: "/home/cocina-movil.mp4",
+                poster: "/home/cocina-1080.webp",
+                posterMobile: "/home/cocina-movil.webp",
             },
             {
                 id: "superficies",
@@ -62,8 +64,10 @@ const COPY = {
                 openUrl: "https://vetaatlas.com/",
                 more: "Ver experiencias 3D",
                 moreUrl: routes.immersive,
-                video: "/home/superficies.mp4",
-                poster: "/home/superficies-poster.jpg",
+                video: "/home/superficies-1080.mp4",
+                videoMobile: "/home/superficies-movil.mp4",
+                poster: "/home/superficies-1080.webp",
+                posterMobile: "/home/superficies-movil.webp",
             },
             {
                 id: "galeria",
@@ -74,8 +78,10 @@ const COPY = {
                 openUrl: "https://artgallery360.art/",
                 more: "Accesibilidad web",
                 moreUrl: routes.accessibility,
-                video: "/home/galeria.mp4",
-                poster: "/home/galeria-poster.jpg",
+                video: "/home/galeria-1080.mp4",
+                videoMobile: "/home/galeria-movil.mp4",
+                poster: "/home/galeria-1080.webp",
+                posterMobile: "/home/galeria-movil.webp",
             },
         ],
         close: {
@@ -132,8 +138,10 @@ const COPY = {
                 openUrl: "https://3d.jpiedra.com/?lang=en",
                 more: "See 3D experiences",
                 moreUrl: routes.immersive,
-                video: "/home/cocina.mp4",
-                poster: "/home/cocina-poster.jpg",
+                video: "/home/cocina-1080.mp4",
+                videoMobile: "/home/cocina-movil.mp4",
+                poster: "/home/cocina-1080.webp",
+                posterMobile: "/home/cocina-movil.webp",
             },
             {
                 id: "superficies",
@@ -144,8 +152,10 @@ const COPY = {
                 openUrl: "https://vetaatlas.com/",
                 more: "See 3D experiences",
                 moreUrl: routes.immersive,
-                video: "/home/superficies.mp4",
-                poster: "/home/superficies-poster.jpg",
+                video: "/home/superficies-1080.mp4",
+                videoMobile: "/home/superficies-movil.mp4",
+                poster: "/home/superficies-1080.webp",
+                posterMobile: "/home/superficies-movil.webp",
             },
             {
                 id: "galeria",
@@ -156,8 +166,10 @@ const COPY = {
                 openUrl: "https://artgallery360.art/",
                 more: "Web accessibility",
                 moreUrl: routes.accessibility,
-                video: "/home/galeria.mp4",
-                poster: "/home/galeria-poster.jpg",
+                video: "/home/galeria-1080.mp4",
+                videoMobile: "/home/galeria-movil.mp4",
+                poster: "/home/galeria-1080.webp",
+                posterMobile: "/home/galeria-movil.webp",
             },
         ],
         close: {
@@ -197,7 +209,7 @@ const [villa, ...videoScenes] = copy.scenes
             <img
                 class="journey-poster"
                 src="/home/villa-poster.webp"
-                srcset="/home/villa-poster-640.webp 640w, /home/villa-poster.webp 1280w"
+                srcset="/home/villa-poster-640.webp 640w, /home/villa-poster.webp 1280w, /home/villa-poster-1920.webp 1920w"
                 sizes="100vw"
                 alt=""
                 decoding="async"
@@ -207,10 +219,24 @@ const [villa, ...videoScenes] = copy.scenes
         {
             videoScenes.map((scene) => (
                 <div class="journey-layer" data-layer={scene.id}>
+                    {/* Pantallas verticales: un recorte vertical a 1080 px de alto en vez
+                        del vídeo apaisado, que ahí se vería ampliado y borroso. */}
+                    <picture>
+                        <source media="(max-aspect-ratio: 1/1)" srcset={scene.posterMobile} />
+                        <img
+                            class="journey-still"
+                            src={scene.poster}
+                            alt=""
+                            width="1920"
+                            height="1080"
+                            decoding="async"
+                            fetchpriority="low"
+                        />
+                    </picture>
                     <video
                         class="journey-video"
                         data-src={scene.video}
-                        poster={scene.poster}
+                        data-src-mobile={scene.videoMobile}
                         muted
                         playsinline
                         preload="none"
@@ -353,6 +379,7 @@ const [villa, ...videoScenes] = copy.scenes
     }
 
     .journey-poster,
+    .journey-still,
     .journey-canvas,
     .journey-video {
         position: absolute;
@@ -362,6 +389,7 @@ const [villa, ...videoScenes] = copy.scenes
     }
 
     .journey-poster,
+    .journey-still,
     .journey-video {
         object-fit: cover;
     }
