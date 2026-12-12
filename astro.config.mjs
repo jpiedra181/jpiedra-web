@@ -109,7 +109,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [sitemap({
-    filter: (page) => !page.includes('/404'),
+    filter: (page) => !page.includes('/404') && !page.includes('/prototipo/'),
     serialize(item) {
       const path = trimSlash(new URL(item.url).pathname);
       const pair = pagePairs.find(
