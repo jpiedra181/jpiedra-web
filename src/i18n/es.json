@@ -283,6 +283,12 @@
     "cta": "Hablemos",
     "available": "Disponible para nuevos proyectos",
     "note": "Te respondo en menos de 24 horas. Días laborables.",
+    "who": {
+      "role": "Diseño y desarrollo web · Experiencias 3D y accesibilidad",
+      "text": "Me escribes a mí y te contesto yo. Diseño y programo cada proyecto de principio a fin, y la accesibilidad la reviso a mano, con teclado y con lector de pantalla. Trabajo desde España, en castellano y en inglés.",
+      "linkedin": "Mi perfil en LinkedIn",
+      "newWindow": "se abre en una pestaña nueva"
+    },
     "privacyIntro": "Al enviar este mensaje aceptas la ",
     "privacyLinkText": "política de privacidad",
     "privacyOutro": ".",
@@ -545,7 +551,7 @@
           "facts": [
             {
               "value": "88–91",
-              "label": "en rendimiento de Lighthouse en el móvil, con la vivienda entera y su luz calculada en Blender. En escritorio, 97."
+              "label": "sobre 100 en la prueba de velocidad de Google en el móvil (Lighthouse), con la vivienda entera en 3D. En escritorio, 97."
             },
             {
               "value": "74",
@@ -579,8 +585,8 @@
               "label": "superficies también en un índice de texto, que es lo que ve quien no tiene 3D."
             },
             {
-              "value": "WCAG 2.2 AA",
-              "label": "17 fallos en la auditoría y 2 más después, todos corregidos y comprobados con NVDA."
+              "value": "19",
+              "label": "barreras de accesibilidad encontradas y corregidas hasta cumplir el estándar internacional (WCAG 2.2 AA). Comprobado con un lector de pantalla."
             }
           ]
         },
@@ -591,7 +597,7 @@
           "facts": [
             {
               "value": "99–100",
-              "label": "en rendimiento de Lighthouse en el móvil, en sus cinco páginas."
+              "label": "sobre 100 en la prueba de velocidad de Google en el móvil (Lighthouse), en sus cinco páginas."
             },
             {
               "value": "< 25 KB",
@@ -602,8 +608,8 @@
               "label": "páginas, el vestíbulo y una por sala, cada una con su título y su descripción para Google."
             },
             {
-              "value": "WCAG 2.2 AA",
-              "label": "9 fallos en la auditoría y 1 más después, todos corregidos y comprobados con NVDA."
+              "value": "10",
+              "label": "barreras de accesibilidad encontradas y corregidas hasta cumplir el estándar internacional (WCAG 2.2 AA). Comprobado con un lector de pantalla."
             }
           ]
         }
@@ -619,7 +625,7 @@
     "doubts": {
       "label": "Las pruebas",
       "lead": "Lenta, invisible para Google e imposible sin ratón. En mis proyectos publicados, medido:",
-      "bigStats": [{"value": "99–100", "label": "de rendimiento en el móvil, según Lighthouse. Que sea 3D no la hace lenta."}, {"value": "< 2,5 s", "label": "hasta ver el contenido principal, lo que Google considera bueno. Y todo está también en texto, con su propia página: Google lo encuentra."}, {"value": "WCAG 2.2 AA", "label": "Se usa con ratón, con el dedo, con teclado y con lector de pantalla. La auditoría está publicada."}],
+      "bigStats": [{"value": "99–100", "label": "sobre 100 en la prueba de velocidad de Google en el móvil (Lighthouse). Que sea 3D no la hace lenta."}, {"value": "< 2,5 s", "label": "hasta ver el contenido principal, lo que Google considera bueno. Y todo está también en texto, con su propia página: Google lo encuentra."}, {"value": "WCAG 2.2 AA", "label": "El estándar internacional de accesibilidad: se usa con ratón, con el dedo, con teclado y con lector de pantalla. La auditoría está publicada."}],
       "footnote": "Y nadie se queda fuera: si el móvil no puede con el 3D, la web enseña lo mismo sin él, y si tu sistema pide menos movimiento, se queda quieta. Cifras de Inside the Frame en un móvil, medidas el 10 de octubre de 2026.",
       "sheetVeta": "Ficha de accesibilidad de VETA",
       "sheetFrame": "Ficha de accesibilidad de Inside the Frame",
@@ -794,8 +800,8 @@
           "description": "Un catálogo que se recorre como un plano, con cada superficie a escala real en una estancia 3D. No se quitó nada para hacerlo accesible: la luz tiene su propio control, el 3D tiene su índice en texto y todo se usa con teclado y con lector de pantalla.",
           "facts": [
             {
-              "value": "17 + 2",
-              "label": "fallos, en la auditoría y después, todos corregidos y comprobados con NVDA."
+              "value": "19",
+              "label": "barreras encontradas en la auditoría, todas corregidas y comprobadas con un lector de pantalla."
             },
             {
               "value": "48",
@@ -809,12 +815,12 @@
           "description": "Cuatro cuadros de Hokusai, Hiroshige, Monet y Turner convertidos en lugares donde estar. Cada escena tiene su descripción escrita, el sonido es opcional, lo que se mueve se puede pausar y la vista se gira arrastrando, con el teclado o con botones.",
           "facts": [
             {
-              "value": "9 + 1",
-              "label": "fallos, en la auditoría y después, todos corregidos y comprobados con NVDA."
+              "value": "10",
+              "label": "barreras encontradas en la auditoría, todas corregidas y comprobadas con un lector de pantalla."
             },
             {
               "value": "99–100",
-              "label": "en rendimiento de Lighthouse en el móvil: accesible y rápida a la vez."
+              "label": "sobre 100 en la prueba de velocidad de Google en el móvil: accesible y rápida a la vez."
             }
           ]
         }

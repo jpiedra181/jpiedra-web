@@ -84,7 +84,7 @@ const es: AccessibilityOfferCopy = {
       'Te lo digo en 48 horas laborables: qué está roto, a quién deja fuera y por dónde empezar. Revisado a mano, con teclado y lector de pantalla.',
     cta: 'Pedir el diagnóstico',
     ctaSecondary: 'Qué incluye',
-    priceLine: '290 € + IVA · Respuesta en 48 horas laborables',
+    priceLine: '290 € + IVA · Informe en 48 horas laborables',
   },
   sector: {
     label: '¿Te obliga la ley?',
@@ -241,7 +241,7 @@ const en: AccessibilityOfferCopy = {
       "I'll tell you in 48 working hours: what's broken, who it leaves out and where to start. Checked by hand, with a keyboard and a screen reader.",
     cta: 'Request the check',
     ctaSecondary: "What's included",
-    priceLine: '€290 + VAT · Answer in 48 working hours',
+    priceLine: '€290 + VAT · Report in 48 working hours',
   },
   sector: {
     label: 'Does the law apply to you?',

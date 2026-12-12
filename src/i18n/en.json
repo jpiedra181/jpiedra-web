@@ -283,6 +283,12 @@
     "cta": "Let’s talk",
     "available": "Available for new projects",
     "note": "I get back to you in under 24 hours. Business days.",
+    "who": {
+      "role": "Web design and development · 3D experiences and accessibility",
+      "text": "You write to me and I answer. I design and build every project from start to finish, and I check accessibility by hand, with a keyboard and a screen reader. I work from Spain, in Spanish and English.",
+      "linkedin": "My LinkedIn profile",
+      "newWindow": "opens in a new tab"
+    },
     "privacyIntro": "By submitting this message you accept the ",
     "privacyLinkText": "privacy policy",
     "privacyOutro": ".",
@@ -518,7 +524,7 @@
           "facts": [
             {
               "value": "88–91",
-              "label": "for performance in Lighthouse on mobile, with the whole home and its lighting baked in Blender. On desktop, 97."
+              "label": "out of 100 in Google’s speed test on mobile (Lighthouse), with the whole home in 3D. On desktop, 97."
             },
             {
               "value": "74",
@@ -552,8 +558,8 @@
               "label": "surfaces also in a text index, which is what you see without 3D."
             },
             {
-              "value": "WCAG 2.2 AA",
-              "label": "17 issues in the audit and 2 more afterwards, all fixed and checked with NVDA."
+              "value": "19",
+              "label": "accessibility barriers found and fixed until it met the international standard (WCAG 2.2 AA). Checked with a screen reader."
             }
           ]
         },
@@ -564,7 +570,7 @@
           "facts": [
             {
               "value": "99–100",
-              "label": "for performance in Lighthouse on mobile, on all five pages."
+              "label": "out of 100 in Google’s speed test on mobile (Lighthouse), on all five pages."
             },
             {
               "value": "< 25 KB",
@@ -575,8 +581,8 @@
               "label": "pages, the entrance hall and one per room, each with its own title and description for Google."
             },
             {
-              "value": "WCAG 2.2 AA",
-              "label": "9 issues in the audit and 1 more afterwards, all fixed and checked with NVDA."
+              "value": "10",
+              "label": "accessibility barriers found and fixed until it met the international standard (WCAG 2.2 AA). Checked with a screen reader."
             }
           ]
         }
@@ -592,7 +598,7 @@
     "doubts": {
       "label": "The proof",
       "lead": "Slow, invisible to Google and impossible without a mouse. Measured on my live projects:",
-      "bigStats": [{"value": "99–100", "label": "performance on a phone, according to Lighthouse. Being 3D doesn’t make it slow."}, {"value": "< 2.5 s", "label": "until the main content shows, what Google rates as good. And everything is in text too, with its own page: Google finds it."}, {"value": "WCAG 2.2 AA", "label": "Usable with a mouse, a finger, a keyboard and a screen reader. The audit is published."}],
+      "bigStats": [{"value": "99–100", "label": "out of 100 in Google’s speed test on a phone (Lighthouse). Being 3D doesn’t make it slow."}, {"value": "< 2.5 s", "label": "until the main content shows, what Google rates as good. And everything is in text too, with its own page: Google finds it."}, {"value": "WCAG 2.2 AA", "label": "The international accessibility standard: usable with a mouse, a finger, a keyboard and a screen reader. The audit is published."}],
       "footnote": "And no one is left out: if the phone can’t handle 3D, the site shows the same without it, and if your system asks for less motion, it stays still. Figures for Inside the Frame on a phone, measured on 10 October 2026.",
       "sheetVeta": "VETA accessibility report",
       "sheetFrame": "Inside the Frame accessibility report",
@@ -705,8 +711,8 @@
           "description": "A catalogue you explore like a map, with each surface at real scale in a 3D room. Nothing was removed to make it accessible: the light has its own control, the 3D has a text index and everything works with a keyboard and a screen reader.",
           "facts": [
             {
-              "value": "17 + 2",
-              "label": "failures, in the audit and afterwards, all fixed and checked with NVDA."
+              "value": "19",
+              "label": "barriers found in the audit, all fixed and checked with a screen reader."
             },
             {
               "value": "48",
@@ -720,12 +726,12 @@
           "description": "Four paintings by Hokusai, Hiroshige, Monet and Turner turned into places to be. Every scene has a written description, sound is optional, anything that moves can be paused and the view turns by dragging, with the keyboard or with buttons.",
           "facts": [
             {
-              "value": "9 + 1",
-              "label": "failures, in the audit and afterwards, all fixed and checked with NVDA."
+              "value": "10",
+              "label": "barriers found in the audit, all fixed and checked with a screen reader."
             },
             {
               "value": "99–100",
-              "label": "Lighthouse performance on mobile: accessible and fast at once."
+              "label": "out of 100 in Google’s speed test on mobile: accessible and fast at once."
             }
           ]
         }

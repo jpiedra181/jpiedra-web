@@ -3,6 +3,7 @@
 import type { Lang } from "../../types"
 import { routesFor } from "../../config/site"
 import Button from "../ui/Button.astro"
+import WhoAnswers from "../ui/WhoAnswers.astro"
 
 // Recorrido de la home (dic-2026), en src/components/pages/HomePage.astro. Un escenario fijo con una capa por escena
 // (la villa en 3D y los demás proyectos en vídeo que avanza con el scroll) y,
@@ -12,7 +13,8 @@ import Button from "../ui/Button.astro"
 //
 // Escenas: portada y villa (3D en tiempo real), cocina, superficies (VETA) y
 // galería (Inside the Frame, que da paso a la accesibilidad). Los vídeos son
-// grabaciones de cada demo publicada (public/home/).
+// grabaciones de cada demo publicada (public/home/), recortadas para que no se
+// vea la interfaz de la demo: detrás del texto, sus botones parecían pulsables.
 // Después, el cierre con los dos caminos.
 interface Props {
     lang: Lang
@@ -25,7 +27,7 @@ const COPY = {
     es: {
         eyebrow: "Javier Piedra · Diseño y desarrollo web",
         title: "Hay cosas que una foto no puede vender.",
-        subtitle: "Webs con experiencias 3D que tu cliente recorre desde el móvil, y webs que puede usar todo el mundo.",
+        subtitle: "Webs con experiencias 3D que tu cliente recorre desde el móvil. Y webs que cumplen la ley de accesibilidad, para que las pueda usar todo el mundo.",
         cta3d: "Experiencias 3D",
         ctaA11y: "Accesibilidad web",
         hint: "Desliza para recorrer los proyectos",
@@ -73,7 +75,7 @@ const COPY = {
                 id: "galeria",
                 label: "04 · Museos y patrimonio",
                 title: "Y que pueda vivirlo cualquiera, también quien no ve.",
-                text: "Inside the Frame convierte cuatro cuadros en lugares donde estar. Se recorre con teclado y con lector de pantalla, y cumple WCAG 2.2 AA: accesible no quiere decir aburrida.",
+                text: "Inside the Frame convierte cuatro cuadros en lugares donde estar. Se recorre con teclado y con lector de pantalla, y cumple el estándar internacional de accesibilidad (WCAG 2.2 AA): accesible no quiere decir aburrida.",
                 open: "Entrar en la galería",
                 openUrl: "https://artgallery360.art/",
                 more: "Accesibilidad web",
@@ -97,15 +99,15 @@ const COPY = {
                 },
                 {
                     name: "Accesibilidad web",
-                    text: "Para administraciones y empresas: qué está roto en tu web y a quién deja fuera, en 48 horas laborables.",
+                    text: "¿Tu web cumple la ley? Para administraciones y empresas: qué está roto y a quién deja fuera, con el informe en 48 horas laborables.",
                     price: "Diagnóstico exprés · 290 € + IVA",
                     cta: "Pide el diagnóstico",
                     href: `${routes.accessibility}#contact`,
                 },
             ],
             facts: [
-                { value: "99–100", label: "de rendimiento en el móvil (Inside the Frame)" },
-                { value: "WCAG 2.2 AA", label: "VETA e Inside the Frame, auditados" },
+                { value: "< 2,5 s", label: "para ver lo principal en un móvil, aunque sea 3D (Inside the Frame)" },
+                { value: "WCAG 2.2 AA", label: "el estándar internacional de accesibilidad: lo cumplen VETA e Inside the Frame" },
                 { value: "24 h", label: "laborables para responderte" },
             ],
         },
@@ -113,7 +115,7 @@ const COPY = {
     en: {
         eyebrow: "Javier Piedra · Web design and development",
         title: "Some things a photo can’t sell.",
-        subtitle: "Websites with 3D experiences your customers walk through on their phone, and websites anyone can use.",
+        subtitle: "Websites with 3D experiences your customers walk through on their phone. And websites that meet accessibility law, so anyone can use them.",
         cta3d: "3D experiences",
         ctaA11y: "Web accessibility",
         hint: "Scroll through the projects",
@@ -161,7 +163,7 @@ const COPY = {
                 id: "galeria",
                 label: "04 · Museums and heritage",
                 title: "And let anyone live it, including people who can’t see.",
-                text: "Inside the Frame turns four paintings into places to be. You can explore it with a keyboard and a screen reader, and it meets WCAG 2.2 AA: accessible doesn’t mean boring.",
+                text: "Inside the Frame turns four paintings into places to be. You can explore it with a keyboard and a screen reader, and it meets the international accessibility standard (WCAG 2.2 AA): accessible doesn’t mean boring.",
                 open: "Enter the gallery",
                 openUrl: "https://artgallery360.art/",
                 more: "Web accessibility",
@@ -185,15 +187,15 @@ const COPY = {
                 },
                 {
                     name: "Web accessibility",
-                    text: "For public bodies and companies: what’s broken on your website and who it leaves out, in 48 working hours.",
+                    text: "Does your website meet the law? For public bodies and companies: what’s broken and who it leaves out, with the report in 48 working hours.",
                     price: "Express check · €290 + VAT",
                     cta: "Request the check",
                     href: `${routes.accessibility}#contact`,
                 },
             ],
             facts: [
-                { value: "99–100", label: "mobile performance (Inside the Frame)" },
-                { value: "WCAG 2.2 AA", label: "VETA and Inside the Frame, audited" },
+                { value: "< 2.5 s", label: "to show the main content on a phone, 3D and all (Inside the Frame)" },
+                { value: "WCAG 2.2 AA", label: "the international accessibility standard: VETA and Inside the Frame meet it" },
                 { value: "24 h", label: "working hours to get back to you" },
             ],
         },
@@ -337,6 +339,9 @@ const [villa, ...videoScenes] = copy.scenes
                 ))
             }
         </ul>
+        <div class="journey-who">
+            <WhoAnswers lang={lang} />
+        </div>
         <dl class="journey-facts">
             {
                 copy.close.facts.map((fact) => (
@@ -621,6 +626,10 @@ const [villa, ...videoScenes] = copy.scenes
 
     .journey-path-cta:hover {
         background: var(--color-accent-hover);
+    }
+
+    .journey-who {
+        margin-top: 3.5rem;
     }
 
     .journey-facts {

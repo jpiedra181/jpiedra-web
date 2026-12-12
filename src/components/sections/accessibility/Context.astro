@@ -3,7 +3,6 @@
 import type { Lang } from "../../../types"
 import { useTranslations } from "../../../i18n/utils"
 import SectionLabel from "../../ui/SectionLabel.astro"
-import XRayProduct from "../../ui/XRayProduct.astro"
 
 interface Props {
     lang: Lang
@@ -12,9 +11,9 @@ interface Props {
 const { lang } = Astro.props
 const copy = useTranslations(lang).context
 
-// El segundo argumento, después del «accesible no es aburrida» del hero: lo
-// que cuesta dejar fuera a quien quiere comprar, reservar o solo mirar. La
-// lupa enseña cómo suena una ficha corriente con lector de pantalla.
+// Lo que cuesta dejar fuera a quien quiere comprar, reservar o solo mirar. La
+// ficha con la lupa que lo ilustraba subió al hero (dic-2026): aquí quedan el
+// argumento y las cifras.
 
 // Cifras para la animación de cuenta (las mismas que el texto). El valor que
 // se ve está oculto a los lectores de pantalla: leen ariaLabel, que no cambia.
@@ -38,7 +37,7 @@ const people = Array.from({ length: 100 }, (_, index) => TELLERS.has(index))
 
 <section id="contexto" aria-labelledby="contexto-title" class="relative py-24 md:py-32 lg:py-40">
     <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
-        <div class="grid lg:grid-cols-2 gap-14 lg:gap-16 items-center">
+        <div>
             <div class="min-w-0">
                 <div data-wipe>
                     <SectionLabel text={copy.eyebrow} />
@@ -53,9 +52,6 @@ const people = Array.from({ length: 100 }, (_, index) => TELLERS.has(index))
                 <p data-reveal class="font-body text-[clamp(1rem,1.4vw,1.25rem)] leading-relaxed text-text-secondary mt-6 md:mt-8 max-w-[45rem]">
                     {copy.subtitle}
                 </p>
-            </div>
-            <div data-reveal class="min-w-0">
-                <XRayProduct copy={copy.xray} />
             </div>
         </div>
 
@@ -115,16 +111,6 @@ const people = Array.from({ length: 100 }, (_, index) => TELLERS.has(index))
         </p>
     </div>
 </section>
-
-<script>
-    import { initXRayLens } from "../../../scripts/xray-lens"
-
-    const figure = document.querySelector<HTMLElement>("[data-xray]")
-    if (figure) {
-        const destroy = initXRayLens(figure)
-        document.addEventListener("astro:before-swap", destroy, { once: true })
-    }
-</script>
 
 <style>
     .stat {

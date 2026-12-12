@@ -5,7 +5,7 @@ import { useTranslations } from "../../../i18n/utils"
 import { pricingId } from "../../../config/site"
 import { accessibilityOffer } from "../../../i18n/accessibility-offer"
 import Button from "../../ui/Button.astro"
-import AccessibleShowcase from "../../ui/AccessibleShowcase.astro"
+import XRayProduct from "../../ui/XRayProduct.astro"
 
 interface Props {
     lang: Lang
@@ -13,13 +13,15 @@ interface Props {
 
 const { lang } = Astro.props
 const copy = accessibilityOffer(lang).hero
-// El visual (VETA e Inside the Frame con su lector de pantalla) sigue en el JSON.
-const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
+// El visual es una ficha de producto corriente y lo que oye de ella un lector
+// de pantalla: quien llega preguntándose si su web cumple ve algo parecido a
+// su web, no una galería 3D (dic-2026). Las galerías siguen en «La prueba».
+const xray = useTranslations(lang).context.xray
 ---
 
 <!-- La pregunta que se hace el cliente y la oferta, arriba: el botón principal
      va directo al formulario y el secundario a lo que incluye el diagnóstico.
-     El visual demuestra que accesible no quiere decir aburrida. -->
+     El visual enseña qué falla en una web corriente. -->
 
 <section
     id="hero"
@@ -60,18 +62,18 @@ const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
             </div>
 
             <div class="a11y-hero-showcase">
-                <AccessibleShowcase copy={showcase} />
+                <XRayProduct copy={xray} />
             </div>
         </div>
     </div>
 </section>
 
 <script>
-    import { initTiltCards } from "../../../scripts/tilt-cards"
+    import { initXRayLens } from "../../../scripts/xray-lens"
 
-    const showcase = document.querySelector<HTMLElement>(".a11y-hero-showcase")
-    if (showcase) {
-        const destroy = initTiltCards(showcase)
+    const figure = document.querySelector<HTMLElement>(".a11y-hero-showcase [data-xray]")
+    if (figure) {
+        const destroy = initXRayLens(figure)
         document.addEventListener("astro:before-swap", destroy, { once: true })
     }
 </script>
@@ -81,7 +83,7 @@ const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
         isolation: isolate;
     }
 
-    /* Un halo cálido detrás de las dos webs. */
+    /* Un halo cálido detrás de la ficha. */
     .a11y-hero-glow {
         position: absolute;
         z-index: -1;
@@ -141,7 +143,7 @@ const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
             animation-delay: 0.9s;
         }
 
-        /* Las dos webs entran como pantallas que se encienden. */
+        /* La ficha entra como una pantalla que se enciende. */
         .a11y-hero-showcase {
             animation: a11y-place 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
         }
