@@ -489,7 +489,7 @@
     "work": {
       "label": "Projects",
       "title": "Don’t take my word for it. Try it.",
-      "intro": "Three live projects of my own and a real accessibility case. Open them on your phone and try the keyboard too."
+      "intro": "Four live projects of my own and a real accessibility case. Open them on your phone and try the keyboard too."
     },
     "about": {
       "profileTitle": "The road so far",
@@ -531,6 +531,18 @@
   },
   "portfolio": {
     "items": {
+      "luxuryVilla": {
+        "category": "3D walkthrough · Self-initiated concept",
+        "title": "Villa Meridiana, a house for sale",
+        "description": "For anyone selling a home that doesn’t exist yet. You walk through it in one day, from first sun to last lamp, room by room as you scroll. Drag the sun with your finger and the whole house relights.",
+        "tags": [
+          "Three.js",
+          "Lighting baked in Blender",
+          "Real-time sun"
+        ],
+        "imageAlt": "Villa Meridiana by day: the pool, the lawn and the house with its wood and glass pavilion.",
+        "cta": "Open the villa"
+      },
       "kitchenConfigurator": {
         "category": "3D configurator · Self-initiated concept",
         "title": "Ardela, a kitchen configurator",
@@ -595,12 +607,16 @@
     },
     "hero": {
       "label": "3D web experiences",
-      "titleStart": "3D that",
-      "titleHighlight": "won’t weigh",
-      "titleEnd": "your site down.",
-      "subtitle": "Fast on your customer’s phone, found by Google and usable by anyone. Not a promise, a measurement: Inside the Frame, a whole 3D room, scores 99–100 for performance on mobile.",
-      "ctaPrimary": "Tell me about your project",
-      "ctaSecondary": "See the proof",
+      "titleStart": "Let them",
+      "titleHighlight": "walk through it",
+      "titleEnd": "before they buy.",
+      "subtitle": "Homes, kitchens, materials and rooms your customers explore in 3D on their phone. Fast, found by Google and usable by anyone.",
+      "ctaPrimary": "Get a quote",
+      "ctaSecondary": "See the projects",
+    "priceLine": "Projects from €1,500 · Reply within 24 working hours",
+    "budgetLabel": "Approximate budget",
+    "budgetHint": "(optional)",
+    "budgetOptions": ["Under €1,500", "€1,500 – 3,000", "€3,000 – 6,000", "Over €6,000", "Not sure yet"],
       "swatches": {
         "caption": "The same stone in three finishes. Move the light and see how each one responds: that’s what a photo can’t show.",
         "lightLabel": "Light position",
@@ -651,11 +667,34 @@
     },
     "proof": {
       "label": "The projects",
-      "title": "Three live projects. Open them on your phone.",
-      "intro": "They aren’t client commissions: I built them to show what 3D can do for a business. All three are live and measured on a phone, and VETA and Inside the Frame are also audited for accessibility.",
+      "title": "Four live projects. Open them on your phone.",
+      "intro": "They aren’t client commissions: I built them to show what 3D can do for a business. All four are live and measured on a phone, and VETA and Inside the Frame are also audited for accessibility.",
       "note": "Performance measured with Lighthouse in mobile mode: VETA and Inside the Frame on 10 October 2026, the configurator on 15 November 2026.",
       "problemLabel": "The problem",
       "cases": {
+        "luxuryVilla": {
+          "category": "Homes · 3D walkthrough",
+          "problem": "“I can’t picture it from a floor plan.”",
+          "description": "A luxury house you visit in one day: from sunrise to night, room by room, as you scroll. Move the sun with your finger and the light of the whole house follows. Built for developers and agencies who sell before the first brick is laid.",
+          "facts": [
+            {
+              "value": "Any hour",
+              "label": "of the day, not eight renders: the sun is a real light you drag, and the whole house relights."
+            },
+            {
+              "value": "79",
+              "label": "sun positions calculated on the model itself. Each room shows how many hours of direct sun it gets."
+            },
+            {
+              "value": "9",
+              "label": "wood, stone and floor finishes that change with one gesture, without recalculating the light."
+            },
+            {
+              "value": "5.6 MB",
+              "label": "on a phone, from a 292 MB Blender file. The headline appears in under a second."
+            }
+          ]
+        },
         "kitchenConfigurator": {
           "category": "Interiors · 3D configurator",
           "problem": "“I just can’t picture it.”",
@@ -858,6 +897,10 @@
         {
           "title": "I build it and test it",
           "description": "I finish it and test it on phones, with a keyboard and with a screen reader, as in the VETA and Inside the Frame reports. You get it integrated into your site or as a page of its own."
+        },
+        {
+          "title": "I launch it and measure it",
+          "description": "I set it live on your site and measure how it is used: how many people come in, what they open and how many end up asking for information. So you know whether the investment works."
         }
       ]
     },
@@ -867,7 +910,7 @@
       "items": [
         {
           "question": "How much does it cost?",
-          "answer": "It depends on what has to be shown: a viewer for one product isn't the same as a catalogue of two hundred finishes or a room with sound. That's why there's no price list: after a call I send you a fixed quote, with price and timeline."
+          "answer": "Projects start at €1,500. The final price depends on what has to be shown: a viewer for one product isn't the same as a whole home you can walk through. After a call I send you a fixed quote, with price and timeline."
         },
         {
           "question": "How long does it take?",
@@ -899,7 +942,7 @@
     },
     "contact": {
       "title": "What do you want to show?",
-      "subtitle": "Tell me what you sell or what you want to show, and to whom. I’ll tell you whether 3D makes sense for you or whether you don’t need it. No strings attached, no PowerPoints, no smoke."
+      "subtitle": "Tell me what you sell and to whom. I’ll tell you whether 3D makes sense for you and, if it does, send you a fixed quote. Projects from €1,500."
     }
   },
   "accessibilityLanding": {

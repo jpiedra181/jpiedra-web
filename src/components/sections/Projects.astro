@@ -45,7 +45,12 @@ const secondaryLinkFor = (slug: ProjectSlug) => {
         }
     }
     if (project.casePage) {
-        return { href: project.casePage(lang), cta: t.projectSheet.casePage, hreflang: undefined }
+        const caseLang = project.casePageLang
+        return {
+            href: project.casePage(lang),
+            cta: t.projectSheet.casePage,
+            hreflang: caseLang && caseLang !== lang ? caseLang : undefined,
+        }
     }
     return undefined
 }

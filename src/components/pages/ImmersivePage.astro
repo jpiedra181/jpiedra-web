@@ -42,24 +42,24 @@ const structuredData = [
     ogImage={ogImageFor("experiencias-3d", lang)}
     structuredData={structuredData}
 >
-    <!-- Carta de ventas que abre por el miedo al 3D (que pese, que vaya lenta,
-         que Google no lo vea) y lo desmonta con lo medido; después, los
-         proyectos de donde salen las medidas, para quién es, cómo trabajo y lo
-         práctico antes de pedir presupuesto. -->
+    <!-- Pensada para quien llega desde Instagram con el móvil (dic-2026):
+         la promesa y el botón de presupuesto arriba, para quién es, los
+         proyectos para probar, por qué conmigo (las dudas del 3D, con su
+         medida), cómo trabajamos, lo práctico y el formulario. -->
     <Hero lang={lang} />
-    <Doubts lang={lang} />
+    <Problem lang={lang} />
     <Projects
         lang={lang}
         id="proyectos"
         label={copy.proof.label}
         title={copy.proof.title}
         intro={copy.proof.intro}
-        slugs={["kitchenConfigurator", "veta", "insideTheFrame"]}
+        slugs={["luxuryVilla", "kitchenConfigurator", "veta", "insideTheFrame"]}
         cases={copy.proof.cases}
         problemLabel={copy.proof.problemLabel}
         note={copy.proof.note}
     />
-    <Problem lang={lang} />
+    <Doubts lang={lang} />
     <Process lang={lang} />
     <Faq id="lo-practico" copy={copy.faq} />
     <Contact
@@ -67,6 +67,11 @@ const structuredData = [
         title={copy.contact.title}
         subtitle={copy.contact.subtitle}
         summit="penalara"
+        budget={{
+            label: copy.hero.budgetLabel,
+            hint: copy.hero.budgetHint,
+            options: copy.hero.budgetOptions,
+        }}
     />
 </BaseLayout>
 

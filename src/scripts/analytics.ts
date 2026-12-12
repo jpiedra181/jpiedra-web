@@ -30,7 +30,9 @@ const SERVICE_PATHS: Array<[RegExp, Service]> = [
 
 const PROJECT_HOSTS: Record<string, string> = {
   'artgallery360.art': 'inside-the-frame',
-  '3d.jpiedra.com': 'demo-3d',
+  'vetaatlas.com': 'veta',
+  'luxuryvilla.jpiedra.com': 'luxury-villa',
+  '3d.jpiedra.com': 'configurador-cocina',
 };
 
 const DIRECT_CONTACT = /^(mailto:|tel:|https?:\/\/(wa\.me|api\.whatsapp\.com)\/)/i;
@@ -143,8 +145,7 @@ function linkLabel(link: HTMLAnchorElement): string {
 
 function projectFromLink(url: URL): string | null {
   if (PROJECT_HOSTS[url.hostname]) {
-    const path = url.pathname.split('/').filter(Boolean)[0];
-    return url.hostname === '3d.jpiedra.com' && path ? path : PROJECT_HOSTS[url.hostname];
+    return PROJECT_HOSTS[url.hostname];
   }
   return null;
 }

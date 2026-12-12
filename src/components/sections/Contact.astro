@@ -15,9 +15,12 @@ interface Props {
     // página (Peñalara en la clásica y en 3D, Siete Picos en accesibilidad)
     // al lado del formulario.
     summit?: "penalara" | "sietePicos"
+    // Presupuesto orientativo (landing de 3D). En el resto de páginas el campo
+    // existe oculto y vacío: Netlify Forms necesita los mismos campos siempre.
+    budget?: { label: string; hint: string; options: string[] }
 }
 
-const { lang } = Astro.props
+const { lang, budget } = Astro.props
 const t = useTranslations(lang)
 const title = Astro.props.title ?? t.contact.title
 const subtitle = Astro.props.subtitle ?? t.contact.subtitle
@@ -115,6 +118,7 @@ const privacyHref =
             <input type="hidden" name="form-name" value="contacto" />
             <input type="hidden" name="servicio" value="" />
             <input type="hidden" name="sector" value="" />
+            {!budget && <input type="hidden" name="presupuesto" value="" />}
             <input type="hidden" name="pagina" value="" />
             <input type="hidden" name="idioma" value={lang} />
             <input type="hidden" name="canal" value="" />
@@ -233,6 +237,27 @@ const privacyHref =
                 </p>
             </div>
 
+            {
+                budget && (
+                    <div class="flex flex-col gap-3">
+                        <label for="contact-budget" class="font-body text-sm font-medium text-text-primary">
+                            <span>{budget.label}</span>
+                            <span class="text-text-muted text-xs font-normal ml-2">{budget.hint}</span>
+                        </label>
+                        <select
+                            id="contact-budget"
+                            name="presupuesto"
+                            class="contact-budget w-full bg-transparent border-0 border-b-2 border-accent/55 px-0 py-3 text-base font-body text-text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white focus-visible:border-accent transition-colors duration-200"
+                        >
+                            <option value="">—</option>
+                            {budget.options.map((option) => (
+                                <option value={option}>{option}</option>
+                            ))}
+                        </select>
+                    </div>
+                )
+            }
+
             <!-- Honeypot (anti-spam, invisible to humans, present for bots) -->
             <div
                 aria-hidden="true"
@@ -340,6 +365,18 @@ const privacyHref =
 </section>
 
 <style>
+    /* Desplegable en tema oscuro: sin esto, algunas plataformas pintan la
+       lista de opciones en blanco con el texto claro de la web. */
+    .contact-budget {
+        color-scheme: dark;
+        cursor: pointer;
+    }
+
+    .contact-budget option {
+        background: var(--color-bg-primary);
+        color: var(--color-text-primary);
+    }
+
     .contact-summit {
         display: none;
     }
@@ -629,11 +666,13 @@ const privacyHref =
             clearAllErrors()
             outcome = "success"
             const sector = (form.elements.namedItem("sector") as HTMLInputElement | null)?.value
+            const presupuesto = (form.elements.namedItem("presupuesto") as HTMLInputElement | null)?.value
             track("formulario_envio", {
                 formulario: "contacto",
                 canal: attribution.canal,
                 campana: attribution.campana,
                 ...(sector ? { sector } : {}),
+                ...(presupuesto ? { presupuesto } : {}),
             })
         } catch (err) {
             console.error("Form error:", err)

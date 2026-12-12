@@ -55,10 +55,11 @@ const copy = useTranslations(lang).immersive.hero
                         {copy.ctaPrimary}
                         <span aria-hidden="true">→</span>
                     </Button>
-                    <Button href="#pruebas" variant="outline">
+                    <Button href="#proyectos" variant="outline">
                         {copy.ctaSecondary}
                     </Button>
                 </div>
+                <p class="immersive-hero-price text-sm text-text-secondary -mt-2">{copy.priceLine}</p>
             </div>
 
             <div class="immersive-hero-swatches">
@@ -114,7 +115,8 @@ const copy = useTranslations(lang).immersive.hero
 
     @media (prefers-reduced-motion: no-preference) {
         .immersive-hero-badge,
-        .immersive-hero-cta {
+        .immersive-hero-cta,
+        .immersive-hero-price {
             animation: immersive-fade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
 
@@ -149,6 +151,10 @@ const copy = useTranslations(lang).immersive.hero
 
         .immersive-hero-cta {
             animation-delay: 0.3s;
+        }
+
+        .immersive-hero-price {
+            animation-delay: 0.38s;
         }
 
         /* Las piezas suben como una muestra que se coloca en la mesa. */

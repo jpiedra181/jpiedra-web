@@ -552,7 +552,7 @@
     "work": {
       "label": "Proyectos",
       "title": "No te lo cuento. Pruébalo.",
-      "intro": "Tres proyectos propios en vivo y un caso real de accesibilidad. Ábrelos en el móvil y prueba también con el teclado."
+      "intro": "Cuatro proyectos propios en vivo y un caso real de accesibilidad. Ábrelos en el móvil y prueba también con el teclado."
     },
     "about": {
       "profileTitle": "El camino hasta aquí",
@@ -599,12 +599,16 @@
     },
     "hero": {
       "label": "Experiencias web 3D",
-      "titleStart": "3D que",
-      "titleHighlight": "no pesa",
-      "titleEnd": "en tu web.",
-      "subtitle": "Que cargue rápido en el móvil de tu cliente, que Google lo encuentre y que lo pueda usar cualquiera. No es una promesa, es una medida: Inside the Frame, una sala 3D entera, saca 99–100 de rendimiento en el móvil.",
-      "ctaPrimary": "Cuéntame tu proyecto",
-      "ctaSecondary": "Ver las pruebas",
+      "titleStart": "Que lo recorran",
+      "titleHighlight": "antes",
+      "titleEnd": "de comprarlo.",
+      "subtitle": "Viviendas, cocinas, materiales y salas que tu cliente explora en 3D desde el móvil. Rápido, que Google lo encuentre y que lo pueda usar cualquiera.",
+      "ctaPrimary": "Pide presupuesto",
+      "ctaSecondary": "Ver proyectos",
+    "priceLine": "Proyectos desde 1.500 € · Te respondo en 24 horas laborables",
+    "budgetLabel": "Presupuesto orientativo",
+    "budgetHint": "(opcional)",
+    "budgetOptions": ["Menos de 1.500 €", "1.500 – 3.000 €", "3.000 – 6.000 €", "Más de 6.000 €", "Aún no lo sé"],
       "swatches": {
         "caption": "La misma piedra con tres acabados. Mueve la luz y mira cómo responde cada uno: eso es lo que una foto no puede enseñar.",
         "lightLabel": "Posición de la luz",
@@ -655,11 +659,34 @@
     },
     "proof": {
       "label": "Los proyectos",
-      "title": "Tres proyectos en línea. Ábrelos en tu móvil.",
-      "intro": "No son encargos de clientes: los hice para demostrar lo que el 3D puede hacer por un negocio. Los tres están publicados y medidos en el móvil, y VETA e Inside the Frame, además, auditados en accesibilidad.",
+      "title": "Cuatro proyectos en línea. Ábrelos en tu móvil.",
+      "intro": "No son encargos de clientes: los hice para demostrar lo que el 3D puede hacer por un negocio. Los cuatro están publicados y medidos en el móvil, y VETA e Inside the Frame, además, auditados en accesibilidad.",
       "note": "Rendimiento medido con Lighthouse en modo móvil: VETA e Inside the Frame, el 10 de octubre de 2026; el configurador, el 15 de noviembre de 2026.",
       "problemLabel": "El problema",
       "cases": {
+        "luxuryVilla": {
+          "category": "Vivienda · Recorrido 3D",
+          "problem": "«Sobre plano no me la imagino.»",
+          "description": "Una casa de lujo que se visita en un día: del amanecer a la noche, estancia a estancia, con el scroll. El sol se mueve con el dedo y la luz de toda la casa cambia con él. Pensado para promotoras e inmobiliarias que venden antes de poner el primer ladrillo.",
+          "facts": [
+            {
+              "value": "Cualquier hora",
+              "label": "del día, no ocho renders: el sol es una luz real que se arrastra y la casa entera se vuelve a iluminar."
+            },
+            {
+              "value": "79",
+              "label": "posiciones del sol calculadas sobre el propio modelo. Cada estancia dice cuántas horas de sol directo recibe."
+            },
+            {
+              "value": "9",
+              "label": "acabados de madera, piedra y suelo que se cambian con un gesto, sin volver a calcular la luz."
+            },
+            {
+              "value": "5,6 MB",
+              "label": "en el móvil, de un archivo de Blender de 292 MB. El titular aparece en menos de un segundo."
+            }
+          ]
+        },
         "kitchenConfigurator": {
           "category": "Interiorismo · Configurador 3D",
           "problem": "«Es que no me lo imagino.»",
@@ -862,6 +889,10 @@
         {
           "title": "Lo construyo y lo pruebo",
           "description": "Lo termino y lo pruebo en móvil, con teclado y con lector de pantalla, como en las fichas de VETA e Inside the Frame. Te lo entrego integrado en tu web o como página propia."
+        },
+        {
+          "title": "Lo publico y lo mido",
+          "description": "Lo dejo funcionando en tu web y mido cómo se usa: cuánta gente entra, qué abre y cuántos acaban pidiendo información. Así sabes si la inversión funciona."
         }
       ]
     },
@@ -871,7 +902,7 @@
       "items": [
         {
           "question": "¿Cuánto cuesta?",
-          "answer": "Depende de lo que haya que enseñar: no es lo mismo un visor para un producto que un catálogo de doscientos acabados o una sala con sonido. Por eso no hay tarifa: después de una llamada te paso un presupuesto cerrado, con precio y plazo."
+          "answer": "Los proyectos empiezan en 1.500 €. El precio final depende de lo que haya que enseñar: no es lo mismo un visor para un producto que una vivienda entera que se recorre por dentro. Después de una llamada te paso un presupuesto cerrado, con precio y plazo."
         },
         {
           "question": "¿Cuánto tarda?",
@@ -901,11 +932,23 @@
     },
     "contact": {
       "title": "¿Qué quieres enseñar?",
-      "subtitle": "Cuéntame qué vendes o qué quieres mostrar, y a quién. Te digo si el 3D tiene sentido para ti o si te sobra. Sin compromiso, sin PowerPoints, sin humo."
+      "subtitle": "Cuéntame qué vendes y a quién. Te digo si el 3D tiene sentido para ti y, si lo tiene, te paso un presupuesto cerrado. Proyectos desde 1.500 €."
     }
   },
   "portfolio": {
     "items": {
+      "luxuryVilla": {
+        "category": "Recorrido 3D · Concepto propio",
+        "title": "Villa Meridiana, una casa en venta",
+        "description": "Para quien vende una vivienda que todavía no existe. Se recorre en un día, del amanecer a la última lámpara, estancia a estancia con el scroll. El sol se arrastra con el dedo y la casa entera cambia de luz.",
+        "tags": [
+          "Three.js",
+          "Luz calculada en Blender",
+          "Sol en tiempo real"
+        ],
+        "imageAlt": "Villa Meridiana de día: la piscina, el césped y la casa con su pabellón de madera y cristal.",
+        "cta": "Abrir la villa"
+      },
       "kitchenConfigurator": {
         "category": "Configurador 3D · Concepto propio",
         "title": "Ardela, configurador de cocina",

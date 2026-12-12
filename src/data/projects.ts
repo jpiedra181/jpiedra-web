@@ -6,8 +6,9 @@ import insideTheFrameImage from "../assets/projects/inside-the-frame.jpg"
 import auditReportImage from "../assets/projects/auditoria-informe.png"
 import configuratorImageEs from "../assets/projects/configurador-es.jpg"
 import configuratorImageEn from "../assets/projects/configurador-en.jpg"
+import luxuryVillaImage from "../assets/projects/luxury-villa.jpg"
 
-export type ProjectSlug = "kitchenConfigurator" | "veta" | "insideTheFrame" | "auditCase"
+export type ProjectSlug = "luxuryVilla" | "kitchenConfigurator" | "veta" | "insideTheFrame" | "auditCase"
 
 export interface ProjectEntry {
     slug: ProjectSlug
@@ -22,9 +23,20 @@ export interface ProjectEntry {
     accessibilitySheet?: string
     // Página del caso en esta web, con el vídeo y cómo está hecho.
     casePage?: (lang: Lang) => string
+    // Idioma de la página del caso cuando no existe en el de la web.
+    casePageLang?: Lang
 }
 
 export const projects: Record<ProjectSlug, ProjectEntry> = {
+    luxuryVilla: {
+        slug: "luxuryVilla",
+        href: (lang) => (lang === "es" ? "https://luxuryvilla.jpiedra.com/es/" : "https://luxuryvilla.jpiedra.com/"),
+        image: luxuryVillaImage,
+        imageFit: "cover",
+        // El making-of (con el vídeo de 37 s) solo está en inglés.
+        casePage: () => "https://luxuryvilla.jpiedra.com/making-of/",
+        casePageLang: "en",
+    },
     kitchenConfigurator: {
         slug: "kitchenConfigurator",
         // Sin ?lang el configurador elige por el idioma del navegador, que no
