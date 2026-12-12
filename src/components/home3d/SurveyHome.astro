@@ -281,9 +281,11 @@ const structuredData = {
             import { wireSurveyControls } from "../../scripts/survey/controls"
             import { wireSurveyMenu, wireSurveySheet } from "../../scripts/survey/compact-ui"
             import { initPageTransitions } from "../../scripts/page-transition"
+            import { initAnalytics } from "../../scripts/analytics"
             import terrainMeta from "../../data/terrain/guadarrama-mdt25.json"
 
             initPageTransitions()
+            initAnalytics()
             wireSurveyMenu()
             wireSurveySheet()
 

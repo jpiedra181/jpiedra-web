@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { track } from "../../scripts/analytics";
 import {
   RESPUESTAS_INICIALES,
   calcularDictamen,
@@ -31,6 +32,18 @@ export function Autoevaluador() {
   const pregunta = preguntasOrdenadas[indiceSeguro];
   const total = preguntasOrdenadas.length;
   const dictamenId = useMemo(() => calcularDictamen(respuestas), [respuestas]);
+
+  // Una fase por evento: el embudo entrada → preguntas → dictamen → captura →
+  // confirmación muestra en qué paso se abandona el autoevaluador.
+  useEffect(() => {
+    if (fase === "entrada") return;
+    track(`autoevaluador_${fase}`, {
+      formulario: "autoevaluador",
+      ...(fase === "dictamen" || fase === "confirmacion" ? { dictamen: String(dictamenId) } : {}),
+    });
+    // dictamenId se lee al cambiar de fase; no debe disparar eventos por sí solo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fase]);
 
   function obtenerValor(): string | string[] {
     if (!pregunta) return "";

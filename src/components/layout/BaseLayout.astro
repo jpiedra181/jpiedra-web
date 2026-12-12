@@ -44,8 +44,10 @@ const { lang } = Astro.props
 
         <script>
             import { initPageTransitions } from "../../scripts/page-transition"
+            import { initAnalytics } from "../../scripts/analytics"
 
             initPageTransitions()
+            initAnalytics()
         </script>
     </body>
 </html>
