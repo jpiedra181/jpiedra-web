@@ -2,10 +2,10 @@
 import type { Lang } from "../../types"
 import BaseLayout from "../layout/BaseLayout.astro"
 import Hero from "../sections/accessibility/Hero.astro"
+import Sector from "../sections/accessibility/Sector.astro"
+import Diagnostic from "../sections/accessibility/Diagnostic.astro"
 import Context from "../sections/accessibility/Context.astro"
-import Law from "../sections/accessibility/Law.astro"
 import Agents from "../sections/accessibility/Agents.astro"
-import Approach from "../sections/accessibility/Approach.astro"
 import CaseStudy from "../sections/accessibility/CaseStudy.astro"
 import Projects from "../sections/Projects.astro"
 import Faq from "../sections/Faq.astro"
@@ -14,14 +14,15 @@ import { siteConfig, routesFor } from "../../config/site"
 import { breadcrumbSchema, ogImageFor } from "../../lib/seo-schema"
 import { useTranslations } from "../../i18n/utils"
 import { buildServicesSchema } from "../../lib/services-schema"
+import { accessibilityOffer } from "../../i18n/accessibility-offer"
 
-// Única página comercial de accesibilidad: cuelga de Siete Picos (V·02) en la
-// home 3D y reúne lo que antes estaba repartido en /servicios y
-// /auditoria-accesibilidad (que redirigen aquí). Tres argumentos, en este
-// orden: accesible no quiere decir aburrida (con VETA e Inside the Frame como
-// prueba), lo que cuesta dejar fuera a quien quiere comprar y, si no basta, la
-// ley. Después, mi propia web auditada, qué hago y cuánto cuesta, los agentes
-// de IA (antes /agentes-ia), las dudas y el contacto.
+// Única página comercial de accesibilidad (dic-2026): un solo objetivo, que
+// pidan el diagnóstico exprés (290 € + IVA), y dos públicos, administración y
+// empresa, que eligen su caso (Sector.astro). Orden: la pregunta y la oferta
+// arriba, su ley y lo que reviso, la oferta en detalle, y después la prueba
+// (VETA, Inside the Frame, lo que cuesta dejar fuera, mi propia web y el caso
+// real, los agentes de IA), las dudas y el contacto. Sin tarifas de auditoría
+// ni autoevaluador: distraían del diagnóstico.
 interface Props {
     lang: Lang
 }
@@ -29,30 +30,34 @@ interface Props {
 const { lang } = Astro.props
 const t = useTranslations(lang)
 const copy = t.accessibilityLanding
+const offer = accessibilityOffer(lang)
 
 const routes = routesFor(lang)
 const structuredData = [
     buildServicesSchema({
         lang,
         pageUrl: `${siteConfig.url}${routes.accessibility}`,
-        items: t.services.ladder.items,
+        // Solo el diagnóstico: es lo único con precio publicado.
+        items: t.services.ladder.items.filter((item) => item.step === "01"),
     }),
     breadcrumbSchema([
         { name: "Javier Piedra", path: routes.home },
-        { name: copy.hero.label.split(" · ")[0], path: routes.accessibility },
+        { name: offer.hero.label.split(" · ")[0], path: routes.accessibility },
     ]),
 ]
 ---
 
 <BaseLayout
     lang={lang}
-    title={copy.meta.title}
-    description={copy.meta.description}
+    title={offer.meta.title}
+    description={offer.meta.description}
     ogImage={ogImageFor("accesibilidad-web", lang)}
     ogImageAlt={copy.meta.ogAlt}
     structuredData={structuredData}
 >
     <Hero lang={lang} />
+    <Sector lang={lang} />
+    <Diagnostic lang={lang} />
     <Projects
         lang={lang}
         id={lang === "en" ? "proof" : "prueba"}
@@ -64,15 +69,13 @@ const structuredData = [
         surface
     />
     <Context lang={lang} />
-    <Law lang={lang} />
     <CaseStudy lang={lang} />
-    <Approach lang={lang} />
     <Agents lang={lang} />
-    <Faq id="preguntas" copy={t.accessibilityLanding.faq} />
+    <Faq id={lang === "en" ? "questions" : "preguntas"} copy={offer.faq} />
     <Contact
         lang={lang}
-        title={copy.contact.title}
-        subtitle={copy.contact.subtitle}
+        title={offer.contact.title}
+        subtitle={offer.contact.subtitle}
         summit="sietePicos"
     />
 </BaseLayout>

@@ -1,0 +1,291 @@
+---
+//@ts-nocheck
+import type { Lang } from "../../../types"
+import { accessibilityOffer } from "../../../i18n/accessibility-offer"
+import { pricingId } from "../../../config/site"
+import SectionLabel from "../../ui/SectionLabel.astro"
+
+// La única oferta de la página: el diagnóstico exprés, con precio cerrado. La
+// auditoría, la corrección y el seguimiento existen, pero sin precio: se
+// presupuestan después del diagnóstico. Mantiene el id de la antigua sección
+// de precios (#precios / #pricing) porque hay enlaces y redirecciones a él.
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = accessibilityOffer(lang).diagnostic
+const sectionId = pricingId(lang)
+---
+
+<section
+    id={sectionId}
+    aria-labelledby={`${sectionId}-title`}
+    class="relative py-24 md:py-32 lg:py-40"
+>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        <div class="max-w-3xl">
+            <div data-wipe>
+                <SectionLabel text={copy.label} />
+            </div>
+            <h2
+                id={`${sectionId}-title`}
+                data-split
+                class="font-heading text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.05] text-text-primary"
+            >
+                {copy.title}
+            </h2>
+        </div>
+
+        <div class="diagnostic-layout mt-16 md:mt-20">
+            <article id="diagnostico-expres" class="offer" data-spotlight data-reveal aria-labelledby="diagnostic-name">
+                <h3 id="diagnostic-name" class="offer-name">{copy.name}</h3>
+                <p class="offer-price">
+                    <span aria-hidden="true">{copy.price}</span>
+                    <span class="sr-only">{copy.priceAriaLabel}</span>
+                </p>
+                <p class="offer-deadline">{copy.deadline}</p>
+                <p class="offer-summary">{copy.summary}</p>
+
+                <h4 class="offer-includes-title">{copy.includesLabel}</h4>
+                <ul role="list" class="offer-includes">
+                    {copy.includes.map((item) => <li>{item}</li>)}
+                </ul>
+
+                <p class="offer-discount">{copy.discount}</p>
+                <p class="offer-note">{copy.note}</p>
+
+                <a href="#contact" class="offer-cta" data-sector-topic data-contact-topic="">
+                    {copy.cta}
+                    <span aria-hidden="true">→</span>
+                </a>
+            </article>
+
+            <div class="diagnostic-next" data-reveal>
+                <p class="diagnostic-next-label">{copy.nextLabel}</p>
+                <h3 class="diagnostic-next-title">{copy.nextTitle}</h3>
+                <p class="diagnostic-next-text">{copy.nextText}</p>
+                <ul role="list" class="diagnostic-next-list">
+                    {
+                        copy.next.map((item) => (
+                            <li>
+                                <span class="diagnostic-next-name">{item.name}</span>
+                                <span class="diagnostic-next-desc">{item.text}</span>
+                            </li>
+                        ))
+                    }
+                </ul>
+                <p class="diagnostic-next-price">{copy.nextPrice}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .diagnostic-layout {
+        display: grid;
+        gap: 3rem;
+        align-items: start;
+    }
+
+    .offer {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.875rem;
+        padding: clamp(2rem, 4vw, 3rem);
+        border: 1px solid var(--color-accent-line);
+        border-radius: 1.25rem;
+        background: var(--color-bg-surface);
+        overflow: hidden;
+        isolation: isolate;
+        scroll-margin-top: 7rem;
+    }
+
+    .offer::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(
+            28rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+            rgb(232 200 114 / 0.08),
+            transparent 65%
+        );
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .offer:hover::before {
+        opacity: 1;
+    }
+
+    .offer-name {
+        font-family: var(--font-heading);
+        font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+        line-height: 1.15;
+        color: var(--color-text-primary);
+    }
+
+    .offer-price {
+        font-family: var(--font-heading);
+        font-size: clamp(2.75rem, 5vw, 4rem);
+        line-height: 1;
+        color: var(--color-accent);
+    }
+
+    .offer-deadline {
+        align-self: flex-start;
+        padding: 0.25rem 0.75rem;
+        border: 1px solid var(--color-border-hover);
+        border-radius: 999px;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        color: var(--color-text-secondary);
+    }
+
+    .offer-summary {
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--color-text-primary);
+    }
+
+    .offer-includes-title {
+        margin-top: 0.75rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+    }
+
+    .offer-includes {
+        display: grid;
+        gap: 0.625rem;
+    }
+
+    .offer-includes li {
+        position: relative;
+        padding-left: 1.5rem;
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        color: var(--color-text-primary);
+    }
+
+    .offer-includes li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--color-accent);
+    }
+
+    .offer-discount {
+        margin-top: 0.5rem;
+        padding: 1rem 1.25rem;
+        border-left: 2px solid var(--color-accent);
+        background: rgb(232 200 114 / 0.06);
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        color: var(--color-text-primary);
+    }
+
+    .offer-note {
+        font-size: 0.8125rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+    }
+
+    .offer-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        align-self: flex-start;
+        min-height: 44px;
+        margin-top: 0.75rem;
+        padding: 0.875rem 1.75rem;
+        border-radius: 999px;
+        background: var(--color-accent);
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--color-bg-primary);
+        transition:
+            background-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .offer-cta:hover {
+        background: var(--color-accent-hover);
+        box-shadow: 0 10px 24px -10px rgb(232 200 114 / 0.45);
+    }
+
+    .offer-cta:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+    }
+
+    .diagnostic-next-label {
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+    }
+
+    .diagnostic-next-title {
+        margin-top: 1rem;
+        font-family: var(--font-heading);
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--color-text-primary);
+    }
+
+    .diagnostic-next-text {
+        margin-top: 1rem;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--color-text-secondary);
+    }
+
+    .diagnostic-next-list {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 2rem;
+    }
+
+    .diagnostic-next-list li {
+        display: grid;
+        gap: 0.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .diagnostic-next-name {
+        font-weight: 600;
+        color: var(--color-text-primary);
+    }
+
+    .diagnostic-next-desc {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    .diagnostic-next-price {
+        margin-top: 1.75rem;
+        font-size: 0.9375rem;
+        color: var(--color-accent);
+    }
+
+    @media (min-width: 64rem) {
+        .diagnostic-layout {
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 5rem;
+        }
+
+        .diagnostic-next {
+            padding-top: 2rem;
+        }
+    }
+</style>

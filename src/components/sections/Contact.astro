@@ -114,6 +114,7 @@ const privacyHref =
         >
             <input type="hidden" name="form-name" value="contacto" />
             <input type="hidden" name="servicio" value="" />
+            <input type="hidden" name="sector" value="" />
             <input type="hidden" name="pagina" value="" />
             <input type="hidden" name="idioma" value={lang} />
             <input type="hidden" name="canal" value="" />
@@ -627,10 +628,12 @@ const privacyHref =
             form.reset()
             clearAllErrors()
             outcome = "success"
+            const sector = (form.elements.namedItem("sector") as HTMLInputElement | null)?.value
             track("formulario_envio", {
                 formulario: "contacto",
                 canal: attribution.canal,
                 campana: attribution.campana,
+                ...(sector ? { sector } : {}),
             })
         } catch (err) {
             console.error("Form error:", err)

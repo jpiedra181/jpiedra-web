@@ -4,6 +4,7 @@ import type { Lang } from "../../../types"
 import { useTranslations } from "../../../i18n/utils"
 import { sietePicosSummit } from "../../../data/contour-maps"
 import { pricingId } from "../../../config/site"
+import { accessibilityOffer } from "../../../i18n/accessibility-offer"
 import Button from "../../ui/Button.astro"
 import ContourMap from "../../ui/ContourMap.astro"
 import VertexBadge from "../../ui/VertexBadge.astro"
@@ -14,12 +15,14 @@ interface Props {
 }
 
 const { lang } = Astro.props
-const copy = useTranslations(lang).accessibilityLanding.hero
+const copy = accessibilityOffer(lang).hero
+// El visual (VETA e Inside the Frame con su lector de pantalla) sigue en el JSON.
+const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
 ---
 
-<!-- El primer argumento, el prejuicio: que una web accesible tiene que ser
-     plana y aburrida. Lo desmienten las dos webs del visual. El dinero que se
-     pierde (Context.astro) y la ley (Law.astro) vienen después. -->
+<!-- La pregunta que se hace el cliente y la oferta, arriba: el botón principal
+     va directo al formulario y el secundario a lo que incluye el diagnóstico.
+     El visual demuestra que accesible no quiere decir aburrida. -->
 
 <section
     id="hero"
@@ -54,18 +57,19 @@ const copy = useTranslations(lang).accessibilityLanding.hero
                 </p>
 
                 <div class="a11y-hero-cta button-pair">
-                    <Button href={`#${pricingId(lang)}`} variant="primary">
+                    <Button href="#contact" variant="primary" data-sector-topic data-contact-topic="">
                         {copy.cta}
                         <span aria-hidden="true">→</span>
                     </Button>
-                    <Button href="#contact" variant="outline">
+                    <Button href={`#${pricingId(lang)}`} variant="outline">
                         {copy.ctaSecondary}
                     </Button>
                 </div>
+                <p class="a11y-hero-price text-sm text-text-secondary -mt-2">{copy.priceLine}</p>
             </div>
 
             <div class="a11y-hero-showcase">
-                <AccessibleShowcase copy={copy.showcase} />
+                <AccessibleShowcase copy={showcase} />
             </div>
         </div>
     </div>
@@ -114,7 +118,8 @@ const copy = useTranslations(lang).accessibilityLanding.hero
     @media (prefers-reduced-motion: no-preference) {
         .a11y-hero-badge,
         .a11y-hero-subtitle,
-        .a11y-hero-cta {
+        .a11y-hero-cta,
+        .a11y-hero-price {
             animation: a11y-fade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
 
@@ -144,6 +149,10 @@ const copy = useTranslations(lang).accessibilityLanding.hero
 
         .a11y-hero-cta {
             animation-delay: 0.8s;
+        }
+
+        .a11y-hero-price {
+            animation-delay: 0.9s;
         }
 
         /* Las dos webs entran como pantallas que se encienden. */

@@ -63,6 +63,7 @@ const homeLabel = lang === "es" ? "Javier Piedra, inicio" : "Javier Piedra, home
             <LanguageSwitcher lang={lang} />
             <a
                 href={cta.href}
+                data-header-contact
                 class="inline-flex items-center font-body font-medium text-sm tracking-wide transition-all duration-300 rounded-full bg-accent text-bg-primary hover:bg-accent-hover px-5 py-2.5 hover:shadow-lg hover:shadow-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
                 {cta.label}
@@ -120,6 +121,7 @@ const homeLabel = lang === "es" ? "Javier Piedra, inicio" : "Javier Piedra, home
     </div>
     <a
         href={cta.href}
+                data-header-contact
         class="mobile-nav-link inline-flex items-center font-body font-medium text-base tracking-wide transition-all duration-300 rounded-full bg-accent text-bg-primary hover:bg-accent-hover px-7 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
         {cta.label}
@@ -127,6 +129,14 @@ const homeLabel = lang === "es" ? "Javier Piedra, inicio" : "Javier Piedra, home
 </div>
 
 <script>
+    // «Hablemos» lleva al formulario de la propia página cuando la tiene: así
+    // nadie sale de una landing para escribir desde la versión clásica.
+    if (document.getElementById("contact-form")) {
+        document.querySelectorAll<HTMLAnchorElement>("a[data-header-contact]").forEach((link) => {
+            link.href = "#contact"
+        })
+    }
+
     const header = document.getElementById("site-header")!
     const mobileBtn = document.getElementById("mobile-menu-btn")!
     const mobileMenu = document.getElementById("mobile-menu")!

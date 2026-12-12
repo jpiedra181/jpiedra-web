@@ -1,0 +1,355 @@
+---
+//@ts-nocheck
+import type { Lang } from "../../../types"
+import { accessibilityOffer } from "../../../i18n/accessibility-offer"
+import SectionLabel from "../../ui/SectionLabel.astro"
+
+// Dos públicos con dos normas distintas: la administración (RD 1112/2018) y la
+// empresa (Ley 11/2023). El visitante elige su caso y ve su ley, sus cifras y
+// los recorridos que reviso en su web. La elección viaja al formulario
+// (campo «sector») y a Umami (evento selector_sector).
+//
+// Los enlaces de los emails pueden abrir un caso concreto: ?sector=publico o
+// ?sector=empresa. Sin JavaScript se ven los dos casos, uno debajo del otro.
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = accessibilityOffer(lang).sector
+const sectionId = lang === "en" ? "your-case" : "tu-caso"
+const DEFAULT_SECTOR = "empresa"
+---
+
+<section
+    id={sectionId}
+    aria-labelledby={`${sectionId}-title`}
+    class="sector relative py-24 md:py-32 lg:py-40 bg-bg-surface border-t border-b border-border"
+    data-sector-root
+    data-default-sector={DEFAULT_SECTOR}
+>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        <div class="max-w-3xl">
+            <div data-wipe>
+                <SectionLabel text={copy.label} />
+            </div>
+            <h2
+                id={`${sectionId}-title`}
+                data-split
+                class="font-heading text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.05] text-text-primary"
+            >
+                {copy.title}
+            </h2>
+        </div>
+
+        <div class="sector-tabs mt-12 md:mt-16" role="tablist" aria-label={copy.tablistLabel} hidden data-sector-tablist>
+            {
+                copy.items.map((item) => (
+                    <button
+                        type="button"
+                        role="tab"
+                        id={`sector-tab-${item.id}`}
+                        aria-controls={`sector-panel-${item.id}`}
+                        aria-selected={item.id === DEFAULT_SECTOR ? "true" : "false"}
+                        tabindex={item.id === DEFAULT_SECTOR ? "0" : "-1"}
+                        class="sector-tab"
+                        data-sector={item.id}
+                    >
+                        {item.tab}
+                    </button>
+                ))
+            }
+        </div>
+
+        <div class="sector-panels mt-10 md:mt-12">
+            {
+                copy.items.map((item) => (
+                    <div
+                        id={`sector-panel-${item.id}`}
+                        class="sector-panel"
+                        data-sector-panel={item.id}
+                        data-topic={item.topic}
+                    >
+                        <p class="sector-rule">
+                            <span class="sector-rule-for">{item.tab}</span>
+                            <span aria-hidden="true"> · </span>
+                            {item.rule}
+                        </p>
+                        <p class="sector-intro">{item.intro}</p>
+
+                        <dl class="sector-facts">
+                            {item.facts.map((fact) => (
+                                <div class="sector-fact">
+                                    <dt class="sector-fact-value">{fact.value}</dt>
+                                    <dd class="sector-fact-label">{fact.label}</dd>
+                                </div>
+                            ))}
+                        </dl>
+
+                        <div class="sector-journeys">
+                            <h3 class="sector-journeys-title">{item.journeysLabel}</h3>
+                            <ol role="list" class="sector-journey-list">
+                                {item.journeys.map((journey, index) => (
+                                    <li>
+                                        <span class="sector-journey-number" aria-hidden="true">
+                                            {String(index + 1).padStart(2, "0")}
+                                        </span>
+                                        {journey}
+                                    </li>
+                                ))}
+                            </ol>
+                            <p class="sector-document-note">{item.documentNote}</p>
+                        </div>
+
+                        <p class="sector-sources">{item.sources}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .sector-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.375rem;
+        border: 1px solid var(--color-border-hover);
+        border-radius: 999px;
+        background: var(--color-bg-primary);
+    }
+
+    .sector-tabs[hidden] {
+        display: none;
+    }
+
+    .sector-tab {
+        min-height: 44px;
+        padding: 0.625rem 1.5rem;
+        border-radius: 999px;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+    }
+
+    .sector-tab:hover {
+        color: var(--color-text-primary);
+    }
+
+    .sector-tab[aria-selected="true"] {
+        background: var(--color-accent);
+        color: var(--color-bg-primary);
+    }
+
+    .sector-tab:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+    }
+
+    .sector-panels {
+        display: grid;
+        gap: 5rem;
+    }
+
+    .sector-panel[hidden] {
+        display: none;
+    }
+
+    .sector-panel:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 8px;
+        border-radius: 0.5rem;
+    }
+
+    .sector-rule {
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+    }
+
+    .sector-intro {
+        margin-top: 1rem;
+        max-width: 45rem;
+        font-size: clamp(1rem, 1.4vw, 1.25rem);
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    .sector-facts {
+        display: grid;
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .sector-fact {
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--color-accent-line);
+    }
+
+    .sector-fact-value {
+        font-family: var(--font-heading);
+        font-size: clamp(2.25rem, 4vw, 3.25rem);
+        line-height: 1;
+        color: var(--color-accent);
+    }
+
+    .sector-fact-label {
+        margin-top: 1rem;
+        font-size: 0.9375rem;
+        line-height: 1.65;
+        color: var(--color-text-primary);
+    }
+
+    .sector-journeys {
+        margin-top: 3.5rem;
+        padding: 2rem;
+        border: 1px solid var(--color-border-hover);
+        border-radius: 1rem;
+        background: var(--color-bg-primary);
+    }
+
+    .sector-journeys-title {
+        font-family: var(--font-heading);
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        line-height: 1.15;
+        color: var(--color-text-primary);
+    }
+
+    .sector-journey-list {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .sector-journey-list li {
+        display: flex;
+        gap: 1rem;
+        align-items: baseline;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--color-text-primary);
+    }
+
+    .sector-journey-number {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.8125rem;
+        color: var(--color-accent);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .sector-document-note {
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--color-border);
+        font-size: 0.9375rem;
+        color: var(--color-text-secondary);
+    }
+
+    .sector-sources {
+        margin-top: 2rem;
+        font-size: 0.8125rem;
+        color: var(--color-text-secondary);
+    }
+
+    @media (min-width: 48rem) {
+        .sector-facts {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+</style>
+
+<script>
+    import { track } from "../../../scripts/analytics"
+
+    const STORAGE_KEY = "jp:sector"
+    const SECTORS = ["publico", "empresa"] as const
+    type Sector = (typeof SECTORS)[number]
+
+    const isSector = (value: unknown): value is Sector => SECTORS.includes(value as Sector)
+
+    function initialSector(root: HTMLElement): Sector {
+        const fromUrl = new URLSearchParams(window.location.search).get("sector")
+        if (isSector(fromUrl)) return fromUrl
+        try {
+            const stored = sessionStorage.getItem(STORAGE_KEY)
+            if (isSector(stored)) return stored
+        } catch {
+            // Sin sessionStorage se usa el caso por defecto.
+        }
+        return isSector(root.dataset.defaultSector) ? root.dataset.defaultSector : "empresa"
+    }
+
+    // El formulario de contacto y los botones de «pedir el diagnóstico» se
+    // enteran del caso elegido: el formulario lo guarda y los botones dejan
+    // escrito el asunto en el mensaje.
+    function propagate(sector: Sector, panel: HTMLElement) {
+        const field = document.querySelector<HTMLInputElement>('#contact-form input[name="sector"]')
+        if (field) field.value = sector
+        const topic = panel.dataset.topic ?? ""
+        document.querySelectorAll<HTMLElement>("[data-sector-topic]").forEach((link) => {
+            link.dataset.contactTopic = topic
+        })
+        try {
+            sessionStorage.setItem(STORAGE_KEY, sector)
+        } catch {
+            // La elección vale para esta página aunque no se recuerde.
+        }
+    }
+
+    function initSector(root: HTMLElement) {
+        const tablist = root.querySelector<HTMLElement>("[data-sector-tablist]")
+        const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
+        const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-sector-panel]"))
+        if (!tablist || tabs.length === 0) return
+
+        function select(sector: Sector, { focus = false, user = false } = {}) {
+            tabs.forEach((tab) => {
+                const active = tab.dataset.sector === sector
+                tab.setAttribute("aria-selected", active ? "true" : "false")
+                tab.tabIndex = active ? 0 : -1
+                if (active && focus) tab.focus()
+            })
+            let activePanel: HTMLElement | undefined
+            panels.forEach((panel) => {
+                const active = panel.dataset.sectorPanel === sector
+                panel.hidden = !active
+                if (active) activePanel = panel
+            })
+            if (activePanel) propagate(sector, activePanel)
+            if (user) track("selector_sector", { sector })
+        }
+
+        // Con JavaScript, los dos casos pasan a ser pestañas.
+        tablist.hidden = false
+        panels.forEach((panel) => {
+            panel.setAttribute("role", "tabpanel")
+            panel.setAttribute("aria-labelledby", `sector-tab-${panel.dataset.sectorPanel}`)
+            panel.tabIndex = 0
+        })
+        select(initialSector(root))
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener("click", () => select(tab.dataset.sector as Sector, { user: true }))
+            tab.addEventListener("keydown", (event) => {
+                const keys: Record<string, number> = {
+                    ArrowRight: (index + 1) % tabs.length,
+                    ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+                    Home: 0,
+                    End: tabs.length - 1,
+                }
+                const target = keys[event.key]
+                if (target === undefined) return
+                event.preventDefault()
+                select(tabs[target].dataset.sector as Sector, { focus: true, user: true })
+            })
+        })
+    }
+
+    document.querySelectorAll<HTMLElement>("[data-sector-root]").forEach(initSector)
+</script>
