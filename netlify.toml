@@ -11,6 +11,12 @@
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 
+# Vídeos y pósters de las landings: misma regla.
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
 # La home 3D estuvo en pruebas en /prototipo/levantamiento: si alguien guardó
 # el enlace, llega a la home.
 [[redirects]]

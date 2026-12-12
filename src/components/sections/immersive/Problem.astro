@@ -11,34 +11,25 @@ interface Props {
 const { lang } = Astro.props
 const copy = useTranslations(lang).immersive.problem
 
-// Muestras decorativas de cada caso: frentes de cocina para vivienda, piedras
-// para superficies y cuadros para cultura. Solo CSS; los textos de la tarjeta
-// dicen lo mismo.
-// Los cuatro estilos del configurador: nogal, nórdico, salvia y grafito.
-const FRONTS = [
-    "linear-gradient(90deg, #6b4630, #8a5c3d 40%, #6f4a33)",
-    "linear-gradient(90deg, #e9e2d6, #f4efe6 50%, #e3dacb)",
-    "linear-gradient(90deg, #8d9d86, #a3b29b 50%, #87977f)",
-    "linear-gradient(90deg, #34373b, #45494e 50%, #2f3236)",
-    "radial-gradient(120% 90% at 30% 20%, #f1ede6, #cfc7ba)",
-]
-const STONES = [
-    "radial-gradient(120% 90% at 30% 20%, #e4ddd1, #b8ad9c)",
-    "radial-gradient(120% 90% at 70% 30%, #3a3632, #1d1b19)",
-    "radial-gradient(120% 90% at 30% 70%, #c9a27a, #8c6845)",
-    "radial-gradient(120% 90% at 50% 20%, #9aa39f, #5f6866)",
-    "radial-gradient(120% 90% at 20% 40%, #d8cfc2, #a49481)",
-]
-const FRAMES = [
-    "linear-gradient(160deg, #23405c 10%, #e9e3d1 45%, #2c5679 70%)",
-    "linear-gradient(180deg, #e2b469 0 30%, #4b6b7e 30% 100%)",
-    "linear-gradient(150deg, #8fae8d, #d7c9a0 50%, #7d9db0)",
-    "radial-gradient(70% 60% at 50% 40%, #f4d9a0, #b77a3c 60%, #4a3324)",
-]
-const SAMPLES: Record<string, { className: string; backgrounds: string[] }> = {
-    homes: { className: "usecase-front", backgrounds: FRONTS },
-    materials: { className: "usecase-stone", backgrounds: STONES },
-    heritage: { className: "usecase-frame", backgrounds: FRAMES },
+// Cada tarjeta enseña un trabajo real de su sector: Villa Meridiana para
+// vivienda, VETA para materiales e Inside the Frame para patrimonio. Fija hasta
+// que se pasa el cursor (en móvil, cuando la tarjeta entra en pantalla).
+const MEDIA: Record<string, { video: string; poster: string; caption: string }> = {
+    homes: {
+        video: "/media/uso-vivienda.mp4",
+        poster: "/media/uso-vivienda.webp",
+        caption: "Villa Meridiana",
+    },
+    materials: {
+        video: "/media/uso-materiales.mp4",
+        poster: "/media/uso-materiales.webp",
+        caption: "VETA",
+    },
+    heritage: {
+        video: "/media/uso-patrimonio.mp4",
+        poster: "/media/uso-patrimonio.webp",
+        caption: "Inside the Frame",
+    },
 }
 ---
 
@@ -63,10 +54,25 @@ const SAMPLES: Record<string, { className: string; backgrounds: string[] }> = {
             {
                 copy.items.map((item, index) => (
                     <li class="usecase" data-spotlight>
-                        <div class="usecase-samples" aria-hidden="true">
-                            {SAMPLES[item.id].backgrounds.map((background) => (
-                                <span class={SAMPLES[item.id].className} style={`--sample:${background}`} />
-                            ))}
+                        <div class="usecase-media" aria-hidden="true">
+                            <img
+                                src={MEDIA[item.id].poster}
+                                alt=""
+                                width="800"
+                                height="500"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <video
+                                data-src={MEDIA[item.id].video}
+                                muted
+                                loop
+                                playsinline
+                                preload="none"
+                                disablepictureinpicture
+                                tabindex="-1"
+                            />
+                            <span class="usecase-caption">{MEDIA[item.id].caption}</span>
                         </div>
                         <p class="usecase-number" aria-hidden="true">
                             {String(index + 1).padStart(2, "0")}
@@ -105,14 +111,14 @@ const SAMPLES: Record<string, { className: string; backgrounds: string[] }> = {
         border-radius: inherit;
         pointer-events: none;
         opacity: 0;
-        transition: opacity 0.4s ease;
+        transition: opacity 0.35s ease;
     }
 
     .usecase::before {
         z-index: -1;
         background: radial-gradient(
             28rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-            rgb(232 200 114 / 0.09),
+            rgb(232 200 114 / 0.16),
             transparent 65%
         );
     }
@@ -121,7 +127,7 @@ const SAMPLES: Record<string, { className: string; backgrounds: string[] }> = {
         padding: 1px;
         background: radial-gradient(
             22rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-            rgb(232 200 114 / 0.6),
+            rgb(232 200 114 / 0.95),
             transparent 60%
         );
         mask:
@@ -134,19 +140,67 @@ const SAMPLES: Record<string, { className: string; backgrounds: string[] }> = {
         opacity: 1;
     }
 
-    .usecase-samples {
-        display: flex;
-        gap: 0.625rem;
-        height: 5.5rem;
-        margin-bottom: 2.5rem;
+    .usecase {
+        transition:
+            transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+            border-color 0.35s ease,
+            box-shadow 0.5s ease;
     }
 
-    .usecase-stone {
-        flex: 1;
-        border-radius: 6px;
-        background: var(--sample);
-        box-shadow: 0 14px 24px -14px rgb(0 0 0 / 0.8);
-        transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    .usecase:hover {
+        border-color: rgb(232 200 114 / 0.35);
+        box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.9);
+    }
+
+    .usecase-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        margin-bottom: 2.5rem;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background: var(--color-bg-primary);
+        box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.9);
+    }
+
+    .usecase-media img,
+    .usecase-media video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition:
+            transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+            opacity 0.5s ease;
+    }
+
+    .usecase-media video {
+        opacity: 0;
+    }
+
+    .usecase-media.is-playing video {
+        opacity: 1;
+    }
+
+    /* Velo inferior para que se lea el nombre del proyecto. */
+    .usecase-media::after {
+        content: "";
+        position: absolute;
+        inset: 50% 0 0;
+        background: linear-gradient(transparent, rgb(0 0 0 / 0.55));
+        pointer-events: none;
+    }
+
+    .usecase-caption {
+        position: absolute;
+        left: 1rem;
+        bottom: 0.875rem;
+        z-index: 1;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgb(255 255 255 / 0.85);
     }
 
     /* Con tres tarjetas en dos columnas, la última ocupa la fila entera. */
@@ -154,37 +208,6 @@ const SAMPLES: Record<string, { className: string; backgrounds: string[] }> = {
         .usecase-list > .usecase:last-child:nth-child(odd) {
             grid-column: 1 / -1;
         }
-    }
-
-    /* Frente de mueble de cocina, con su tirador. */
-    .usecase-front {
-        position: relative;
-        flex: 1;
-        border-radius: 3px;
-        background: var(--sample);
-        box-shadow: 0 14px 24px -14px rgb(0 0 0 / 0.8);
-        transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .usecase-front::after {
-        content: "";
-        position: absolute;
-        top: 14%;
-        left: 50%;
-        width: 40%;
-        height: 3px;
-        border-radius: 2px;
-        background: rgb(20 20 20 / 0.45);
-        transform: translateX(-50%);
-    }
-
-    .usecase-frame {
-        flex: 1;
-        border: 5px solid #2a2622;
-        outline: 1px solid rgb(232 200 114 / 0.35);
-        background: var(--sample);
-        box-shadow: 0 14px 24px -14px rgb(0 0 0 / 0.8);
-        transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .usecase-number {
@@ -200,16 +223,13 @@ const SAMPLES: Record<string, { className: string; backgrounds: string[] }> = {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .usecase:hover .usecase-stone:nth-child(odd),
-        .usecase:hover .usecase-frame:nth-child(odd),
-        .usecase:hover .usecase-front:nth-child(odd) {
-            transform: translateY(-6px);
+        .usecase:hover {
+            transform: translateY(-8px);
         }
 
-        .usecase:hover .usecase-stone:nth-child(even),
-        .usecase:hover .usecase-frame:nth-child(even),
-        .usecase:hover .usecase-front:nth-child(even) {
-            transform: translateY(4px);
+        .usecase:hover .usecase-media img,
+        .usecase:hover .usecase-media video {
+            transform: scale(1.05);
         }
     }
 
@@ -225,3 +245,41 @@ const SAMPLES: Record<string, { className: string; backgrounds: string[] }> = {
         }
     }
 </style>
+
+<script>
+    // Vídeo de cada tarjeta: con ratón, mientras el cursor está encima; en
+    // pantallas táctiles, mientras la tarjeta se ve. Con movimiento reducido, nunca.
+    function initUsecaseMedia() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+        const hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        const cards = [...document.querySelectorAll<HTMLElement>(".usecase")]
+
+        const play = (card: HTMLElement) => {
+            const media = card.querySelector<HTMLElement>(".usecase-media")
+            const video = media?.querySelector("video")
+            if (!media || !video) return
+            if (!video.src && video.dataset.src) video.src = video.dataset.src
+            video.play().then(() => media.classList.add("is-playing")).catch(() => {})
+        }
+        const pause = (card: HTMLElement) => {
+            const media = card.querySelector<HTMLElement>(".usecase-media")
+            media?.classList.remove("is-playing")
+            media?.querySelector("video")?.pause()
+        }
+
+        if (hover) {
+            cards.forEach((card) => {
+                card.addEventListener("pointerenter", () => play(card))
+                card.addEventListener("pointerleave", () => pause(card))
+            })
+            return
+        }
+        const observer = new IntersectionObserver(
+            (entries) => entries.forEach((e) => (e.isIntersecting ? play(e.target as HTMLElement) : pause(e.target as HTMLElement))),
+            { threshold: 0.6 },
+        )
+        cards.forEach((card) => observer.observe(card))
+    }
+
+    initUsecaseMedia()
+</script>
