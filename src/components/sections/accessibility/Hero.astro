@@ -2,12 +2,9 @@
 //@ts-nocheck
 import type { Lang } from "../../../types"
 import { useTranslations } from "../../../i18n/utils"
-import { sietePicosSummit } from "../../../data/contour-maps"
 import { pricingId } from "../../../config/site"
 import { accessibilityOffer } from "../../../i18n/accessibility-offer"
 import Button from "../../ui/Button.astro"
-import ContourMap from "../../ui/ContourMap.astro"
-import VertexBadge from "../../ui/VertexBadge.astro"
 import AccessibleShowcase from "../../ui/AccessibleShowcase.astro"
 
 interface Props {
@@ -29,17 +26,11 @@ const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
     aria-labelledby="hero-title"
     class="a11y-hero relative min-h-svh flex items-center overflow-hidden"
 >
-    <!-- Siete Picos: la cumbre de esta especialidad en la home 3D. -->
-    <div class="a11y-hero-map" aria-hidden="true">
-        <ContourMap map={sietePicosSummit} id="a11y-hero-map" lift={20} showPeaks={false} />
-    </div>
+    <div class="a11y-hero-glow" aria-hidden="true"></div>
 
     <div class="relative max-w-7xl mx-auto px-6 lg:px-8 w-full pt-28 pb-20 lg:pt-32 lg:pb-24">
         <div class="grid lg:grid-cols-[1fr_1fr] gap-14 lg:gap-16 items-center">
             <div class="flex flex-col gap-6 sm:gap-8">
-                <div class="a11y-hero-badge">
-                    <VertexBadge vertex="accessibility" />
-                </div>
                 <p class="a11y-hero-label text-xs font-body font-medium tracking-[0.3em] text-accent uppercase">
                     {copy.label}
                 </p>
@@ -90,7 +81,8 @@ const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
         isolation: isolate;
     }
 
-    .a11y-hero-map {
+    /* Un halo cálido detrás de las dos webs. */
+    .a11y-hero-glow {
         position: absolute;
         z-index: -1;
         right: -14%;
@@ -98,8 +90,7 @@ const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
         width: min(68rem, 95vw);
         aspect-ratio: 1;
         transform: translateY(-50%);
-        opacity: 0.4;
-        mask-image: radial-gradient(closest-side, #000 35%, transparent);
+        background: radial-gradient(closest-side, rgb(232 200 114 / 0.1), transparent);
         pointer-events: none;
     }
 
@@ -116,15 +107,10 @@ const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .a11y-hero-badge,
         .a11y-hero-subtitle,
         .a11y-hero-cta,
         .a11y-hero-price {
             animation: a11y-fade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-        }
-
-        .a11y-hero-badge {
-            animation-delay: 0.1s;
         }
 
         .a11y-hero-label {
@@ -158,10 +144,6 @@ const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
         /* Las dos webs entran como pantallas que se encienden. */
         .a11y-hero-showcase {
             animation: a11y-place 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
-        }
-
-        .a11y-hero-map {
-            animation: a11y-map 2.4s ease-out both;
         }
     }
 
@@ -205,12 +187,4 @@ const showcase = useTranslations(lang).accessibilityLanding.hero.showcase
         }
     }
 
-    @keyframes a11y-map {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 0.4;
-        }
-    }
 </style>

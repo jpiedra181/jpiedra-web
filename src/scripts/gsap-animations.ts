@@ -17,15 +17,12 @@ const STAGGER_MEDIUM = 0.12;
 const EASE_OUT = 'power3.out';
 const EASE_IN_OUT = 'power2.inOut';
 const EASE_REVEAL = 'power4.out';
-const CONTOUR_DRAW_START = 'top 80%';
 // Perfil de "Sobre mí": se dibuja mientras su gráfica cruza la pantalla. Acaba
 // con la gráfica aún centrada: la ficha del último hito va encima de la cumbre
 // y, si terminara más tarde, se encendería ya escondida bajo la cabecera.
 const PROFILE_SCROLL_START = 'top 75%';
 const PROFILE_SCROLL_END = 'center 60%';
 const PROFILE_SCRUB = 0.6;
-// Cumbre del contacto: inclinación final de la maqueta al llegar.
-const SUMMIT_TILT_DEG = 38;
 const ALTIMETER_MEDIA = '(prefers-reduced-motion: no-preference) and (min-width: 95rem)';
 
 function scrollReveal(
@@ -153,27 +150,11 @@ export function initScrollAnimations(): void {
   });
 }
 
-// Los planos de curvas (ContourMap con reveal="scroll") entran tumbados y se
-// incorporan, como una maqueta que se levanta de la mesa. Se anima el SVG
-// entero: mover sus cotas por separado obliga a repintarlo en cada fotograma.
-function revealContourMap(map: SVGSVGElement): void {
-  gsap.fromTo(map,
-    { opacity: 0, rotateX: 55, y: 40, transformPerspective: 900, transformOrigin: '50% 100%' },
-    {
-      opacity: 1, rotateX: 0, y: 0, duration: 1.6, ease: EASE_OUT,
-      // Se quitan los estilos al acabar para que el hover de la tarjeta (CSS)
-      // pueda inclinar el plano.
-      clearProps: 'opacity,transform,transformOrigin',
-      scrollTrigger: { trigger: map, start: CONTOUR_DRAW_START, toggleActions: 'play none none none' },
-    },
-  );
-}
-
 // Animación genérica para secciones nuevas, sin selectores por sección:
 // `data-reveal` sube y aparece al entrar en pantalla; `data-reveal-stagger`
 // hace lo mismo con sus hijos directos, uno detrás de otro; `data-wipe` se
 // descubre de izquierda a derecha; `data-split` sube línea a línea desde una
-// máscara, y los planos con reveal="scroll" se incorporan como una maqueta.
+// máscara.
 export function initRevealAnimations(): void {
   mm.add(NO_REDUCED_MOTION, () => {
     gsap.utils.toArray<HTMLElement>('[data-wipe]').forEach((element) => {
@@ -198,18 +179,6 @@ export function initRevealAnimations(): void {
           ease: EASE_REVEAL,
           scrollTrigger: { trigger: heading, start: SCROLL_TRIGGER_START, toggleActions: 'play none none none' },
         }),
-      });
-    });
-
-    gsap.utils.toArray<SVGSVGElement>('[data-contour-map="scroll"]').forEach(revealContourMap);
-
-    // La cumbre del contacto se inclina al ritmo del scroll: al llegar arriba
-    // del todo se ve como una maqueta.
-    gsap.utils.toArray<HTMLElement>('[data-summit-rise]').forEach((wrapper) => {
-      gsap.fromTo(wrapper, { rotateX: 0, transformPerspective: 1000, transformOrigin: '50% 70%' }, {
-        rotateX: SUMMIT_TILT_DEG,
-        ease: 'none',
-        scrollTrigger: { trigger: wrapper, start: 'top 85%', end: 'bottom 50%', scrub: 0.8 },
       });
     });
 

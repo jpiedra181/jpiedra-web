@@ -338,197 +338,6 @@
       "accessibility": "Accessibility"
     }
   },
-  "survey3d": {
-    "meta": {
-      "title": "Javier Piedra · 3D web experiences and accessibility",
-      "description": "Websites and 3D experiences that load fast on any phone, that Google understands and that anyone can use, in line with accessibility law."
-    },
-    "eyebrow": "Javier Piedra · Web design and development",
-    "titleStart": "The",
-    "titleHighlight": "hard part",
-    "titleEnd": "of the web.",
-    "subtitle": "Websites and 3D catalogues that load fast on any phone, that Google understands and that anyone can use. What a template won’t solve.",
-    "hint": "Drag to turn the mountains. Each peak answers a question.",
-    "more": "What I do",
-    "close": "Close",
-    "sceneDescription": "Relief map of the Sierra de Guadarrama (Spain), drawn with golden contour lines. Three summits carry a survey pillar: Peñalara, Siete Picos and La Mujer Muerta. Each one is a section of the site. The sky, the light and the weather are the mountains’ right now, and at night the villages light up.",
-    "dataLabel": "Data",
-    "classic": "Classic version",
-    "pause": "Pause motion",
-    "sound": "Sound",
-    "rotate": {
-      "label": "Turn the mountains",
-      "left": "Turn left",
-      "right": "Turn right"
-    },
-    "nav": {
-      "label": "Main",
-      "blog": "Blog",
-      "contact": "Let’s talk"
-    },
-    "menu": "Menu",
-    "homeLabel": "Javier Piedra, home",
-    "verticesLabel": "Sections",
-    "caption": "Sierra de Guadarrama",
-    "destroy": "End of the world",
-    "destroyDescription": "A meteor flattens the mountains and takes you to the classic version."
-  },
-  "home": {
-    "meta": {
-      "title": "Javier Piedra · Web design and development: 3D and accessibility",
-      "description": "Want 3D without a slow website? Asked whether your site meets accessibility law? Fast 3D web experiences and WCAG 2.2 AA accessibility, with proof."
-    },
-    "hero": {
-      "label": "Javier Piedra · Web design and development",
-      "titleStart": "The",
-      "titleHighlight": "hard part",
-      "titleEnd": "of the web.",
-      "subtitle": "Want 3D on your website, but worried it’ll be slow and Google will punish you? Asked whether it meets accessibility law and don’t know what to say? Both can be solved, and neither comes with a template. Start with yours:",
-      "ctaImmersive": "3D experiences",
-      "ctaAccessibility": "Web accessibility",
-      "sheet": {
-        "sources": "Relief: MDT25 © Instituto Geográfico Nacional. Water: © OpenStreetMap contributors.",
-        "view3d": "See the 3D version",
-        "hint": "Move the cursor over the map, or Tab to it and use the arrow keys: it gives you the elevation of every point.",
-        "explorer": "Map of the Peñalara massif. Use the arrow keys to read the elevation of each point; hold Shift for longer steps.",
-        "explorerRole": "map"
-      }
-    },
-    "disciplines": {
-      "label": "Pick your case",
-      "title": "Which one sounds familiar?",
-      "subtitle": "Two different problems, with different solutions. Pick yours: its page shows how I solve it, with proof you can open on your phone.",
-      "symptomsLabel": "Sounds familiar if…",
-      "items": [
-        {
-          "key": "immersive",
-          "audience": "Ceramics, stone, furniture, museums and tourism",
-          "title": "You want 3D, but fear it’ll sink your site",
-          "symptoms": [
-            "You think 3D is so heavy your site will take forever to load.",
-            "You’ve been told Google penalises it and you’ll lose visitors.",
-            "You’ve seen beautiful 3D sites that freeze on a phone."
-          ],
-          "solution": "It’s built for mobile from the start and measured before delivery: Inside the Frame, a whole 3D room, scores 99–100 for performance on mobile. And Google reads everything that matters, because it’s also in text.",
-          "cta": "See 3D experiences"
-        },
-        {
-          "key": "accessibility",
-          "audience": "Online shops, bookings, services and public bodies",
-          "title": "You’re asked to meet accessibility law",
-          "symptoms": [
-            "Someone asks whether your site meets the European Accessibility Act and you don’t know what to say.",
-            "Someone tries to buy from you and can’t: a form that won’t work with a keyboard, a button with no name.",
-            "You’ve been offered a plugin that fixes everything in one click. It doesn’t."
-          ],
-          "solution": "I audit your site against WCAG 2.2 AA, tell you what fails and who it shuts out, and fix it if you want. With published prices.",
-          "cta": "See web accessibility"
-        }
-      ],
-      "both": {
-        "text": "Both at once? It happens more than you’d think: a 3D catalogue also has to be usable by anyone.",
-        "link": "Tell me about it"
-      },
-      "common": {
-        "label": "Your questions",
-        "title": "What holds you back, solved as standard.",
-        "intro": "Whether you come for 3D or for accessibility, these four come included.",
-        "items": [
-          {
-            "key": "speed",
-            "question": "Will it be slow?",
-            "answer": "It doesn’t have to be. Only what’s needed is loaded, and it’s measured on a mid-range phone. Inside the Frame, with its 3D room, scores 99–100 for performance on mobile.",
-            "visual": {
-              "score": "99",
-              "scoreLabel": "Lighthouse, on mobile",
-              "source": "Inside the Frame",
-              "stats": [
-                {
-                  "value": "< 2.5 s",
-                  "label": "to show up"
-                },
-                {
-                  "value": "< 25 KB",
-                  "label": "to start"
-                }
-              ]
-            }
-          },
-          {
-            "key": "mobile",
-            "question": "Will it look right on mobile?",
-            "answer": "It’s designed for mobile first and tested at 320 pixels wide and with enlarged text. If something doesn’t fit, it’s rearranged. Not hidden.",
-            "visual": {
-              "width": "320 px"
-            }
-          },
-          {
-            "key": "access",
-            "question": "Can anyone use it?",
-            "answer": "With a mouse, a finger, a keyboard or a screen reader. To WCAG 2.2 AA, which covers what the law requires today, and checked by hand, not just with tools.",
-            "visual": {
-              "key": "Tab",
-              "button": "Rooms",
-              "reader": "NVDA",
-              "speech": "Rooms, button, opens dialog"
-            }
-          },
-          {
-            "key": "google",
-            "question": "Will Google bury me?",
-            "answer": "Google doesn’t look inside 3D: it reads text. So what matters is also in HTML, with its own title and description. The 3D sits on top of the text, not instead of it.",
-            "visual": {
-              "url": "artgallery360.art › wave",
-              "title": "Wave: Under the Wave off Kanagawa — Inside the Frame",
-              "description": "Katsushika Hokusai, c. 1830–32. A wall of Prussian blue rears over three fishing boats…"
-            }
-          }
-        ]
-      }
-    },
-    "work": {
-      "label": "Projects",
-      "title": "Don’t take my word for it. Try it.",
-      "intro": "Four live projects of my own and a real accessibility case. Open them on your phone and try the keyboard too."
-    },
-    "about": {
-      "profileTitle": "The road so far",
-      "profileCaption": "The real terrain profile, from Spain’s MDT25 elevation model: 6.7 km and 1,238 m of ascent. My own path has been uphill too.",
-      "start": "Start",
-      "milestonesLabel": "Career path",
-      "milestones": [
-        {
-          "title": "Surveying",
-          "text": "Surveying engineering: measuring, calculating and being precise."
-        },
-        {
-          "title": "Factory",
-          "text": "Factory labourer: seeing how things really work."
-        },
-        {
-          "title": "Web development",
-          "text": "Bringing technical precision together with solving practical problems."
-        },
-        {
-          "title": "Today",
-          "text": "3D experiences and accessibility: the hard part of the web."
-        }
-      ]
-    },
-    "summit": {
-      "label": "Summit"
-    },
-    "altimeter": {
-      "start": "Start",
-      "end": "Summit"
-    },
-    "restore": {
-      "title": "End of the world.",
-      "text": "Only the map survived.",
-      "link": "Rebuild it in 3D",
-      "close": "Close notice"
-    }
-  },
   "portfolio": {
     "items": {
       "luxuryVilla": {
@@ -614,6 +423,12 @@
       "ctaPrimary": "Get a quote",
       "ctaSecondary": "See the projects",
     "priceLine": "Projects from €1,500 · Reply within 24 working hours",
+    "reelLabel": "Villa Meridiana · Homes",
+    "reelText": "A house for sale you visit in a single day, from sunrise to night.",
+    "reelOpen": "Open the villa",
+    "reelPause": "Pause the video",
+    "reelPlay": "Play the video",
+    "reelNewTab": "(opens in a new tab)",
     "budgetLabel": "Approximate budget",
     "budgetHint": "(optional)",
     "budgetOptions": ["Under €1,500", "€1,500 – 3,000", "€3,000 – 6,000", "Over €6,000", "Not sure yet"],
@@ -671,6 +486,7 @@
       "intro": "They aren’t client commissions: I built them to show what 3D can do for a business. All four are live and measured on a phone, and VETA and Inside the Frame are also audited for accessibility.",
       "note": "Performance measured with Lighthouse in mobile mode: VETA and Inside the Frame on 10 October 2026, the configurator on 15 November 2026.",
       "problemLabel": "The problem",
+      "detailsLabel": "Details",
       "cases": {
         "luxuryVilla": {
           "category": "Homes · 3D walkthrough",
@@ -766,121 +582,21 @@
         }
       }
     },
+    "tryIt": {
+      "label": "Try it here",
+      "title": "Move the light.",
+      "text": "The same stone in three finishes. Run your cursor over them, or drag a finger, and see how each one responds. That’s what a photo can’t show.",
+      "foot": "It’s the technique behind VETA, a catalogue of 48 surfaces chosen this way.",
+      "open": "Open VETA"
+    },
     "doubts": {
       "label": "The proof",
-      "title": "3D has a bad reputation. Usually deserved.",
-      "subtitle": "Sites that take forever to load, that Google can’t read and that you can’t use without a mouse. These are the questions people ask me before commissioning anything in 3D, each with its measured proof. They come from my published projects, right below.",
-      "items": [
-        {
-          "id": "speed",
-          "title": "Won't it be slow on a phone?",
-          "description": "It doesn't have to be. It's built for phones from the start: textures sized for each screen, 3D loaded when it's needed, and nothing redrawn unless it moves. It holds for a heavy scene too: the kitchen configurator, a whole home with its lighting, scores 88–91 on mobile."
-        },
-        {
-          "id": "seo",
-          "title": "Will Google find it?",
-          "description": "Google doesn't look inside a 3D scene: it reads text. So everything that matters is also in HTML, with its own address for each room or product. The 3D sits on top of the text, not instead of it."
-        },
-        {
-          "id": "reader",
-          "title": "Can anyone use it?",
-          "description": "Yes: with a mouse, a finger, a keyboard or a screen reader. And without dragging, because there are buttons to turn and zoom. VETA and Inside the Frame meet WCAG 2.2 AA, the European accessibility standard, and their audits are published."
-        },
-        {
-          "id": "fallback",
-          "title": "What if the phone or browser can't handle 3D?",
-          "description": "Nobody is left out. If the device can't cope, the site shows the same content without 3D: VETA, the index of all 48 surfaces with their photos; Inside the Frame, every work with its description."
-        },
-        {
-          "id": "motion",
-          "title": "Won't it make people dizzy?",
-          "description": "If your system asks for less motion, the experience stays still. And anything that moves on its own can be paused."
-        }
-      ],
-      "proofs": {
-        "speed": {
-          "label": "Inside the Frame on a phone, according to Lighthouse",
-          "stats": [
-            {
-              "value": "99–100",
-              "label": "performance"
-            },
-            {
-              "value": "< 2.5 s",
-              "label": "until the main content shows, what Google rates as good"
-            },
-            {
-              "value": "< 25 KB",
-              "label": "of code to start"
-            }
-          ],
-          "note": "Measured on 10 October 2026 on all five pages: the entrance hall and the four rooms."
-        },
-        "seo": {
-          "label": "How a room from Inside the Frame shows up on Google",
-          "url": "artgallery360.art › wave",
-          "title": "Wave: Under the Wave off Kanagawa — Inside the Frame",
-          "description": "Katsushika Hokusai, c. 1830–32. A wall of Prussian blue rears over three fishing boats, and Mount Fuji — the subject of the whole series — is the smallest thing in the picture.",
-          "note": "The page's real title and description. All five pages, the entrance hall and the four rooms, have their own."
-        },
-        "reader": {
-          "label": "What NVDA, a screen reader, said while going through Inside the Frame with the keyboard",
-          "lines": [
-            {
-              "lang": "",
-              "parts": [
-                {
-                  "text": "Room III, Stillness: 360 degrees view inside Water Lily Pond, 360 degrees view"
-                }
-              ]
-            },
-            {
-              "lang": "es",
-              "parts": [
-                {
-                  "text": "Things to look for",
-                  "lang": "en"
-                },
-                {
-                  "text": ", lista, con 3 elementos, "
-                },
-                {
-                  "text": "Weeping willows",
-                  "lang": "en"
-                },
-                {
-                  "text": ", botón, expandido"
-                }
-              ]
-            },
-            {
-              "lang": "es",
-              "parts": [
-                {
-                  "text": "Rooms",
-                  "lang": "en"
-                },
-                {
-                  "text": ", botón, abre diálogo"
-                }
-              ]
-            }
-          ],
-          "note": "The site is in English; NVDA was set to Spanish. Recorded on 9 October 2026.",
-          "sheetsLabel": "Both audits, published (in Spanish):"
-        },
-        "fallback": {
-          "label": "Both sites in a browser without 3D",
-          "veta": "VETA without 3D: the surface index, with the photo, name and finish of each one.",
-          "insideTheFrame": "Inside the Frame without 3D: the Wave room as text, with the painting, its artist and its points of interest."
-        },
-        "motion": {
-          "lead": "Right now your system asks for",
-          "normal": "normal motion",
-          "reduced": "less motion",
-          "note": "If you change the setting, this page adapts instantly."
-        }
-      }
+      "lead": "Slow, invisible to Google and impossible without a mouse. Measured on my live projects:",
+      "bigStats": [{"value": "99–100", "label": "performance on a phone, according to Lighthouse. Being 3D doesn’t make it slow."}, {"value": "< 2.5 s", "label": "until the main content shows, what Google rates as good. And everything is in text too, with its own page: Google finds it."}, {"value": "WCAG 2.2 AA", "label": "Usable with a mouse, a finger, a keyboard and a screen reader. The audit is published."}],
+      "footnote": "And no one is left out: if the phone can’t handle 3D, the site shows the same without it, and if your system asks for less motion, it stays still. Figures for Inside the Frame on a phone, measured on 10 October 2026.",
+      "sheetVeta": "VETA accessibility report",
+      "sheetFrame": "Inside the Frame accessibility report",
+      "title": "3D has a bad reputation. Usually deserved."
     },
     "process": {
       "label": "How I work",

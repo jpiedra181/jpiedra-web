@@ -1,0 +1,136 @@
+---
+//@ts-nocheck
+import type { Lang } from "../../../types"
+import { useTranslations } from "../../../i18n/utils"
+import { projects, projectHref } from "../../../data/projects"
+import SectionLabel from "../../ui/SectionLabel.astro"
+import MaterialSwatches from "../../ui/MaterialSwatches.astro"
+
+// «Pruébalo aquí»: la luz sobre tres acabados de la misma piedra, en la propia
+// página. Es la técnica de VETA, y lo primero que se toca de verdad.
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+const copy = t.immersive.tryIt
+const swatches = t.immersive.hero.swatches
+---
+
+<section id="pruebalo" aria-labelledby="pruebalo-title" class="tryit" data-tryit>
+    <div class="tryit-glow" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        <div class="tryit-grid">
+            <div class="tryit-copy">
+                <div data-wipe>
+                    <SectionLabel text={copy.label} />
+                </div>
+                <h2
+                    id="pruebalo-title"
+                    data-split
+                    class="font-heading text-[clamp(3rem,7vw,6.5rem)] leading-[0.98] text-text-primary"
+                >
+                    {copy.title}
+                </h2>
+                <p data-reveal class="text-lg lg:text-xl text-text-secondary leading-relaxed mt-6 md:mt-8 max-w-md">
+                    {copy.text}
+                </p>
+                <p data-reveal class="tryit-foot text-sm text-text-secondary mt-8">
+                    {copy.foot}
+                    <a href={projectHref(projects.veta, lang)} target="_blank" rel="noopener">
+                        {copy.open} <span aria-hidden="true">↗</span>
+                        <span class="sr-only">({t.projectSheet.newWindow})</span>
+                    </a>
+                </p>
+            </div>
+
+            <div class="tryit-piece" data-reveal>
+                <MaterialSwatches copy={swatches} />
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { initMaterialSwatches } from "../../../scripts/material-swatches"
+
+    const section = document.querySelector<HTMLElement>("[data-tryit]")
+    const figure = section?.querySelector<HTMLElement>("[data-swatches]")
+    if (section && figure) {
+        const destroy = initMaterialSwatches({
+            area: section,
+            stage: figure.querySelector(".swatches-stage")!,
+            canvas: figure.querySelector("canvas")!,
+            slots: [...figure.querySelectorAll<HTMLElement>(".swatches-slot")],
+            slider: figure.querySelector("input")!,
+            glow: figure.querySelector<HTMLElement>(".swatches-glow") ?? undefined,
+        })
+        document.addEventListener("astro:before-swap", destroy, { once: true })
+    }
+</script>
+
+<style>
+    .tryit {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding-block: clamp(6rem, 12vw, 10rem);
+        background: #07080b;
+        border-block: 1px solid var(--color-border);
+    }
+
+    /* Un foco cálido, como el de una mesa de muestras. */
+    .tryit-glow {
+        position: absolute;
+        z-index: -1;
+        right: -10%;
+        top: 50%;
+        width: min(70rem, 120vw);
+        aspect-ratio: 1;
+        transform: translateY(-50%);
+        background: radial-gradient(closest-side, rgb(232 200 114 / 0.12), transparent);
+        pointer-events: none;
+    }
+
+    .tryit-grid {
+        display: grid;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .tryit-piece {
+        width: 100%;
+        max-width: min(38rem, 62svh);
+        margin-inline: auto;
+    }
+
+    .tryit-foot a {
+        margin-left: 0.25rem;
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+        text-decoration-thickness: 1px;
+    }
+
+    .tryit-foot a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    .tryit :global(.swatches-stage) {
+        max-height: none;
+    }
+
+    @media (min-width: 64rem) {
+        .tryit-grid {
+            grid-template-columns: 5fr 6fr;
+            gap: 6rem;
+        }
+
+        .tryit-piece {
+            margin-inline: auto 0;
+        }
+    }
+</style>

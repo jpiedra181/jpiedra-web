@@ -1,12 +1,6 @@
-import type { ContourMapData, ElevationProfileData } from "../types"
-import heroMap from "./terrain/clasica/mapa-hero.json"
-import penalaraMap from "./terrain/clasica/mapa-penalara.json"
-import sietePicosMap from "./terrain/clasica/mapa-siete-picos.json"
+import type { ElevationProfileData } from "../types"
 import granjaPenalaraProfile from "./terrain/clasica/perfil-granja-penalara.json"
 
 // Los JSON salen de build_classic_maps.py (MDT25 del IGN y agua de
 // OpenStreetMap). TypeScript los infiere con arrays sueltos: aquí se tipan.
-export const penalaraMassif = heroMap as ContourMapData
-export const penalaraSummit = penalaraMap as ContourMapData
-export const sietePicosSummit = sietePicosMap as ContourMapData
 export const laGranjaToPenalara = granjaPenalaraProfile as ElevationProfileData

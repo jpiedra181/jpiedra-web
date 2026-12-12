@@ -3,8 +3,9 @@ import type { Lang } from "../../types"
 import BaseLayout from "../layout/BaseLayout.astro"
 import Hero from "../sections/immersive/Hero.astro"
 import Problem from "../sections/immersive/Problem.astro"
-import Projects from "../sections/Projects.astro"
-import Doubts from "../sections/immersive/Doubts.astro"
+import Showcase from "../sections/immersive/Showcase.astro"
+import TryIt from "../sections/immersive/TryIt.astro"
+import Proof from "../sections/immersive/Proof.astro"
 import Process from "../sections/immersive/Process.astro"
 import Faq from "../sections/Faq.astro"
 import Contact from "../sections/Contact.astro"
@@ -48,25 +49,15 @@ const structuredData = [
          medida), cómo trabajamos, lo práctico y el formulario. -->
     <Hero lang={lang} />
     <Problem lang={lang} />
-    <Projects
-        lang={lang}
-        id="proyectos"
-        label={copy.proof.label}
-        title={copy.proof.title}
-        intro={copy.proof.intro}
-        slugs={["luxuryVilla", "kitchenConfigurator", "veta", "insideTheFrame"]}
-        cases={copy.proof.cases}
-        problemLabel={copy.proof.problemLabel}
-        note={copy.proof.note}
-    />
-    <Doubts lang={lang} />
+    <TryIt lang={lang} />
+    <Showcase lang={lang} />
+    <Proof lang={lang} />
     <Process lang={lang} />
     <Faq id="lo-practico" copy={copy.faq} />
     <Contact
         lang={lang}
         title={copy.contact.title}
         subtitle={copy.contact.subtitle}
-        summit="penalara"
         budget={{
             label: copy.hero.budgetLabel,
             hint: copy.hero.budgetHint,

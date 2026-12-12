@@ -436,162 +436,6 @@
       "note": "Caso real anonimizado. No se nombra ni se identifica a la organización auditada: el objetivo es enseñar el método, no señalar a nadie."
     }
   },
-  "home": {
-    "meta": {
-      "title": "Javier Piedra · Diseño y desarrollo web: 3D y accesibilidad",
-      "description": "¿Quieres 3D sin que tu web vaya lenta? ¿Te piden que cumpla la ley de accesibilidad? Experiencias web 3D rápidas y accesibilidad WCAG 2.2 AA, con pruebas."
-    },
-    "hero": {
-      "label": "Javier Piedra · Diseño y desarrollo web",
-      "titleStart": "La parte",
-      "titleHighlight": "difícil",
-      "titleEnd": "de la web.",
-      "subtitle": "¿Quieres 3D en tu web, pero te da miedo que vaya lenta y que Google te castigue? ¿Te preguntan si cumple la ley de accesibilidad y no sabes qué contestar? Las dos cosas tienen solución, y ninguna viene en una plantilla. Empieza por la tuya:",
-      "ctaImmersive": "Experiencias 3D",
-      "ctaAccessibility": "Accesibilidad web",
-      "sheet": {
-        "sources": "Relieve: MDT25 © Instituto Geográfico Nacional. Agua: © colaboradores de OpenStreetMap.",
-        "view3d": "Ver la versión 3D",
-        "hint": "Pasa el cursor por el plano, o llega con Tab y usa las flechas: te da la cota de cada punto.",
-        "explorer": "Plano del macizo de Peñalara. Usa las flechas para leer la cota de cada punto; con Mayúsculas, a pasos largos.",
-        "explorerRole": "plano"
-      }
-    },
-    "disciplines": {
-      "label": "Elige tu caso",
-      "title": "¿Cuál de las dos te suena?",
-      "subtitle": "Son dos problemas distintos, con soluciones distintas. Elige el tuyo: en su página tienes cómo lo resuelvo y pruebas que puedes abrir en tu móvil.",
-      "symptomsLabel": "Te suena si…",
-      "items": [
-        {
-          "key": "immersive",
-          "audience": "Cerámica, piedra, mobiliario, museos y turismo",
-          "title": "Quieres 3D, pero temes que hunda tu web",
-          "symptoms": [
-            "Piensas que el 3D pesa tanto que tu web tardará una eternidad en cargar.",
-            "Te han dicho que Google lo penaliza y que perderás visitas.",
-            "Has visto webs 3D preciosas que en el móvil se quedan colgadas."
-          ],
-          "solution": "Se construye para el móvil desde el principio y se mide antes de entregar: Inside the Frame, una sala 3D entera, saca 99–100 de rendimiento en el móvil. Y Google lee todo lo importante, porque también va en texto.",
-          "cta": "Ver experiencias 3D"
-        },
-        {
-          "key": "accessibility",
-          "audience": "Tiendas online, reservas, servicios y administraciones",
-          "title": "Te piden que tu web cumpla la ley",
-          "symptoms": [
-            "Te preguntan si tu web cumple la Ley 11/2023 y no sabes qué contestar.",
-            "Alguien intenta comprarte y no puede: un formulario que no va con teclado, un botón sin nombre.",
-            "Te han ofrecido un plugin que lo arregla todo con un clic. No lo arregla."
-          ],
-          "solution": "Audito tu web con WCAG 2.2 AA, te digo qué falla y a quién deja fuera, y lo arreglo si quieres. Con los precios publicados.",
-          "cta": "Ver accesibilidad web"
-        }
-      ],
-      "both": {
-        "text": "¿Las dos a la vez? Pasa más de lo que parece: un catálogo 3D también tiene que poder usarlo cualquiera.",
-        "link": "Cuéntamelo"
-      },
-      "common": {
-        "label": "Tus dudas",
-        "title": "Lo que te frena, resuelto de serie.",
-        "intro": "Vengas por el 3D o por la accesibilidad, estas cuatro cosas van incluidas.",
-        "items": [
-          {
-            "key": "speed",
-            "question": "¿Irá lenta?",
-            "answer": "No tiene por qué. Se carga solo lo que hace falta y se mide en un móvil de gama media. Inside the Frame, con su sala 3D, saca 99–100 de rendimiento en el móvil.",
-            "visual": {
-              "score": "99",
-              "scoreLabel": "Lighthouse, en el móvil",
-              "source": "Inside the Frame",
-              "stats": [
-                {
-                  "value": "< 2,5 s",
-                  "label": "hasta verse"
-                },
-                {
-                  "value": "< 25 KB",
-                  "label": "para arrancar"
-                }
-              ]
-            }
-          },
-          {
-            "key": "mobile",
-            "question": "¿Se verá bien en el móvil?",
-            "answer": "Se diseña primero para el móvil y se prueba a 320 píxeles de ancho y con la letra ampliada. Si algo no cabe, se reordena. No se esconde.",
-            "visual": {
-              "width": "320 px"
-            }
-          },
-          {
-            "key": "access",
-            "question": "¿La podrá usar cualquiera?",
-            "answer": "Con ratón, con el dedo, con teclado y con lector de pantalla. Con WCAG 2.2 AA, que cubre lo que hoy exige la ley, y comprobado a mano, no solo con herramientas.",
-            "visual": {
-              "key": "Tab",
-              "button": "Rooms",
-              "reader": "NVDA",
-              "speech": "Rooms, botón, abre diálogo"
-            }
-          },
-          {
-            "key": "google",
-            "question": "¿Me hundirá en Google?",
-            "answer": "Google no mira dentro del 3D: lee texto. Así que lo importante va también en HTML, con su título y su descripción. El 3D va encima del texto, no en su lugar.",
-            "visual": {
-              "url": "artgallery360.art › wave",
-              "title": "Wave: Under the Wave off Kanagawa — Inside the Frame",
-              "description": "Katsushika Hokusai, c. 1830–32. A wall of Prussian blue rears over three fishing boats…"
-            }
-          }
-        ]
-      }
-    },
-    "work": {
-      "label": "Proyectos",
-      "title": "No te lo cuento. Pruébalo.",
-      "intro": "Cuatro proyectos propios en vivo y un caso real de accesibilidad. Ábrelos en el móvil y prueba también con el teclado."
-    },
-    "about": {
-      "profileTitle": "El camino hasta aquí",
-      "profileCaption": "Perfil real del terreno, con el MDT25 del IGN: 6,7 km y 1238 m de desnivel. Mi trayectoria también ha sido cuesta arriba.",
-      "start": "Salida",
-      "milestonesLabel": "Trayectoria",
-      "milestones": [
-        {
-          "title": "Topografía",
-          "text": "Ingeniería en Topografía: medir, calcular y ser preciso."
-        },
-        {
-          "title": "Fábrica",
-          "text": "Peón en fábricas: ver cómo funcionan las cosas de verdad."
-        },
-        {
-          "title": "Desarrollo web",
-          "text": "Juntar la precisión técnica con resolver problemas prácticos."
-        },
-        {
-          "title": "Hoy",
-          "text": "Experiencias 3D y accesibilidad: la parte difícil de la web."
-        }
-      ]
-    },
-    "summit": {
-      "label": "Cumbre"
-    },
-    "altimeter": {
-      "start": "Salida",
-      "end": "Cumbre"
-    },
-    "restore": {
-      "title": "Fin del mundo.",
-      "text": "De la sierra solo queda el plano.",
-      "link": "Reconstruirla en 3D",
-      "close": "Cerrar aviso"
-    }
-  },
   "immersive": {
     "meta": {
       "title": "Experiencias web 3D rápidas y accesibles · Javier Piedra",
@@ -606,6 +450,12 @@
       "ctaPrimary": "Pide presupuesto",
       "ctaSecondary": "Ver proyectos",
     "priceLine": "Proyectos desde 1.500 € · Te respondo en 24 horas laborables",
+    "reelLabel": "Villa Meridiana · Vivienda",
+    "reelText": "Una casa en venta que se visita en un día, del amanecer a la noche.",
+    "reelOpen": "Abrir la villa",
+    "reelPause": "Pausar el vídeo",
+    "reelPlay": "Reproducir el vídeo",
+    "reelNewTab": "(se abre en una pestaña nueva)",
     "budgetLabel": "Presupuesto orientativo",
     "budgetHint": "(opcional)",
     "budgetOptions": ["Menos de 1.500 €", "1.500 – 3.000 €", "3.000 – 6.000 €", "Más de 6.000 €", "Aún no lo sé"],
@@ -663,6 +513,7 @@
       "intro": "No son encargos de clientes: los hice para demostrar lo que el 3D puede hacer por un negocio. Los cuatro están publicados y medidos en el móvil, y VETA e Inside the Frame, además, auditados en accesibilidad.",
       "note": "Rendimiento medido con Lighthouse en modo móvil: VETA e Inside the Frame, el 10 de octubre de 2026; el configurador, el 15 de noviembre de 2026.",
       "problemLabel": "El problema",
+      "detailsLabel": "Detalles",
       "cases": {
         "luxuryVilla": {
           "category": "Vivienda · Recorrido 3D",
@@ -758,121 +609,21 @@
         }
       }
     },
+    "tryIt": {
+      "label": "Pruébalo aquí",
+      "title": "Mueve la luz.",
+      "text": "La misma piedra con tres acabados. Pasa el cursor por encima, o arrastra el dedo, y mira cómo responde cada uno. Eso es lo que una foto no puede enseñar.",
+      "foot": "Es la técnica de VETA, un catálogo de 48 superficies que se eligen así.",
+      "open": "Abrir VETA"
+    },
     "doubts": {
       "label": "Las pruebas",
-      "title": "El 3D tiene mala fama. Casi siempre, con razón.",
-      "subtitle": "Webs que tardan una eternidad en cargar, que Google no entiende y que sin ratón no hay forma de usar. Estas son las dudas que me plantean antes de encargar algo en 3D, cada una con su prueba medida. Salen de mis proyectos publicados, que tienes justo debajo.",
-      "items": [
-        {
-          "id": "speed",
-          "title": "¿Irá lenta en el móvil?",
-          "description": "No tiene por qué. Se construye para el móvil desde el principio: texturas a la medida de cada pantalla, el 3D se carga cuando hace falta y nada se vuelve a pintar si no se mueve. Vale también para una escena pesada: el configurador de cocina, una vivienda entera con su luz, saca 88–91 en el móvil."
-        },
-        {
-          "id": "seo",
-          "title": "¿Me encontrará Google?",
-          "description": "Google no mira dentro de una escena 3D: lee texto. Así que todo lo que importa está también en HTML, con una dirección propia para cada sala o producto. El 3D va encima del texto, no en su lugar."
-        },
-        {
-          "id": "reader",
-          "title": "¿La podrá usar cualquiera?",
-          "description": "Sí: con ratón, con el dedo, con teclado y con lector de pantalla. Y sin tener que arrastrar, porque hay botones para girar y acercar. VETA e Inside the Frame cumplen WCAG 2.2 AA, la norma europea de accesibilidad, y su auditoría está publicada."
-        },
-        {
-          "id": "fallback",
-          "title": "¿Y si el móvil o el navegador no pueden con el 3D?",
-          "description": "Nadie se queda fuera. Si el dispositivo no puede, la web enseña lo mismo sin 3D: VETA, el índice de las 48 superficies con sus fotos; Inside the Frame, cada obra con su descripción."
-        },
-        {
-          "id": "motion",
-          "title": "¿No mareará?",
-          "description": "Si tu sistema pide menos movimiento, la experiencia se queda quieta. Y lo que se mueve solo se puede pausar."
-        }
-      ],
-      "proofs": {
-        "speed": {
-          "label": "Inside the Frame en un móvil, según Lighthouse",
-          "stats": [
-            {
-              "value": "99–100",
-              "label": "de rendimiento"
-            },
-            {
-              "value": "< 2,5 s",
-              "label": "hasta ver el contenido principal, lo que Google considera bueno"
-            },
-            {
-              "value": "< 25 KB",
-              "label": "de código para arrancar"
-            }
-          ],
-          "note": "Medido el 10 de octubre de 2026 en sus cinco páginas: el vestíbulo y las cuatro salas."
-        },
-        "seo": {
-          "label": "Así sale una sala de Inside the Frame en Google",
-          "url": "artgallery360.art › wave",
-          "title": "Wave: Under the Wave off Kanagawa — Inside the Frame",
-          "description": "Katsushika Hokusai, c. 1830–32. A wall of Prussian blue rears over three fishing boats, and Mount Fuji — the subject of the whole series — is the smallest thing in the picture.",
-          "note": "Título y descripción reales de la página. Las cinco páginas, el vestíbulo y las cuatro salas, tienen los suyos."
-        },
-        "reader": {
-          "label": "Lo que dijo NVDA, un lector de pantalla, al recorrer Inside the Frame con el teclado",
-          "lines": [
-            {
-              "lang": "en",
-              "parts": [
-                {
-                  "text": "Room III, Stillness: 360 degrees view inside Water Lily Pond, 360 degrees view"
-                }
-              ]
-            },
-            {
-              "lang": "",
-              "parts": [
-                {
-                  "text": "Things to look for",
-                  "lang": "en"
-                },
-                {
-                  "text": ", lista, con 3 elementos, "
-                },
-                {
-                  "text": "Weeping willows",
-                  "lang": "en"
-                },
-                {
-                  "text": ", botón, expandido"
-                }
-              ]
-            },
-            {
-              "lang": "",
-              "parts": [
-                {
-                  "text": "Rooms",
-                  "lang": "en"
-                },
-                {
-                  "text": ", botón, abre diálogo"
-                }
-              ]
-            }
-          ],
-          "note": "La web está en inglés y NVDA, en español. Grabado el 9 de octubre de 2026.",
-          "sheetsLabel": "Las dos auditorías, publicadas:"
-        },
-        "fallback": {
-          "label": "Las dos webs en un navegador sin 3D",
-          "veta": "VETA sin 3D: el índice de superficies, con la foto, el nombre y el acabado de cada una.",
-          "insideTheFrame": "Inside the Frame sin 3D: la sala Wave como texto, con la obra, su autor y sus puntos de interés."
-        },
-        "motion": {
-          "lead": "Tu sistema pide ahora",
-          "normal": "movimiento normal",
-          "reduced": "menos movimiento",
-          "note": "Si cambias el ajuste, esta página se adapta al momento."
-        }
-      }
+      "lead": "Lenta, invisible para Google e imposible sin ratón. En mis proyectos publicados, medido:",
+      "bigStats": [{"value": "99–100", "label": "de rendimiento en el móvil, según Lighthouse. Que sea 3D no la hace lenta."}, {"value": "< 2,5 s", "label": "hasta ver el contenido principal, lo que Google considera bueno. Y todo está también en texto, con su propia página: Google lo encuentra."}, {"value": "WCAG 2.2 AA", "label": "Se usa con ratón, con el dedo, con teclado y con lector de pantalla. La auditoría está publicada."}],
+      "footnote": "Y nadie se queda fuera: si el móvil no puede con el 3D, la web enseña lo mismo sin él, y si tu sistema pide menos movimiento, se queda quieta. Cifras de Inside the Frame en un móvil, medidas el 10 de octubre de 2026.",
+      "sheetVeta": "Ficha de accesibilidad de VETA",
+      "sheetFrame": "Ficha de accesibilidad de Inside the Frame",
+      "title": "El 3D tiene mala fama. Casi siempre, con razón."
     },
     "process": {
       "label": "Cómo trabajo",
@@ -1334,41 +1085,6 @@
         }
       }
     }
-  },
-  "survey3d": {
-    "meta": {
-      "title": "Javier Piedra · Experiencias web 3D y accesibilidad",
-      "description": "Webs y experiencias 3D rápidas en cualquier móvil, que Google entiende y que puede usar todo el mundo, cumpliendo la ley de accesibilidad."
-    },
-    "eyebrow": "Javier Piedra · Diseño y desarrollo web",
-    "titleStart": "La parte",
-    "titleHighlight": "difícil",
-    "titleEnd": "de la web.",
-    "subtitle": "Webs y catálogos 3D que cargan rápido en cualquier móvil, que Google entiende y que puede usar todo el mundo. Lo que una plantilla no resuelve.",
-    "hint": "Arrastra para girar la sierra. Cada cumbre responde a una pregunta.",
-    "more": "Qué hago",
-    "close": "Cerrar",
-    "sceneDescription": "Mapa en relieve de la Sierra de Guadarrama, dibujado con curvas de nivel doradas. Tres cumbres llevan un vértice geodésico: Peñalara, Siete Picos y La Mujer Muerta. Cada una es un apartado de la web. El cielo, la luz y el tiempo son los de la sierra en este momento, y de noche se encienden las luces de los pueblos.",
-    "dataLabel": "Datos",
-    "classic": "Versión clásica",
-    "pause": "Pausar movimiento",
-    "sound": "Sonido",
-    "rotate": {
-      "label": "Girar la sierra",
-      "left": "Girar a la izquierda",
-      "right": "Girar a la derecha"
-    },
-    "nav": {
-      "label": "Principal",
-      "blog": "Blog",
-      "contact": "Hablemos"
-    },
-    "menu": "Menú",
-    "homeLabel": "Javier Piedra, inicio",
-    "verticesLabel": "Apartados",
-    "caption": "Sierra de Guadarrama",
-    "destroy": "Fin del mundo",
-    "destroyDescription": "Un meteorito arrasa la sierra y te lleva a la versión clásica."
   },
   "projectSheet": {
     "sheet": "Hoja",

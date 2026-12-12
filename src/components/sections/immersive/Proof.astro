@@ -1,0 +1,203 @@
+---
+//@ts-nocheck
+import type { Lang } from "../../../types"
+import { useTranslations } from "../../../i18n/utils"
+import { projects } from "../../../data/projects"
+import SectionLabel from "../../ui/SectionLabel.astro"
+
+// Las dudas del 3D (lenta, invisible para Google, imposible sin ratón),
+// respondidas con tres cifras medidas en los proyectos publicados.
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+const copy = t.immersive.doubts
+// Las fichas solo existen en castellano: desde la versión inglesa se avisa con hreflang.
+const sheetHreflang = lang === "es" ? undefined : "es"
+const sheets = [
+    { name: copy.sheetVeta, href: projects.veta.accessibilitySheet },
+    { name: copy.sheetFrame, href: projects.insideTheFrame.accessibilitySheet },
+]
+---
+
+<section id="pruebas" aria-labelledby="pruebas-title" class="proof" data-proof>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        <div class="max-w-3xl">
+            <div data-wipe>
+                <SectionLabel text={copy.label} />
+            </div>
+            <h2
+                id="pruebas-title"
+                data-split
+                class="font-heading text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.05] text-text-primary"
+            >
+                {copy.title}
+            </h2>
+            <p data-reveal class="text-[clamp(1rem,1.4vw,1.25rem)] leading-relaxed text-text-secondary mt-6 md:mt-8">
+                {copy.lead}
+            </p>
+        </div>
+
+        <ul role="list" class="proof-stats">
+            {
+                copy.bigStats.map((stat) => (
+                    <li class="proof-stat">
+                        <span class="proof-line" aria-hidden="true" />
+                        <strong class="proof-value font-heading">{stat.value}</strong>
+                        <span class="proof-label">{stat.label}</span>
+                    </li>
+                ))
+            }
+        </ul>
+
+        <div class="proof-foot" data-reveal>
+            <p class="text-text-secondary leading-relaxed">{copy.footnote}</p>
+            <p class="proof-sheets text-sm">
+                {
+                    sheets.map((sheet) => (
+                        <a href={sheet.href} hreflang={sheetHreflang}>
+                            {sheet.name} <span aria-hidden="true">→</span>
+                        </a>
+                    ))
+                }
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Las cifras entran cuando la lista llega a la pantalla: la línea se dibuja
+    // y el número sube. Con movimiento reducido, ya están puestas (CSS).
+    const list = document.querySelector<HTMLElement>("[data-proof] .proof-stats")
+    if (list) {
+        new IntersectionObserver(
+            ([entry], observer) => {
+                if (!entry.isIntersecting) return
+                list.classList.add("is-in")
+                observer.disconnect()
+            },
+            { threshold: 0.3 },
+        ).observe(list)
+    }
+</script>
+
+<style>
+    .proof {
+        position: relative;
+        padding-block: clamp(6rem, 12vw, 10rem);
+    }
+
+    .proof-stats {
+        display: grid;
+        gap: 3rem;
+        margin: clamp(3.5rem, 7vw, 6rem) 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .proof-stat {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 1.75rem;
+    }
+
+    .proof-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, var(--color-accent), rgb(232 200 114 / 0.15));
+        transform-origin: 0 50%;
+    }
+
+    .proof-value {
+        font-size: clamp(3rem, 5.6vw, 5.5rem);
+        font-weight: 400;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        color: var(--color-text-primary);
+    }
+
+    .proof-label {
+        max-width: 22rem;
+        font-size: 1rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+    }
+
+    .proof-foot {
+        display: grid;
+        gap: 1.25rem;
+        max-width: 48rem;
+        margin-top: clamp(3.5rem, 6vw, 5rem);
+    }
+
+    .proof-sheets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 2rem;
+    }
+
+    .proof-sheets a {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+        text-decoration-thickness: 1px;
+    }
+
+    .proof-sheets a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    @media (min-width: 64rem) {
+        .proof-stats {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .proof-line {
+            transform: scaleX(0);
+            transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .proof-value,
+        .proof-label {
+            opacity: 0;
+            transform: translateY(28px);
+            transition:
+                opacity 0.9s ease,
+                transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .proof-label {
+            transition-delay: 0.12s;
+        }
+
+        .is-in .proof-line {
+            transform: none;
+        }
+
+        .is-in .proof-value,
+        .is-in .proof-label {
+            opacity: 1;
+            transform: none;
+        }
+
+        .is-in .proof-stat:nth-child(2) > * {
+            transition-delay: 0.15s;
+        }
+
+        .is-in .proof-stat:nth-child(3) > * {
+            transition-delay: 0.3s;
+        }
+    }
+</style>

@@ -1,0 +1,532 @@
+---
+//@ts-nocheck
+import type { Lang } from "../../../types"
+import { useTranslations } from "../../../i18n/utils"
+import { projects, projectHref, type ProjectSlug } from "../../../data/projects"
+import SectionLabel from "../../ui/SectionLabel.astro"
+import Button from "../../ui/Button.astro"
+
+// Los proyectos de la landing 3D, cada uno como una escena: el vídeo a lo
+// ancho, el problema en una frase, dos cifras y el botón para abrirlo. El resto
+// de datos medidos queda en «Detalles».
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+const proof = t.immersive.proof
+const hero = t.immersive.hero
+
+const SCENES: {
+    slug: ProjectSlug
+    video: string
+    videoSmall: string
+    poster: string
+    posterSmall: string
+    // Las dos cifras que se ven sin abrir «Detalles».
+    highlight: [number, number]
+}[] = [
+    {
+        slug: "luxuryVilla",
+        video: "/media/villa-1080.mp4",
+        videoSmall: "/media/villa-movil.mp4",
+        poster: "/media/villa-1080.webp",
+        posterSmall: "/media/villa-movil.webp",
+        highlight: [0, 2],
+    },
+    {
+        slug: "kitchenConfigurator",
+        video: "/home/cocina-1080.mp4",
+        videoSmall: "/home/cocina-movil.mp4",
+        poster: "/home/cocina-1080.webp",
+        posterSmall: "/home/cocina-movil.webp",
+        highlight: [1, 2],
+    },
+    {
+        slug: "veta",
+        video: "/home/superficies-1080.mp4",
+        videoSmall: "/home/superficies-movil.mp4",
+        poster: "/home/superficies-1080.webp",
+        posterSmall: "/home/superficies-movil.webp",
+        highlight: [2, 3],
+    },
+    {
+        slug: "insideTheFrame",
+        video: "/home/galeria-1080.mp4",
+        videoSmall: "/home/galeria-movil.mp4",
+        poster: "/home/galeria-1080.webp",
+        posterSmall: "/home/galeria-movil.webp",
+        highlight: [0, 3],
+    },
+]
+
+// Enlace secundario: la ficha de accesibilidad (en castellano) o el making-of.
+const secondaryFor = (slug: ProjectSlug) => {
+    const project = projects[slug]
+    if (project.accessibilitySheet) {
+        return {
+            href: project.accessibilitySheet,
+            label: t.projectSheet.accessibilitySheet,
+            hreflang: lang === "es" ? undefined : "es",
+        }
+    }
+    if (project.casePage) {
+        const caseLang = project.casePageLang
+        return {
+            href: project.casePage(lang),
+            label: t.projectSheet.casePage,
+            hreflang: caseLang && caseLang !== lang ? caseLang : undefined,
+        }
+    }
+    return undefined
+}
+
+const total = String(SCENES.length).padStart(2, "0")
+---
+
+<section id="proyectos" aria-labelledby="proyectos-title" class="sc-section">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-3xl">
+            <div data-wipe>
+                <SectionLabel text={proof.label} />
+            </div>
+            <h2
+                id="proyectos-title"
+                data-split
+                class="font-heading text-[clamp(2.25rem,5.5vw,5rem)] leading-[1.05] text-text-primary"
+            >
+                {proof.title}
+            </h2>
+            <p
+                data-reveal
+                class="font-body text-[clamp(1rem,1.4vw,1.25rem)] leading-relaxed text-text-secondary mt-6 md:mt-8 max-w-[45rem]"
+            >
+                {proof.intro}
+            </p>
+        </div>
+    </div>
+
+    <ol role="list" class="sc-list">
+        {
+            SCENES.map((scene, index) => {
+                const project = projects[scene.slug]
+                const item = t.portfolio.items[scene.slug]
+                const study = proof.cases[scene.slug]
+                const href = projectHref(project, lang)
+                const secondary = secondaryFor(scene.slug)
+                const shown = scene.highlight.map((i) => study.facts[i])
+                const rest = study.facts.filter((_, i) => !scene.highlight.includes(i))
+                const number = String(index + 1).padStart(2, "0")
+                return (
+                    <li class="sc" data-scene>
+                        <div class="sc-frame" data-scene-frame>
+                            <div class="sc-media" data-scene-media>
+                                <picture>
+                                    <source media="(max-aspect-ratio: 1/1)" srcset={scene.posterSmall} />
+                                    <img
+                                        src={scene.poster}
+                                        alt=""
+                                        width="1920"
+                                        height="1080"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </picture>
+                                <video
+                                    muted
+                                    loop
+                                    playsinline
+                                    preload="none"
+                                    disablepictureinpicture
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                    data-src={scene.video}
+                                    data-src-small={scene.videoSmall}
+                                />
+                            </div>
+                            <button
+                                type="button"
+                                class="sc-toggle"
+                                data-video-toggle
+                                data-label-pause={hero.reelPause}
+                                data-label-play={hero.reelPlay}
+                                aria-label={hero.reelPlay}
+                                hidden
+                            >
+                                <svg class="sc-icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+                                    <path d="M4 3h3v10H4zM9 3h3v10H9z" />
+                                </svg>
+                                <svg class="sc-icon-play" viewBox="0 0 16 16" aria-hidden="true">
+                                    <path d="M4 2.5v11l9-5.5z" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="sc-body max-w-7xl mx-auto px-6 lg:px-8">
+                            <div class="sc-head" data-reveal>
+                                <p class="sc-category">
+                                    <span class="sc-num" aria-hidden="true">{number} / {total}</span>
+                                    {study.category}
+                                </p>
+                                <h3 class="sc-title font-heading text-text-primary">{item.title}</h3>
+                                <p class="sc-problem font-heading text-accent">{study.problem}</p>
+                            </div>
+
+                            <dl class="sc-facts" data-reveal>
+                                {shown.map((fact) => (
+                                    <div class="sc-fact">
+                                        <dt class="sc-fact-value font-heading text-text-primary">{fact.value}</dt>
+                                        <dd class="sc-fact-label text-sm text-text-secondary">{fact.label}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+
+                            <div class="sc-actions" data-reveal>
+                                <Button href={href} variant="primary" target="_blank" rel="noopener">
+                                    {item.cta}
+                                    <span aria-hidden="true">↗</span>
+                                    <span class="sr-only">({t.projectSheet.newWindow})</span>
+                                </Button>
+                                {secondary && (
+                                    <a class="sc-secondary" href={secondary.href} hreflang={secondary.hreflang}>
+                                        {secondary.label} <span aria-hidden="true">→</span>
+                                    </a>
+                                )}
+                            </div>
+
+                            <details class="sc-details">
+                                <summary>
+                                    {proof.detailsLabel}
+                                    <span class="sc-details-icon" aria-hidden="true" />
+                                </summary>
+                                <div class="sc-details-body">
+                                    <p class="text-text-secondary leading-relaxed">{study.description}</p>
+                                    <dl class="sc-facts sc-facts--more">
+                                        {rest.map((fact) => (
+                                            <div class="sc-fact">
+                                                <dt class="sc-fact-value font-heading text-text-primary">{fact.value}</dt>
+                                                <dd class="sc-fact-label text-sm text-text-secondary">{fact.label}</dd>
+                                            </div>
+                                        ))}
+                                    </dl>
+                                </div>
+                            </details>
+                        </div>
+                    </li>
+                )
+            })
+        }
+    </ol>
+
+    <p class="max-w-7xl mx-auto px-6 lg:px-8 text-sm text-text-secondary">{proof.note}</p>
+</section>
+
+<script>
+    import { gsap } from "gsap"
+    import { ScrollTrigger } from "gsap/ScrollTrigger"
+    import { initSceneVideo } from "../../../scripts/scene-video"
+
+    gsap.registerPlugin(ScrollTrigger)
+
+    const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")]
+    const cleanups = scenes.map((scene) => initSceneVideo(scene.querySelector<HTMLElement>("[data-scene-frame]")!))
+
+    // La escena se abre como un telón: el marco pasa de una ventana con
+    // margen y esquinas redondas a todo el ancho, y el vídeo se asienta.
+    const mm = gsap.matchMedia()
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+        scenes.forEach((scene) => {
+            const frame = scene.querySelector<HTMLElement>("[data-scene-frame]")!
+            const media = scene.querySelector<HTMLElement>("[data-scene-media]")!
+            gsap.fromTo(
+                frame,
+                { clipPath: "inset(8% 7% 8% 7% round 1.5rem)" },
+                {
+                    clipPath: "inset(0% 0% 0% 0% round 0rem)",
+                    ease: "none",
+                    scrollTrigger: { trigger: frame, start: "top 90%", end: "top 15%", scrub: 0.6 },
+                },
+            )
+            gsap.fromTo(
+                media,
+                { scale: 1.18 },
+                {
+                    scale: 1,
+                    ease: "none",
+                    scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
+                },
+            )
+        })
+    })
+
+    document.addEventListener(
+        "astro:before-swap",
+        () => {
+            mm.revert()
+            cleanups.forEach((cleanup) => cleanup())
+        },
+        { once: true },
+    )
+</script>
+
+<style>
+    .sc-section {
+        position: relative;
+        padding-block: clamp(6rem, 12vw, 10rem);
+    }
+
+    .sc-list {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(6rem, 12vw, 11rem);
+        margin: clamp(4rem, 8vw, 7rem) 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .sc-frame {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: #0d0f13;
+    }
+
+    @media (min-aspect-ratio: 1/1) {
+        .sc-frame {
+            aspect-ratio: auto;
+            height: min(88svh, 56.25vw);
+        }
+    }
+
+    .sc-media {
+        position: absolute;
+        inset: 0;
+        will-change: transform;
+    }
+
+    .sc-media img,
+    .sc-media video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .sc-media video {
+        opacity: 0;
+        transition: opacity 0.8s ease;
+    }
+
+    .sc-frame.is-playing .sc-media video {
+        opacity: 1;
+    }
+
+    /* Velo inferior para el botón de pausa. */
+    .sc-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgb(0 0 0 / 0.45), transparent 30%);
+        pointer-events: none;
+    }
+
+    .sc-toggle {
+        position: absolute;
+        z-index: 1;
+        right: clamp(1.25rem, 4vw, 3rem);
+        bottom: clamp(1rem, 3vw, 2.25rem);
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        border: 1px solid rgb(255 255 255 / 0.35);
+        background: rgb(0 0 0 / 0.35);
+        color: #fff;
+        backdrop-filter: blur(6px);
+        transition: background-color 0.2s ease;
+    }
+
+    .sc-toggle:hover {
+        background: rgb(0 0 0 / 0.6);
+    }
+
+    .sc-toggle:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+    }
+
+    .sc-toggle svg {
+        width: 0.9rem;
+        height: 0.9rem;
+        fill: currentColor;
+    }
+
+    .sc-icon-play,
+    .sc-toggle.is-paused .sc-icon-pause {
+        display: none;
+    }
+
+    .sc-toggle.is-paused .sc-icon-play {
+        display: block;
+    }
+
+    .sc-body {
+        display: grid;
+        gap: 2.5rem;
+        margin-top: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .sc-num {
+        margin-right: 0.75rem;
+        padding-right: 0.75rem;
+        border-right: 1px solid rgb(232 200 114 / 0.4);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .sc-category {
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+    }
+
+    .sc-title {
+        margin-top: 0.75rem;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        line-height: 1.05;
+    }
+
+    .sc-problem {
+        margin-top: 1rem;
+        font-size: clamp(1.25rem, 2vw, 1.6rem);
+        font-style: italic;
+        line-height: 1.3;
+    }
+
+    .sc-facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin: 0;
+    }
+
+    .sc-fact {
+        padding-top: 1rem;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .sc-fact-value {
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        line-height: 1.05;
+    }
+
+    .sc-fact-label {
+        margin: 0.5rem 0 0;
+        line-height: 1.5;
+    }
+
+    .sc-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.5rem;
+    }
+
+    .sc-secondary {
+        font-size: 0.875rem;
+        color: var(--color-text-secondary);
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+        text-decoration-thickness: 1px;
+        transition: color 0.2s ease;
+    }
+
+    .sc-secondary:hover {
+        color: var(--color-accent);
+    }
+
+    .sc-secondary:focus-visible,
+    .sc-details summary:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    .sc-details {
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .sc-details summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+        cursor: pointer;
+        list-style: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-text-primary);
+    }
+
+    .sc-details summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .sc-details-icon {
+        position: relative;
+        width: 0.9rem;
+        height: 0.9rem;
+    }
+
+    .sc-details-icon::before,
+    .sc-details-icon::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: var(--color-accent);
+        transition: transform 0.3s ease;
+    }
+
+    .sc-details-icon::after {
+        transform: rotate(90deg);
+    }
+
+    .sc-details[open] .sc-details-icon::after {
+        transform: rotate(0deg);
+    }
+
+    .sc-details-body {
+        display: grid;
+        gap: 2rem;
+        padding-bottom: 2rem;
+        max-width: 60rem;
+    }
+
+    @media (min-width: 64rem) {
+        .sc-body {
+            grid-template-columns: 5fr 4fr 3fr;
+            align-items: start;
+            gap: 3rem;
+        }
+
+        .sc-actions {
+            flex-direction: column;
+            align-items: flex-start;
+            padding-top: 1rem;
+        }
+
+        .sc-details {
+            grid-column: 1 / -1;
+        }
+    }
+</style>

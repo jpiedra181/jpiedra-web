@@ -6,7 +6,6 @@ import BaseLayout from "../layout/BaseLayout.astro"
 import Contact from "../sections/Contact.astro"
 import SectionLabel from "../ui/SectionLabel.astro"
 import Button from "../ui/Button.astro"
-import VertexBadge from "../ui/VertexBadge.astro"
 import { useTranslations } from "../../i18n/utils"
 import { routesFor, siteConfig } from "../../config/site"
 import { breadcrumbSchema, ogImageFor } from "../../lib/seo-schema"
@@ -72,7 +71,6 @@ const structuredData = [
     <section aria-labelledby="case-hero-title" class="case-hero relative pt-32 pb-16 md:pt-40 md:pb-20 lg:pt-44">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <div class="max-w-4xl flex flex-col gap-6 sm:gap-8">
-                <VertexBadge vertex="immersive" class="self-start" />
                 <p class="text-xs font-body font-medium tracking-[0.3em] text-accent uppercase">
                     {c.hero.eyebrow}
                 </p>
@@ -389,7 +387,7 @@ const structuredData = [
         </div>
     </section>
 
-    <Contact lang={lang} title={c.contact.title} subtitle={c.contact.subtitle} summit="penalara" />
+    <Contact lang={lang} title={c.contact.title} subtitle={c.contact.subtitle} />
 </BaseLayout>
 
 <style>

@@ -2,11 +2,8 @@
 //@ts-nocheck
 import type { Lang } from "../../../types"
 import { useTranslations } from "../../../i18n/utils"
-import { penalaraSummit } from "../../../data/contour-maps"
+import { projects } from "../../../data/projects"
 import Button from "../../ui/Button.astro"
-import ContourMap from "../../ui/ContourMap.astro"
-import MaterialSwatches from "../../ui/MaterialSwatches.astro"
-import VertexBadge from "../../ui/VertexBadge.astro"
 
 interface Props {
     lang: Lang
@@ -14,43 +11,30 @@ interface Props {
 
 const { lang } = Astro.props
 const copy = useTranslations(lang).immersive.hero
+const villaUrl = projects.luxuryVilla.href(lang)
+const villaHost = new URL(villaUrl).host
 ---
 
-<section
-    id="hero"
-    aria-labelledby="hero-title"
-    class="immersive-hero relative min-h-svh flex items-center overflow-hidden"
-    data-immersive-hero
->
-    <!-- El plano de Peñalara, la cumbre de esta especialidad en la home 3D. -->
-    <div class="immersive-hero-map" aria-hidden="true">
-        <ContourMap map={penalaraSummit} id="immersive-hero-map" lift={22} showPeaks={false} />
-    </div>
+<!-- Portada de la landing 3D: el titular y, debajo, Villa Meridiana en marcha.
+     El vídeo es una ventana del navegador que se abre a todo el ancho al bajar. -->
+<section id="hero" aria-labelledby="hero-title" class="ih" data-immersive-hero>
+    <div class="ih-intro max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        <p class="ih-label text-xs font-body font-medium tracking-[0.3em] text-accent uppercase">
+            {copy.label}
+        </p>
 
-    <div class="relative max-w-7xl mx-auto px-6 lg:px-8 w-full pt-28 pb-20 lg:pt-32 lg:pb-24">
-        <div class="grid lg:grid-cols-[1fr_0.95fr] gap-14 lg:gap-16 items-center">
-            <div class="flex flex-col gap-6 sm:gap-8">
-                <div class="immersive-hero-badge">
-                    <VertexBadge vertex="immersive" />
-                </div>
-                <p class="immersive-hero-label text-xs font-body font-medium tracking-[0.3em] text-accent uppercase">
-                    {copy.label}
-                </p>
+        <h1 id="hero-title" class="ih-title font-heading text-text-primary">
+            <span class="ih-line"><span>{copy.titleStart}</span></span>
+            <span class="ih-line"><span><em class="italic text-accent">{copy.titleHighlight}</em></span></span>
+            <span class="ih-line"><span>{copy.titleEnd}</span></span>
+        </h1>
 
-                <h1
-                    id="hero-title"
-                    class="font-heading text-[clamp(3rem,6.4vw,6rem)] leading-[0.98] text-text-primary"
-                >
-                    <span class="immersive-line"><span>{copy.titleStart}</span></span>
-                    <span class="immersive-line"><span><em class="italic text-accent">{copy.titleHighlight}</em></span></span>
-                    <span class="immersive-line"><span>{copy.titleEnd}</span></span>
-                </h1>
-
-                <p class="immersive-hero-subtitle text-lg lg:text-xl text-text-secondary leading-relaxed max-w-xl">
-                    {copy.subtitle}
-                </p>
-
-                <div class="immersive-hero-cta button-pair">
+        <div class="ih-foot">
+            <p class="ih-subtitle text-lg lg:text-xl text-text-secondary leading-relaxed">
+                {copy.subtitle}
+            </p>
+            <div class="ih-actions">
+                <div class="button-pair">
                     <Button href="#contact" variant="primary">
                         {copy.ctaPrimary}
                         <span aria-hidden="true">→</span>
@@ -59,115 +43,418 @@ const copy = useTranslations(lang).immersive.hero
                         {copy.ctaSecondary}
                     </Button>
                 </div>
-                <p class="immersive-hero-price text-sm text-text-secondary -mt-2">{copy.priceLine}</p>
-            </div>
-
-            <div class="immersive-hero-swatches">
-                <MaterialSwatches copy={copy.swatches} />
+                <p class="ih-price text-sm text-text-secondary">{copy.priceLine}</p>
             </div>
         </div>
+    </div>
+
+    <div class="ih-reel-wrap">
+        <figure class="ih-reel" data-reel>
+            <div class="ih-window">
+                <div class="ih-bar">
+                    <span class="ih-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ih-url" aria-hidden="true">{villaHost}</span>
+                    <button
+                        type="button"
+                        class="ih-toggle"
+                        data-reel-toggle
+                        data-label-pause={copy.reelPause}
+                        data-label-play={copy.reelPlay}
+                        aria-label={copy.reelPause}
+                        hidden
+                    >
+                        <svg class="ih-icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
+                        <svg class="ih-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg>
+                    </button>
+                </div>
+                <div class="ih-screen">
+                    <picture>
+                        <source media="(max-width: 47.99rem)" srcset="/media/villa-reel-720.webp" />
+                        <img src="/media/villa-reel-1080.webp" alt="" width="1920" height="1080" decoding="async" />
+                    </picture>
+                    <video
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                        disablepictureinpicture
+                        tabindex="-1"
+                        aria-hidden="true"
+                        data-src="/media/villa-reel-1080.mp4"
+                        data-src-small="/media/villa-reel-720.mp4"></video>
+                </div>
+            </div>
+            <figcaption class="ih-caption">
+                <span class="ih-caption-label text-xs font-medium tracking-[0.2em] uppercase text-accent">{copy.reelLabel}</span>
+                <span class="ih-caption-text text-text-secondary">{copy.reelText}</span>
+                <a class="ih-caption-link" href={villaUrl} target="_blank" rel="noopener" data-project="luxury-villa">
+                    {copy.reelOpen} <span aria-hidden="true">↗</span>
+                    <span class="sr-only">{copy.reelNewTab}</span>
+                </a>
+            </figcaption>
+        </figure>
     </div>
 </section>
 
 <script>
-    import { initMaterialSwatches } from "../../../scripts/material-swatches"
+    import { gsap } from "gsap"
+    import { ScrollTrigger } from "gsap/ScrollTrigger"
+
+    gsap.registerPlugin(ScrollTrigger)
 
     const hero = document.querySelector<HTMLElement>("[data-immersive-hero]")
-    const figure = hero?.querySelector<HTMLElement>("[data-swatches]")
-    if (hero && figure) {
-        const destroy = initMaterialSwatches({
-            area: hero,
-            stage: figure.querySelector(".swatches-stage")!,
-            canvas: figure.querySelector("canvas")!,
-            slots: [...figure.querySelectorAll<HTMLElement>(".swatches-slot")],
-            slider: figure.querySelector("input")!,
-            glow: figure.querySelector<HTMLElement>(".swatches-glow") ?? undefined,
+    const reel = hero?.querySelector<HTMLElement>("[data-reel]")
+    const video = reel?.querySelector("video")
+    const toggle = reel?.querySelector<HTMLButtonElement>("[data-reel-toggle]")
+
+    if (hero && reel && video && toggle) {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        const small = window.matchMedia("(max-width: 47.99rem)").matches
+        let userPaused = false
+
+        const setToggle = (playing: boolean) => {
+            toggle.setAttribute("aria-label", playing ? toggle.dataset.labelPause! : toggle.dataset.labelPlay!)
+            toggle.classList.toggle("is-paused", !playing)
+        }
+
+        const play = () => {
+            if (!video.src) video.src = (small && video.dataset.srcSmall) || video.dataset.src!
+            video
+                .play()
+                .then(() => {
+                    reel.classList.add("is-playing")
+                    setToggle(true)
+                })
+                .catch(() => setToggle(false))
+        }
+
+        // El vídeo pide permiso al movimiento: con movimiento reducido se queda
+        // la imagen fija y el botón permite verlo si se quiere.
+        toggle.hidden = false
+        toggle.addEventListener("click", () => {
+            if (video.paused) {
+                userPaused = false
+                play()
+            } else {
+                userPaused = true
+                video.pause()
+                setToggle(false)
+            }
         })
-        document.addEventListener("astro:before-swap", destroy, { once: true })
+
+        if (reduceMotion) {
+            setToggle(false)
+        } else {
+            // Se carga después de la página para no frenar el titular, y solo
+            // corre mientras se ve.
+            const start = () => {
+                new IntersectionObserver(
+                    ([entry]) => {
+                        if (entry.isIntersecting && !userPaused) play()
+                        else if (!entry.isIntersecting && !video.paused) video.pause()
+                    },
+                    { threshold: 0.15 },
+                ).observe(reel)
+            }
+            if (document.readyState === "complete") start()
+            else window.addEventListener("load", start, { once: true })
+
+            // La ventana llega inclinada y pequeña, y se abre a todo el ancho.
+            const mm = gsap.matchMedia()
+            mm.add("(min-width: 48rem)", () => {
+                gsap.fromTo(
+                    reel,
+                    { scale: 0.74, rotateX: 16, "--ih-radius": "1.25rem" },
+                    {
+                        scale: 1,
+                        rotateX: 0,
+                        "--ih-radius": "0rem",
+                        ease: "none",
+                        scrollTrigger: { trigger: reel, start: "top 95%", end: "top 12%", scrub: 0.6 },
+                    },
+                )
+            })
+            mm.add("(max-width: 47.99rem)", () => {
+                gsap.fromTo(
+                    reel,
+                    { scale: 0.9 },
+                    { scale: 1, ease: "none", scrollTrigger: { trigger: reel, start: "top 95%", end: "top 40%", scrub: 0.6 } },
+                )
+            })
+            document.addEventListener("astro:before-swap", () => mm.revert(), { once: true })
+        }
     }
 </script>
 
 <style>
-    .immersive-hero {
+    .ih {
+        position: relative;
         isolation: isolate;
+        padding-top: clamp(7.5rem, 16vh, 10rem);
+        overflow: hidden;
     }
 
-    .immersive-hero-map {
+    /* Un halo cálido detrás del titular, como la luz que sale de la casa. */
+    .ih::before {
+        content: "";
         position: absolute;
         z-index: -1;
-        right: -12%;
-        top: 50%;
-        width: min(70rem, 95vw);
-        aspect-ratio: 1;
-        transform: translateY(-50%);
-        opacity: 0.4;
-        mask-image: radial-gradient(closest-side, #000 35%, transparent);
+        top: -20%;
+        left: 50%;
+        width: min(90rem, 140vw);
+        aspect-ratio: 2;
+        transform: translateX(-50%);
+        background: radial-gradient(closest-side, rgb(232 200 114 / 0.1), transparent);
         pointer-events: none;
     }
 
-    .immersive-line {
+    .ih-title {
+        margin-top: 1.5rem;
+        font-size: clamp(3.25rem, 9.2vw, 9.5rem);
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+    }
+
+    .ih-line {
         display: block;
     }
 
-    .immersive-line > span {
+    .ih-line > span {
         display: block;
+    }
+
+    .ih-foot {
+        display: grid;
+        gap: 2rem;
+        margin-top: 2.5rem;
+    }
+
+    .ih-subtitle {
+        max-width: 34rem;
+    }
+
+    .ih-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    @media (min-width: 64rem) {
+        .ih-foot {
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            gap: 4rem;
+            margin-top: 3.5rem;
+        }
+
+        .ih-actions {
+            align-items: flex-end;
+            text-align: right;
+        }
+    }
+
+    /* La ventana del navegador con la villa. */
+    .ih-reel-wrap {
+        margin-top: clamp(3.5rem, 9vh, 6rem);
+        perspective: 1600px;
+    }
+
+    .ih-reel {
+        --ih-radius: 1.25rem;
+        margin: 0;
+        transform-origin: 50% 0%;
+        will-change: transform;
+    }
+
+    .ih-window {
+        overflow: hidden;
+        border-radius: var(--ih-radius);
+        background: #0d0f13;
+        box-shadow:
+            0 0 0 1px rgb(255 255 255 / 0.08),
+            0 60px 120px -40px rgb(0 0 0 / 0.9),
+            0 0 160px -40px rgb(232 200 114 / 0.18);
+    }
+
+    .ih-bar {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        height: 2.75rem;
+        padding: 0 0.75rem 0 1rem;
+        border-bottom: 1px solid rgb(255 255 255 / 0.06);
+        background: rgb(255 255 255 / 0.03);
+    }
+
+    .ih-dots {
+        display: flex;
+        gap: 0.4rem;
+    }
+
+    .ih-dots i {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 0.16);
+    }
+
+    .ih-url {
+        flex: 1;
+        max-width: 22rem;
+        margin: 0 auto;
+        padding: 0.3rem 0.9rem;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.05);
+        font-size: 0.75rem;
+        color: rgb(255 255 255 / 0.55);
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .ih-toggle {
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        color: rgb(255 255 255 / 0.8);
+        transition: background-color 0.2s ease;
+    }
+
+    .ih-toggle:hover {
+        background: rgb(255 255 255 / 0.1);
+    }
+
+    .ih-toggle:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
+
+    .ih-toggle svg {
+        width: 0.85rem;
+        height: 0.85rem;
+        fill: currentColor;
+    }
+
+    .ih-icon-play,
+    .ih-toggle.is-paused .ih-icon-pause {
+        display: none;
+    }
+
+    .ih-toggle.is-paused .ih-icon-play {
+        display: block;
+    }
+
+    .ih-screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+    }
+
+    .ih-screen img,
+    .ih-screen video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .ih-screen video {
+        opacity: 0;
+        transition: opacity 0.8s ease;
+    }
+
+    .ih-reel.is-playing .ih-screen video {
+        opacity: 1;
+    }
+
+    .ih-caption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem 1.5rem;
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 1.5rem 1.5rem 0;
+    }
+
+    .ih-caption-text {
+        flex: 1 1 20rem;
+    }
+
+    .ih-caption-link {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+        text-decoration-thickness: 1px;
+    }
+
+    .ih-caption-link:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    @media (min-width: 64rem) {
+        .ih-caption {
+            padding-inline: 2rem;
+        }
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .immersive-hero-badge,
-        .immersive-hero-cta,
-        .immersive-hero-price {
-            animation: immersive-fade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        /* El titular es el contenido principal (LCP): se pinta desde el primer
+           fotograma y solo se asienta. */
+        .ih-line > span,
+        .ih-subtitle {
+            animation: ih-settle 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
 
-        /* El titular y el subtítulo son el contenido principal de la página
-           (LCP): se pintan desde el primer fotograma y solo se asientan. Si
-           empezaran transparentes o recortados, el navegador no los daría por
-           vistos hasta acabar la animación. */
-        .immersive-line > span,
-        .immersive-hero-subtitle {
-            animation: immersive-settle 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        .ih-line:nth-child(2) > span {
+            animation-delay: 0.07s;
         }
 
-        .immersive-hero-badge {
-            animation-delay: 0.1s;
+        .ih-line:nth-child(3) > span {
+            animation-delay: 0.14s;
         }
 
-        .immersive-hero-label {
-            animation: immersive-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+        .ih-subtitle {
+            animation-delay: 0.2s;
         }
 
-        .immersive-line:nth-child(2) > span {
-            animation-delay: 0.06s;
+        .ih-label {
+            animation: ih-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
         }
 
-        .immersive-line:nth-child(3) > span {
-            animation-delay: 0.12s;
+        .ih-actions {
+            animation: ih-fade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
         }
 
-        .immersive-hero-subtitle {
-            animation-delay: 0.18s;
-        }
-
-        .immersive-hero-cta {
-            animation-delay: 0.3s;
-        }
-
-        .immersive-hero-price {
-            animation-delay: 0.38s;
-        }
-
-        /* Las piezas suben como una muestra que se coloca en la mesa. */
-        .immersive-hero-swatches {
-            animation: immersive-place 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
-        }
-
-        .immersive-hero-map {
-            animation: immersive-map 2.4s ease-out both;
+        .ih-reel-wrap {
+            animation: ih-rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
         }
     }
 
-    @keyframes immersive-fade {
+    @keyframes ih-settle {
+        from {
+            transform: translateY(18px);
+        }
+        to {
+            transform: none;
+        }
+    }
+
+    @keyframes ih-wipe {
+        from {
+            clip-path: inset(0 100% 0 0);
+        }
+        to {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+
+    @keyframes ih-fade {
         from {
             opacity: 0;
             transform: translateY(16px);
@@ -178,41 +465,14 @@ const copy = useTranslations(lang).immersive.hero
         }
     }
 
-    @keyframes immersive-wipe {
-        from {
-            clip-path: inset(0 100% 0 0);
-        }
-        to {
-            clip-path: inset(0 0 0 0);
-        }
-    }
-
-    @keyframes immersive-settle {
-        from {
-            transform: translateY(14px);
-        }
-        to {
-            transform: none;
-        }
-    }
-
-    @keyframes immersive-place {
+    @keyframes ih-rise {
         from {
             opacity: 0;
-            transform: perspective(1200px) rotateX(24deg) translateY(60px);
+            transform: translateY(80px);
         }
         to {
             opacity: 1;
             transform: none;
-        }
-    }
-
-    @keyframes immersive-map {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 0.4;
         }
     }
 </style>
