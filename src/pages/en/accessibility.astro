@@ -2,12 +2,12 @@
 import Layout from "../../components/layout/BaseLayout.astro"
 
 // English version of /accesibilidad/ (same audit, same dates). The dates come
-// from the audit file (jpiedra-clientes/jpiedra/auditorias/2026-11-13/) and
-// only change when the evaluation is repeated. Spanish legal names carry
+// from the audit file (jpiedra-clientes/jpiedra/auditorias/2026-12-12/ and its
+// verification) and only change when the evaluation is repeated. Spanish legal names carry
 // lang="es" so that a screen reader pronounces them correctly.
-const evaluationDate = "13 November 2026"
-const verificationDate = "16 November 2026"
-const nextReview = "November 2027"
+const evaluationDate = "12 December 2026"
+const verificationDate = "13 December 2026"
+const nextReview = "December 2027"
 ---
 
 <Layout
@@ -47,30 +47,28 @@ const nextReview = "November 2027"
                     <strong
                         >jpiedra.com fully conforms to WCAG 2.2 level AA</strong
                     >, the version adopted by the European standard EN 301 549
-                    V4.1.1, in English and in Spanish, within the scope described
-                    below.
+                    V4.1.1, in English and in Spanish.
                 </p>
                 <p class="mt-4">
-                    Of the 55 level A and AA success criteria in WCAG 2.2, 49
-                    apply to this site and all 49 are met. The other 6 do not
-                    apply because the site has nothing they evaluate: the only
-                    video has no sound, there is no live broadcast, no transaction
+                    Of the 55 level A and AA success criteria in WCAG 2.2, 48
+                    apply to this site and all 48 are met. The other 7 do not
+                    apply because the site has nothing they evaluate: no video
+                    has sound, and there is no live broadcast, no transaction
                     with legal or financial effects and no sign-in. Requirement 9.7
                     of EN 301 549 V4.1.1 is met too: the site respects forced
                     colours and the text size you choose.
                 </p>
                 <p class="mt-4">
-                    The legal reference in Spain is still, for now, UNE-EN 301 549
-                    V3.2.1, which is equivalent to WCAG 2.1 AA. Against it the result
-                    is the same: <strong>fully conformant</strong>, with 45
-                    applicable criteria out of 50 and all 45 met.
+                    WCAG 2.2 includes every WCAG 2.1 criterion, so the site also
+                    meets UNE-EN 301 549 V3.2.1, the legal reference in Spain until
+                    V4.1.1 is cited in the Official Journal of the European Union.
                 </p>
                 <p class="mt-4 text-text-secondary">
                     “Fully conformant” means that no failure remains on the
-                    pages and processes evaluated. <strong
-                        >It does not mean the site is perfect</strong
-                    >: in Spanish a sample was evaluated, not every page, and no
-                    evaluation replaces what you find when you use it yourself.
+                    pages and processes evaluated, which this time are every page on
+                    the site. <strong>It does not mean the site is perfect</strong
+                    >: no evaluation replaces what you find when you use it
+                    yourself.
                     If you run into a barrier, tell me: how is explained below.
                 </p>
             </section>
@@ -78,32 +76,27 @@ const nextReview = "November 2027"
             <section>
                 <h2 class="font-heading text-2xl mb-4">Scope</h2>
                 <p>
-                    The evaluation covers <strong
-                        >both versions of jpiedra.com</strong
-                    >, English and Spanish, and the site’s complete processes.
+                    The evaluation covers <strong>all of jpiedra.com</strong>, in
+                    English and in Spanish, with no sampling.
                 </p>
                 <ul class="mt-4 space-y-2 list-disc pl-5">
                     <li>
-                        <strong>In English:</strong> every page, with no sampling.
+                        <strong>Every page:</strong> the 43 in the sitemap (9 in
+                        English and 34 in Spanish) plus the error page. Among them,
+                        the home page, the web accessibility and 3D experiences
+                        pages, the case studies, the accessibility reports, the 22
+                        blog posts and the legal pages.
                     </li>
                     <li>
-                        <strong>In Spanish:</strong> a sample of pages, including the
-                        home page, the web accessibility and 3D experiences pages, a blog post, an accessibility report,
-                        the cookie policy and the kitchen configurator case study.
-                    </li>
-                    <li>
-                        <strong>Complete processes:</strong> the contact form in both
-                        languages, including its error messages.
-                    </li>
-                    <li>
-                        <strong>Also:</strong> an automated sweep of every page in
-                        Spanish.
+                        <strong>Complete processes:</strong> the contact form in its
+                        three versions and in both languages, including its error
+                        messages, with one real submission in each language.
                     </li>
                 </ul>
                 <p class="mt-4">
-                    <strong>Not covered:</strong> the specific content of the Spanish
-                    pages and blog posts outside the sample, beyond the automated
-                    sweep. The blog exists only in Spanish.
+                    <strong>Not covered:</strong> the demo websites linked from the
+                    projects, which are separate sites. The blog exists only in
+                    Spanish.
                 </p>
             </section>
 
@@ -117,15 +110,18 @@ const nextReview = "November 2027"
                     >, and it is worth reading it with that in mind.
                 </p>
                 <p class="mt-4">
-                    The sample was chosen with the WCAG-EM 2.0 methodology, and
-                    automated testing was combined with manual checks:
+                    The WCAG-EM 2.0 methodology was followed, and automated
+                    testing was combined with manual checks:
                 </p>
                 <ul class="mt-4 space-y-2 list-disc pl-5">
-                    <li>Automated testing with axe-core 4.11.4, on desktop and mobile.</li>
+                    <li>
+                        Automated testing with axe-core 4.11.4 on every page, on
+                        desktop and mobile.
+                    </li>
                     <li>
                         A keyboard walk-through, stop by stop, on every page, on
-                        desktop and on mobile with the menus open, and the complete
-                        processes done with the keyboard only.
+                        desktop and on mobile with the menu open, and the complete
+                        contact form done with the keyboard only.
                     </li>
                     <li>
                         Each of the 55 WCAG 2.2 criteria checked one by one on every
@@ -133,32 +129,34 @@ const nextReview = "November 2027"
                     </li>
                     <li>
                         Contrast measured against the real background wherever it is
-                        not a flat colour, such as the 3D relief on the home page, by
-                        day, by night and with snow.
+                        not a flat colour: the 3D scene and the videos on the home
+                        page, at several heights on the screen, and text over images.
                     </li>
                     <li>
-                        The <strong>NVDA</strong> screen reader on the forms, the home
-                        pages and the header, in both languages, and a virtual screen
-                        reader on the rest.
+                        The <strong>NVDA</strong> screen reader on the contact form,
+                        the home pages, the headings of the service pages and the
+                        interactive components, in both languages, and a virtual
+                        screen reader on every page.
                     </li>
                 </ul>
                 <p class="mt-4">
                     <strong>Evaluation date:</strong> {evaluationDate}, on the live
-                    site. It found six failures, none serious and none specific to
-                    the English version: the contrast of the home page buttons when
-                    pressed, the order of the mobile menu, a drawn cursor that blinked
-                    endlessly, some English names not marked as English, the line above
-                    the home page headline with increased text spacing, and a notice
-                    that covered the last link on narrow screens. All six were fixed,
-                    and on {verificationDate} they were checked again with the same test
-                    that found them, together with a full pass over the sample to make
-                    sure nothing else had broken.
+                    site. It found four failures, shared by both languages: the NVDA
+                    screen reader sometimes read only the first letter of the
+                    animated headings on the service pages; on mobile, some videos
+                    on the 3D experiences page looped with no way to stop them; and
+                    some text over images, on the home page and on that same page,
+                    did not have enough contrast. All four were fixed and checked
+                    again between 12 and {verificationDate} with the same test that
+                    found them (the headings four times per page with NVDA, because
+                    the failure was intermittent), together with an automated pass
+                    over every page to make sure nothing else had broken.
                 </p>
                 <p class="mt-4">
-                    Browsers and assistive technology tested: Chromium on desktop
-                    (1280 px) and mobile (375 px), and NVDA on Windows. VoiceOver,
-                    JAWS, TalkBack, Safari and Firefox were not tested, so nothing
-                    is claimed about them.
+                    Browsers and assistive technology tested: Chromium and Google
+                    Chrome on desktop (1280 px) and mobile (375 px), and NVDA on
+                    Windows. VoiceOver, JAWS, TalkBack, Safari and Firefox were not
+                    tested, so nothing is claimed about them.
                 </p>
             </section>
 
@@ -218,8 +216,7 @@ const nextReview = "November 2027"
                     does not apply either: I am well below its thresholds.
                 </p>
                 <p class="mt-4">
-                    I evaluate against WCAG 2.2 even though the legal reference is
-                    still 2.1 because the new version of the European standard, EN
+                    I state conformance against WCAG 2.2 because the new version of the European standard, EN
                     301 549 V4.1.1, was published in September 2026 and will become
                     the reference once it is cited in the Official Journal of the
                     European Union. I would rather be early.

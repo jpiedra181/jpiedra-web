@@ -416,12 +416,17 @@ const [villa, ...videoScenes] = copy.scenes
         opacity: 0;
     }
 
-    /* Velo para que el texto se lea sobre cualquier escena. */
+    /* Velo para que el texto se lea sobre cualquier escena. La franja de
+       arriba cubre el texto cuando sube hacia la cabecera al hacer scroll
+       (auditoría 2026-12-12, H03: la pista bajaba a 3,6:1). El velo lateral
+       llega hasta el final de los enlaces más largos («See 3D experiences →»:
+       la flecha quedaba en 4,4:1 sobre el vídeo de la cocina). */
     .journey-shade {
         position: absolute;
         inset: 0;
         background:
-            linear-gradient(90deg, rgb(11 15 20 / 0.86) 0%, rgb(11 15 20 / 0.5) 42%, transparent 70%),
+            linear-gradient(180deg, rgb(11 15 20 / 0.6) 0%, transparent 30%),
+            linear-gradient(90deg, rgb(11 15 20 / 0.86) 0%, rgb(11 15 20 / 0.62) 48%, transparent 78%),
             linear-gradient(0deg, rgb(11 15 20 / 0.7) 0%, transparent 35%);
     }
 
@@ -493,7 +498,7 @@ const [villa, ...videoScenes] = copy.scenes
         font-size: 0.75rem;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: var(--color-text-secondary);
+        color: var(--color-text-primary);
     }
 
     .journey-hint-line {
@@ -669,9 +674,11 @@ const [villa, ...videoScenes] = copy.scenes
 
     @media (max-width: 48rem) {
         .journey-shade {
-            /* En vertical el texto ocupa casi toda la altura: el titular
-               caía sobre el sol del render con apenas un 10 % de velo. */
-            background: linear-gradient(0deg, rgb(11 15 20 / 0.92) 0%, rgb(11 15 20 / 0.72) 50%, rgb(11 15 20 / 0.45) 100%);
+            /* En vertical el texto ocupa casi toda la altura y, al hacer
+               scroll, sube hasta debajo de la cabecera: el velo no puede
+               aclararse arriba (auditoría 2026-12-12, H03: con 0,45 arriba,
+               los enlaces bajaban a 2,7:1). */
+            background: linear-gradient(0deg, rgb(11 15 20 / 0.92) 0%, rgb(11 15 20 / 0.72) 100%);
         }
 
         .journey-step {

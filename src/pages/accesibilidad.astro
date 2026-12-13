@@ -2,13 +2,13 @@
 import Layout from "../components/layout/BaseLayout.astro"
 
 // Estas fechas salen del expediente de la auditoría
-// (jpiedra-clientes/jpiedra/auditorias/2026-11-13/). Se actualizan cuando se
-// repita la evaluación, no antes: publicar una fecha de revisión que no
-// corresponde a una comprobación real vacía el documento de sentido.
-// Versión inglesa: src/pages/en/accessibility.astro (mismo contenido).
-const fechaEvaluacion = "13 de noviembre de 2026"
-const fechaVerificacion = "16 de noviembre de 2026"
-const proximaRevision = "noviembre de 2027"
+// (jpiedra-clientes/jpiedra/auditorias/2026-12-12/ y su verificación). Se
+// actualizan cuando se repita la evaluación, no antes: publicar una fecha de
+// revisión que no corresponde a una comprobación real vacía el documento de
+// sentido. Versión inglesa: src/pages/en/accessibility.astro (mismo contenido).
+const fechaEvaluacion = "12 de diciembre de 2026"
+const fechaVerificacion = "13 de diciembre de 2026"
+const proximaRevision = "diciembre de 2027"
 ---
 
 <Layout
@@ -49,13 +49,12 @@ const proximaRevision = "noviembre de 2027"
                         >jpiedra.com es plenamente conforme con WCAG 2.2, nivel
                         AA</strong
                     >, la versión que recoge la norma europea EN 301 549 V4.1.1,
-                    en español y en inglés, en el alcance evaluado que se describe
-                    más abajo.
+                    en español y en inglés.
                 </p>
                 <p class="mt-4">
-                    De los 55 criterios de nivel A y AA de WCAG 2.2, 49 se
-                    aplican a esta web y los 49 se cumplen. Los 6 restantes no
-                    aplican porque aquí no hay lo que evalúan: el único vídeo no
+                    De los 55 criterios de nivel A y AA de WCAG 2.2, 48 se
+                    aplican a esta web y los 48 se cumplen. Los 7 restantes no
+                    aplican porque aquí no hay lo que evalúan: ningún vídeo
                     tiene sonido, no hay emisiones en directo, no hay
                     transacciones con efectos legales o económicos y no hay
                     inicio de sesión. También se cumple el requisito 9.7 de la
@@ -63,17 +62,16 @@ const proximaRevision = "noviembre de 2027"
                     tamaño de texto que elijas.
                 </p>
                 <p class="mt-4">
-                    La referencia legal en España sigue siendo, por ahora, la
-                    UNE-EN 301 549 V3.2.1, que equivale a WCAG 2.1 AA. Con esa
-                    norma el resultado es el mismo: <strong
-                        >plenamente conforme</strong
-                    >, con 45 criterios aplicables de 50 y los 45 cumplidos.
+                    WCAG 2.2 incluye todos los criterios de WCAG 2.1, así que la
+                    web cumple también la UNE-EN 301 549 V3.2.1, que es la
+                    referencia legal en España mientras la V4.1.1 no se cite en
+                    el Diario Oficial de la Unión Europea.
                 </p>
                 <p class="mt-4 text-text-secondary">
                     «Plenamente conforme» significa que en las páginas y
-                    procesos evaluados no queda ningún incumplimiento.
-                    <strong>No significa que la web sea perfecta</strong>: en
-                    español se ha evaluado una muestra, no las 36 páginas, y
+                    procesos evaluados, que esta vez son todas las páginas de la
+                    web, no queda ningún incumplimiento.
+                    <strong>No significa que la web sea perfecta</strong>:
                     ninguna evaluación sustituye a lo que te encuentres tú
                     usándola. Si das con una barrera, cuéntamela: está más abajo
                     cómo.
@@ -83,37 +81,29 @@ const proximaRevision = "noviembre de 2027"
             <section>
                 <h2 class="font-heading text-2xl mb-4">Alcance evaluado</h2>
                 <p>
-                    La evaluación cubre <strong
-                        >las dos versiones de jpiedra.com</strong
-                    >, en español y en inglés, y los procesos completos del
-                    sitio.
+                    La evaluación cubre <strong>toda jpiedra.com</strong>, en
+                    español y en inglés, sin muestreo.
                 </p>
                 <ul class="mt-4 space-y-2 list-disc pl-5">
                     <li>
-                        <strong>En español:</strong> una muestra de páginas, entre
-                        ellas la portada, las páginas de
-                        accesibilidad web y de experiencias 3D, una entrada del
-                        blog, una ficha de accesibilidad, la política de cookies y
-                        el caso del configurador de cocina.
-                    </li>
-                    <li>
-                        <strong>En inglés:</strong> todas las páginas, sin muestreo.
+                        <strong>Todas las páginas:</strong> las 43 del mapa del
+                        sitio (34 en español y 9 en inglés) más la página de
+                        error. Entre ellas, la portada, las páginas de
+                        accesibilidad web y de experiencias 3D, los casos de
+                        estudio, las fichas de accesibilidad, las 22 entradas
+                        del blog y las páginas legales.
                     </li>
                     <li>
                         <strong>Procesos completos:</strong> el formulario de
-                        contacto en los dos idiomas, incluidos sus mensajes de
-                        error.
-                    </li>
-                    <li>
-                        <strong>Además:</strong> un barrido automático sobre todas
-                        las páginas en español del sitio.
+                        contacto en sus tres versiones y en los dos idiomas,
+                        incluidos sus mensajes de error, con un envío real en
+                        cada idioma.
                     </li>
                 </ul>
                 <p class="mt-4">
-                    <strong>Qué queda fuera:</strong> el contenido concreto de las
-                    entradas del blog y de las páginas en español que no entraron
-                    en la muestra, más allá del barrido automático. El blog solo
-                    existe en español.
+                    <strong>Qué queda fuera:</strong> las webs de demostración a
+                    las que enlazan los proyectos, que son sitios aparte. El blog
+                    solo existe en español.
                 </p>
             </section>
 
@@ -131,19 +121,18 @@ const proximaRevision = "noviembre de 2027"
                     >, y conviene leerla sabiéndolo.
                 </p>
                 <p class="mt-4">
-                    Se siguió la metodología <span lang="en">WCAG-EM</span> 2.0 para
-                    elegir la muestra, y se combinó análisis automático con verificación
-                    manual:
+                    Se siguió la metodología <span lang="en">WCAG-EM</span> 2.0, y
+                    se combinó análisis automático con verificación manual:
                 </p>
                 <ul class="mt-4 space-y-2 list-disc pl-5">
                     <li>
-                        Análisis automático con <span lang="en">axe-core</span> 4.11.4,
-                        en escritorio y en móvil.
+                        Análisis automático con <span lang="en">axe-core</span> 4.11.4
+                        en todas las páginas, en escritorio y en móvil.
                     </li>
                     <li>
                         Recorrido de teclado parada a parada en cada página, en
-                        escritorio y en móvil con los menús abiertos, y los procesos
-                        completos hechos solo con teclado.
+                        escritorio y en móvil con el menú abierto, y el formulario
+                        completo hecho solo con teclado.
                     </li>
                     <li>
                         Comprobación de los 55 criterios de WCAG 2.2 uno a uno en cada
@@ -151,33 +140,35 @@ const proximaRevision = "noviembre de 2027"
                     </li>
                     <li>
                         Contraste medido sobre el fondo real allí donde no hay un
-                        color liso, como el relieve en 3D de la portada, de día, de
-                        noche y con nieve.
+                        color liso: la escena en 3D y los vídeos de la portada, a
+                        varias alturas de la pantalla, y los textos sobre imagen.
                     </li>
                     <li>
-                        Lector de pantalla <strong>NVDA</strong> real sobre los
-                        formularios, las portadas y la cabecera, en los dos idiomas,
-                        y lector virtual sobre el resto.
+                        Lector de pantalla <strong>NVDA</strong> real sobre el
+                        formulario, las portadas, los títulos de las páginas de
+                        servicios y los componentes interactivos, en los dos
+                        idiomas, y lector virtual sobre todas las páginas.
                     </li>
                 </ul>
                 <p class="mt-4">
                     <strong>Fecha de la evaluación:</strong> {fechaEvaluacion}, sobre
-                    la web publicada. Encontró seis incumplimientos, ninguno grave y
-                    ninguno propio de la versión en inglés: el contraste de los
-                    botones de la portada al pulsarlos, el orden del menú en el
-                    móvil, un cursor dibujado que parpadeaba sin parar, unos nombres
-                    en inglés sin marcar como tales, el antetítulo de la portada con
-                    el texto más espaciado y un aviso que tapaba el último enlace en
-                    pantallas estrechas. Los seis se corrigieron y el {fechaVerificacion}
-                    se volvieron a comprobar repitiendo la prueba que los detectó,
-                    junto con un repaso completo de la muestra para confirmar que no
-                    se había roto nada.
+                    la web publicada. Encontró cuatro incumplimientos, comunes a los
+                    dos idiomas: el lector de pantalla NVDA leía a veces solo la
+                    primera letra de los títulos animados de las páginas de
+                    servicios; en el móvil, unos vídeos de la página de experiencias
+                    3D se repetían sin forma de pararlos; y algunos textos sobre
+                    imagen, en la portada y en esa misma página, no tenían contraste
+                    suficiente. Los cuatro se corrigieron y se volvieron a comprobar
+                    entre el 12 y el {fechaVerificacion}, repitiendo la prueba que los
+                    detectó (los títulos, cuatro veces por página con NVDA, porque el
+                    fallo era intermitente), junto con un repaso automático de todas
+                    las páginas para confirmar que no se había roto nada.
                 </p>
                 <p class="mt-4">
                     Navegadores y tecnologías con los que se ha comprobado:
-                    Chromium en escritorio (1280 px) y en móvil (375 px), y NVDA
-                    sobre Windows. No se ha comprobado con <span lang="en"
-                        >VoiceOver</span
+                    Chromium y Google Chrome en escritorio (1280 px) y en móvil
+                    (375 px), y NVDA sobre Windows. No se ha comprobado con <span
+                        lang="en">VoiceOver</span
                     >, <span lang="en">JAWS</span>, <span lang="en">TalkBack</span
                     >, Safari ni Firefox, así que no se afirma nada sobre ellos.
                 </p>
@@ -241,11 +232,10 @@ const proximaRevision = "noviembre de 2027"
                     «especial trascendencia económica»: no llego a sus umbrales.
                 </p>
                 <p class="mt-4">
-                    Evalúo con WCAG 2.2 aunque la referencia legal siga siendo la
-                    2.1 porque la versión nueva de la norma europea, la EN 301 549
-                    V4.1.1, ya está publicada desde septiembre de 2026 y pasará a ser
-                    la referencia cuando se cite en el Diario Oficial de la Unión
-                    Europea. Prefiero llegar antes.
+                    Declaro con WCAG 2.2 porque la versión nueva de la norma
+                    europea, la EN 301 549 V4.1.1, ya está publicada desde
+                    septiembre de 2026 y pasará a ser la referencia cuando se cite
+                    en el Diario Oficial de la Unión Europea. Prefiero llegar antes.
                 </p>
                 <p class="mt-4">
                     Publico esto por transparencia, por llegar con antelación a

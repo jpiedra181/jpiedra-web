@@ -150,6 +150,29 @@ export function initScrollAnimations(): void {
   });
 }
 
+// SplitText, por defecto, pone el texto del título en un aria-label y oculta
+// todo su contenido con aria-hidden; NVDA + Chrome lee entonces a veces solo la
+// primera letra del encabezado (auditoría 2026-12-12, H01). El lector lee una
+// copia sr-only con el texto tal cual y la animación parte otra copia oculta
+// al lector. Idempotente: la navegación entre páginas puede volver a llamarla.
+function prepareSplitHeading(heading: HTMLElement): HTMLElement {
+  const prepared = heading.querySelector<HTMLElement>(':scope > [data-split-visual]');
+  if (prepared) return prepared;
+
+  const spoken = document.createElement('span');
+  spoken.className = 'sr-only';
+  spoken.textContent = heading.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+
+  const visual = document.createElement('span');
+  visual.className = 'block';
+  visual.dataset.splitVisual = '';
+  visual.setAttribute('aria-hidden', 'true');
+  visual.append(...heading.childNodes);
+
+  heading.replaceChildren(spoken, visual);
+  return visual;
+}
+
 // Animación genérica para secciones nuevas, sin selectores por sección:
 // `data-reveal` sube y aparece al entrar en pantalla; `data-reveal-stagger`
 // hace lo mismo con sus hijos directos, uno detrás de otro; `data-wipe` se
@@ -167,10 +190,11 @@ export function initRevealAnimations(): void {
     gsap.utils.toArray<HTMLElement>('[data-split]').forEach((heading) => {
       // autoSplit vuelve a partir las líneas si cambian el ancho o las
       // fuentes; la animación devuelta en onSplit se sincroniza sola.
-      SplitText.create(heading, {
+      SplitText.create(prepareSplitHeading(heading), {
         type: 'lines',
         mask: 'lines',
         linesClass: 'split-line',
+        aria: 'none',
         autoSplit: true,
         onSplit: (split) => gsap.from(split.lines, {
           yPercent: 110,

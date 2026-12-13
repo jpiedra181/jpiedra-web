@@ -204,6 +204,11 @@ const MEDIA: Record<string, { video: string; poster: string; caption: string }> 
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: rgb(255 255 255 / 0.85);
+        /* Fondo propio: el contraste no depende de lo clara que sea la imagen
+           (con blanco puro detrás, unos 5,5:1; auditoría 2026-12-12, H04). */
+        background: rgb(11 15 20 / 0.72);
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
     }
 
     /* Con tres tarjetas en dos columnas, la última ocupa la fila entera. */
@@ -256,11 +261,13 @@ const MEDIA: Record<string, { video: string; poster: string; caption: string }> 
 </style>
 
 <script>
-    // Vídeo de cada tarjeta: con ratón, mientras el cursor está encima; en
-    // pantallas táctiles, mientras la tarjeta se ve. Con movimiento reducido, nunca.
+    // Vídeo de cada tarjeta: solo con ratón y mientras el cursor está encima
+    // (quien lo mira lo ha pedido y lo para al salir). En pantallas táctiles se
+    // queda la imagen: un vídeo en bucle que arranca solo y no se puede parar
+    // incumple WCAG 2.2.2 (auditoría 2026-12-12, H02). Con movimiento reducido, nunca.
     function initUsecaseMedia() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-        const hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
         const cards = [...document.querySelectorAll<HTMLElement>(".usecase")]
 
         const play = (card: HTMLElement) => {
@@ -276,18 +283,10 @@ const MEDIA: Record<string, { video: string; poster: string; caption: string }> 
             media?.querySelector("video")?.pause()
         }
 
-        if (hover) {
-            cards.forEach((card) => {
-                card.addEventListener("pointerenter", () => play(card))
-                card.addEventListener("pointerleave", () => pause(card))
-            })
-            return
-        }
-        const observer = new IntersectionObserver(
-            (entries) => entries.forEach((e) => (e.isIntersecting ? play(e.target as HTMLElement) : pause(e.target as HTMLElement))),
-            { threshold: 0.6 },
-        )
-        cards.forEach((card) => observer.observe(card))
+        cards.forEach((card) => {
+            card.addEventListener("pointerenter", () => play(card))
+            card.addEventListener("pointerleave", () => pause(card))
+        })
     }
 
     initUsecaseMedia()
