@@ -107,7 +107,7 @@ const COPY = {
             ],
             facts: [
                 { value: "< 2,5 s", label: "para ver lo principal en un móvil, aunque sea 3D (Inside the Frame)" },
-                { value: "WCAG 2.2 AA", label: "el estándar internacional de accesibilidad: lo cumplen VETA e Inside the Frame" },
+                { value: "WCAG 2.2 AA", label: "el estándar internacional de accesibilidad: lo cumplen esta web, VETA e Inside the Frame", link: { href: "/accesibilidad/", text: "Ver la declaración" } },
                 { value: "24 h", label: "laborables para responderte" },
             ],
         },
@@ -195,7 +195,7 @@ const COPY = {
             ],
             facts: [
                 { value: "< 2.5 s", label: "to show the main content on a phone, 3D and all (Inside the Frame)" },
-                { value: "WCAG 2.2 AA", label: "the international accessibility standard: VETA and Inside the Frame meet it" },
+                { value: "WCAG 2.2 AA", label: "the international accessibility standard: this website, VETA and Inside the Frame meet it", link: { href: "/en/accessibility/", text: "See the statement" } },
                 { value: "24 h", label: "working hours to get back to you" },
             ],
         },
@@ -347,7 +347,15 @@ const [villa, ...videoScenes] = copy.scenes
                 copy.close.facts.map((fact) => (
                     <div>
                         <dt>{fact.value}</dt>
-                        <dd>{fact.label}</dd>
+                        <dd>
+                            {fact.label}
+                            {"link" in fact && fact.link && (
+                                <>
+                                    {" · "}
+                                    <a href={fact.link.href}>{fact.link.text}</a>
+                                </>
+                            )}
+                        </dd>
                     </div>
                 ))
             }
@@ -660,6 +668,22 @@ const [villa, ...videoScenes] = copy.scenes
         margin-top: 0.5rem;
         font-size: 0.875rem;
         color: var(--color-text-secondary);
+    }
+
+    .journey-facts dd a {
+        color: var(--color-text-primary);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .journey-facts dd a:hover {
+        color: var(--color-accent-hover);
+    }
+
+    .journey-facts dd a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+        border-radius: 2px;
     }
 
     @media (min-width: 48rem) {

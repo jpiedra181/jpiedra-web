@@ -687,6 +687,7 @@
     },
     "contact": {
       "title": "¿Qué quieres enseñar?",
+      "submit": "Pedir presupuesto",
       "subtitle": "Cuéntame qué vendes y a quién. Te digo si el 3D tiene sentido para ti y, si lo tiene, te paso un presupuesto cerrado. Proyectos desde 1.500 €."
     }
   },
@@ -799,7 +800,7 @@
           "facts": [
             {
               "value": "19",
-              "label": "barreras encontradas en la auditoría, todas corregidas y comprobadas con un lector de pantalla."
+              "label": "barreras encontradas entre la auditoría y la corrección, todas corregidas y comprobadas con un lector de pantalla."
             },
             {
               "value": "48",
@@ -814,7 +815,7 @@
           "facts": [
             {
               "value": "10",
-              "label": "barreras encontradas en la auditoría, todas corregidas y comprobadas con un lector de pantalla."
+              "label": "barreras encontradas entre la auditoría y la corrección, todas corregidas y comprobadas con un lector de pantalla."
             },
             {
               "value": "99–100",
@@ -828,6 +829,8 @@
       "eyebrow": "Prueba real",
       "title": "Empecé por mi propia web. Tenía 12 problemas.",
       "text": "Antes de auditar la web de nadie, audité la mía. Sacaba 100 sobre 100 en las herramientas automáticas. Aun así encontré 12 problemas reales de accesibilidad que ninguna herramienta detecta — los mismos que probablemente tiene la tuya ahora mismo sin que lo sepas.",
+      "update": "Y la sigo auditando. En diciembre encontré cuatro fallos más que las herramientas automáticas no veían, entre ellos títulos que el lector de pantalla leía a trozos. Los corregí y hoy cumple WCAG 2.2 AA entera.",
+      "updateLink": "Ver la declaración de accesibilidad",
       "cta": "Ver qué encontré y cómo lo arreglé",
       "caseLead": "¿Y en una web grande de verdad?",
       "caseLink": "Mira un caso real completo, paso a paso",

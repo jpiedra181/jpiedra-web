@@ -36,7 +36,9 @@ const NAMES = { en: "English", es: "Español" } as const
         font-size: 0.75rem;
         font-weight: 600;
         letter-spacing: 0.12em;
-        color: var(--color-text-secondary);
+        /* Color de texto principal: el gris secundario se quedaba corto sobre
+           el resplandor de la escena de la portada, antes de hacer scroll. */
+        color: var(--color-text-primary);
         transition:
             color 0.2s ease,
             border-color 0.2s ease;

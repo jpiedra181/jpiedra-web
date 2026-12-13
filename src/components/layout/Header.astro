@@ -21,7 +21,13 @@ const navItems = [
     ...(lang === "es" ? [{ href: routes.blog, label: t.nav.blog }] : []),
 ]
 
-const cta = { href: routes.contact, label: t.nav.contact }
+// En el caso de auditoría y en las fichas, quien lee ya está pensando en
+// accesibilidad: «Hablemos» lleva a su formulario, no a elegir camino otra vez.
+const path = Astro.url.pathname
+const readsAccessibility =
+    path.startsWith(routes.caseStudy) || path.startsWith("/fichas-accesibilidad/")
+const contactHref = readsAccessibility ? `${routes.accessibility}#contact` : routes.contact
+const cta = { href: contactHref, label: t.nav.contact }
 const homeLabel = lang === "es" ? "Javier Piedra, inicio" : "Javier Piedra, home"
 ---
 
@@ -54,7 +60,7 @@ const homeLabel = lang === "es" ? "Javier Piedra, inicio" : "Javier Piedra, home
                 navItems.map((item) => (
                     <a
                         href={item.href}
-                        class="inline-flex items-center min-h-11 text-sm text-text-secondary hover:text-accent transition-colors duration-200 tracking-wide uppercase"
+                        class="inline-flex items-center min-h-11 text-sm text-text-primary hover:text-accent transition-colors duration-200 tracking-wide uppercase"
                     >
                         {item.label}
                     </a>

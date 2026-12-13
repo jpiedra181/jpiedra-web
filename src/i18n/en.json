@@ -662,6 +662,7 @@
     },
     "contact": {
       "title": "What do you want to show?",
+      "submit": "Get a quote",
       "subtitle": "Tell me what you sell and to whom. I’ll tell you whether 3D makes sense for you and, if it does, send you a fixed quote. Projects from €1,500."
     }
   },
@@ -710,7 +711,7 @@
           "facts": [
             {
               "value": "19",
-              "label": "barriers found in the audit, all fixed and checked with a screen reader."
+              "label": "barriers found during the audit and the fixes, all fixed and checked with a screen reader."
             },
             {
               "value": "48",
@@ -725,7 +726,7 @@
           "facts": [
             {
               "value": "10",
-              "label": "barriers found in the audit, all fixed and checked with a screen reader."
+              "label": "barriers found during the audit and the fixes, all fixed and checked with a screen reader."
             },
             {
               "value": "99–100",
@@ -739,6 +740,8 @@
       "eyebrow": "Real proof",
       "title": "I started with my own website. It had 12 problems.",
       "text": "Before auditing anyone else’s website, I audited mine. It scored 100 out of 100 in automated tools. Even so, I found 12 real accessibility problems that no tool detects — the same ones your website probably has right now without you knowing.",
+      "update": "And I keep auditing it. In December I found four more failures that automated tools couldn’t see, including headings the screen reader read in pieces. I fixed them, and today it meets WCAG 2.2 AA in full.",
+      "updateLink": "See the accessibility statement",
       "cta": "What I found and how I fixed it (in Spanish)",
       "caseLead": "And on a really big website?",
       "caseLink": "See a complete real case, step by step",

@@ -11,10 +11,15 @@ interface Props {
     // Presupuesto orientativo (landing de 3D). En el resto de páginas el campo
     // existe oculto y vacío: Netlify Forms necesita los mismos campos siempre.
     budget?: { label: string; hint: string; options: string[] }
+    // El botón repite lo que pide la página («Pedir el diagnóstico»); sin él, «Hablemos».
+    submitLabel?: string
+    // En el diagnóstico la web es imprescindible: sin ella no hay nada que revisar.
+    websiteRequired?: boolean
 }
 
-const { lang, budget } = Astro.props
+const { lang, budget, websiteRequired = false } = Astro.props
 const t = useTranslations(lang)
+const submitLabel = Astro.props.submitLabel ?? t.contact.form.submit
 const title = Astro.props.title ?? t.contact.title
 const subtitle = Astro.props.subtitle ?? t.contact.subtitle
 const privacyHref =
@@ -75,7 +80,8 @@ const privacyHref =
             data-success={t.contact.form.success}
             data-error={t.contact.form.error}
             data-sending={t.contact.form.sending}
-            data-submit={t.contact.form.submit}
+            data-submit={submitLabel}
+            data-website-required={websiteRequired ? "true" : undefined}
             data-error-required={t.contact.form.errors.required}
             data-error-email={t.contact.form.errors.email}
             data-error-url={t.contact.form.errors.url}
@@ -147,22 +153,25 @@ const privacyHref =
                 </p>
             </div>
 
-            <!-- Website (optional) -->
+            <!-- Website (optional, required in the diagnostic) -->
             <div class="flex flex-col gap-3">
                 <label
                     for="contact-website"
                     class="font-body text-sm font-medium text-text-primary"
                 >
                     <span>{t.contact.form.website}</span>
-                    <span class="text-text-muted text-xs font-normal ml-2">
-                        {t.contact.form.websiteHint}
-                    </span>
+                    {!websiteRequired && (
+                        <span class="text-text-muted text-xs font-normal ml-2">
+                            {t.contact.form.websiteHint}
+                        </span>
+                    )}
                 </label>
                 <input
                     type="url"
                     id="contact-website"
                     name="website"
-                    aria-required="false"
+                    required={websiteRequired}
+                    aria-required={websiteRequired ? "true" : "false"}
                     aria-describedby="contact-website-error"
                     autocomplete="url"
                     inputmode="url"
@@ -289,7 +298,7 @@ const privacyHref =
                     id="contact-submit"
                     class="cursor-pointer self-start inline-flex items-center gap-2 font-body font-medium text-sm tracking-wide transition-all duration-300 rounded-full bg-accent text-bg-primary hover:bg-accent-hover px-7 py-3.5 hover:shadow-lg hover:shadow-accent/20 [&.is-sending]:opacity-50 [&.is-sending]:cursor-wait focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-h-[44px] mb-1"
                 >
-                    <span id="contact-submit-text">{t.contact.form.submit}</span
+                    <span id="contact-submit-text">{submitLabel}</span
                     >
                 </button>
             </div>
@@ -462,7 +471,10 @@ const privacyHref =
 
         const websiteField = getField("contact-website") as HTMLInputElement
         const website = websiteField.value.trim()
-        if (website && !websiteField.checkValidity()) {
+        if (!website && form.dataset.websiteRequired === "true") {
+            setError("contact-website", messages.required)
+            firstInvalid ??= "contact-website"
+        } else if (website && !websiteField.checkValidity()) {
             setError("contact-website", messages.url)
             firstInvalid ??= "contact-website"
         } else setError("contact-website", null)

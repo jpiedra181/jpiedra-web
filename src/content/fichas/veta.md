@@ -1,8 +1,8 @@
 ---
 title: "VETA, atlas de superficies"
 seoTitle: "Accesibilidad de VETA, catálogo 3D en WebGL · Javier Piedra"
-description: "Auditoría WCAG 2.2 AA de VETA, un catálogo de 48 superficies en WebGL: los 17 fallos que tenía, cómo se arreglaron y cómo se comprobó, también con NVDA."
-lead: "Un catálogo de 48 superficies dibujado en WebGL 2, con una estancia 3D para ver cada una puesta. Lo audité con WCAG 2.2 AA, encontré 17 fallos, los corregí y repetí las pruebas en la web publicada."
+description: "Auditoría WCAG 2.2 AA de VETA, un catálogo de 48 superficies en WebGL: los 19 fallos que tenía, cómo se arreglaron y cómo se comprobó, también con NVDA."
+lead: "Un catálogo de 48 superficies dibujado en WebGL 2, con una estancia 3D para ver cada una puesta. La auditoría con WCAG 2.2 AA encontró 17 fallos y al corregirlos aparecieron dos más. Los 19 están arreglados y comprobados en la web publicada."
 projectName: "VETA"
 site: "https://vetaatlas.com/"
 siteLang: "es"

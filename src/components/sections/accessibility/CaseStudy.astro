@@ -33,6 +33,16 @@ const RING_LENGTH = 2 * Math.PI * RING_RADIUS
             <p data-reveal class="font-body text-[clamp(1rem,1.4vw,1.25rem)] leading-relaxed text-text-secondary mt-6 md:mt-8 max-w-[42rem]">
                 {copy.text}
             </p>
+            <!-- La auditoría de diciembre de 2026: la prueba de que se sigue revisando. -->
+            <p data-reveal class="font-body text-[clamp(1rem,1.4vw,1.25rem)] leading-relaxed text-text-secondary mt-4 max-w-[42rem]">
+                {copy.update}{" "}
+                <a
+                    href={lang === "en" ? "/en/accessibility/" : "/accesibilidad/"}
+                    class="text-text-primary underline underline-offset-4 decoration-1 hover:text-accent-hover transition-colors rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                    {copy.updateLink}
+                </a>
+            </p>
             <div data-reveal class="mt-10 md:mt-12">
                 <a
                     href="/blog/audite-mi-propia-web/"

@@ -67,7 +67,7 @@ export interface AccessibilityOfferCopy {
     title: string;
     items: { question: string; answer: string }[];
   };
-  contact: { title: string; subtitle: string };
+  contact: { title: string; subtitle: string; submit: string };
 }
 
 const es: AccessibilityOfferCopy = {
@@ -222,6 +222,7 @@ const es: AccessibilityOfferCopy = {
   },
   contact: {
     title: 'Pide tu diagnóstico.',
+    submit: 'Pedir el diagnóstico',
     subtitle:
       'Dime qué web quieres que revise y si eres administración o empresa. Te respondo en menos de 24 horas laborables con los siguientes pasos.',
   },
@@ -376,6 +377,7 @@ const en: AccessibilityOfferCopy = {
   },
   contact: {
     title: 'Request your check.',
+    submit: 'Request the check',
     subtitle:
       "Tell me which website you'd like me to review and whether you're a public body or a company. I'll get back to you within 24 working hours with the next steps.",
   },
