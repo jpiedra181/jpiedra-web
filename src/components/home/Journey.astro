@@ -208,14 +208,24 @@ const [villa, ...videoScenes] = copy.scenes
 <section class="journey" data-journey aria-labelledby="journey-title">
     <div class="journey-stage" data-journey-stage aria-hidden="true">
         <div class="journey-layer is-active" data-layer="villa">
-            <img
-                class="journey-poster"
-                src="/home/villa-poster.webp"
-                srcset="/home/villa-poster-640.webp 640w, /home/villa-poster.webp 1280w, /home/villa-poster-1920.webp 1920w"
-                sizes="100vw"
-                alt=""
-                decoding="async"
-            />
+            {/* En vertical, el póster es el primer fotograma del 3D de móvil a 3:4:
+                 la escena fija el encuadre vertical y recorta los lados, así que
+                 en cualquier pantalla más estrecha coincide con el canvas. */}
+            <picture>
+                <source
+                    media="(max-width: 768px) and (max-aspect-ratio: 3/4)"
+                    srcset="/home/villa-poster-movil-720.webp 720w, /home/villa-poster-movil-1080.webp 1080w"
+                    sizes="75vh"
+                />
+                <img
+                    class="journey-poster"
+                    src="/home/villa-poster.webp"
+                    srcset="/home/villa-poster-640.webp 640w, /home/villa-poster.webp 1280w, /home/villa-poster-1920.webp 1920w"
+                    sizes="100vw"
+                    alt=""
+                    decoding="async"
+                />
+            </picture>
             <canvas class="journey-canvas" data-journey-canvas></canvas>
         </div>
         {
@@ -833,9 +843,9 @@ const [villa, ...videoScenes] = copy.scenes
             }
             // En móvil, la escena (Three.js, la maqueta de ~900 KB y sus shaders)
             // se pide con el primer scroll y hasta entonces se ve el póster: quien
-            // no baja no paga ni los datos ni la CPU, y el fundido al 3D ocurre
-            // mientras la cámara ya se mueve. Los textos sobre el póster se
-            // midieron el 13-12-2026 (≥ 6:1 a 375, 390 y 412 px).
+            // no baja no paga ni los datos ni la CPU. El póster vertical es el
+            // primer fotograma de la escena, así que el fundido no se nota. Los
+            // textos sobre el póster se miden de nuevo cada vez que cambie.
             const waitsForScroll = window.matchMedia("(max-width: 768px)").matches && window.scrollY === 0
             if (waitsForScroll) {
                 window.addEventListener("scroll", whenIdle, { once: true, passive: true })
