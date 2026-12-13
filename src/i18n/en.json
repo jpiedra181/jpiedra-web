@@ -1007,34 +1007,34 @@
   "caso": {
     "meta": {
       "title": "Real case: an in-depth accessibility audit | Javier Piedra",
-      "description": "A real public website audited in depth: all 50 criteria one by one, by hand and with a real screen reader. This is what I find and what you receive."
+      "description": "A real public website audited in depth: criterion by criterion, by hand and with a real screen reader. This is what I find and what you receive."
     },
     "hero": {
       "eyebrow": "Real case",
       "titleStart": "A real public website, audited",
       "titleHighlight": "in depth",
       "titleEnd": ". This is what I find.",
-      "subtitle": "A real, anonymised case. I show you how I really audit — all 50 criteria one by one, by hand and with a screen reader — and what the client receives at the end. No names and no finger-pointing: the value is in the method.",
+      "subtitle": "A real, anonymised case. I show you how I really audit — criterion by criterion, by hand and with a screen reader — and what the client receives at the end. No names and no finger-pointing: the value is in the method.",
       "cta": "I want my website audited"
     },
     "contexto": {
       "eyebrow": "The context",
       "title": "A large tourism website with online booking",
-      "body1": "The case is a large public website in the tourism sector, with online booking. By its nature, two frameworks apply at once: the public-sector one and, for the booking service sold to consumers, Spain’s Law 11/2023 (the transposition of the European Accessibility Act). The technical bar is the same in both: the EN 301 549 standard, which is equivalent to WCAG 2.1 AA.",
+      "body1": "The case is a large public website in the tourism sector, with online booking. By its nature, two frameworks apply at once: the public-sector one and, for the booking service sold to consumers, Spain’s Law 11/2023 (the transposition of the European Accessibility Act). The technical bar is the same in both: the EN 301 549 standard, which is equivalent to WCAG 2.1 AA. Its new version, from September 2026, moves to 2.2.",
       "body2": "It’s the kind of website a scanner can’t cover: lots of pages, repeated templates and a booking process where the money is at stake. Exactly where a serious audit makes the difference."
     },
     "metodo": {
       "eyebrow": "How I really audit",
       "title": "It isn’t running a tool. It’s this.",
-      "intro": "An automated test detects around 30% of the real problems. The rest can only be seen by hand. This is how I work on every audit:",
+      "intro": "An automated test only sees part of the problems. On my own website, in December, it found none of the four failures there were, and one of them was the screen reader reading the headings in pieces. What matters most can only be seen by hand. This is how I work on every audit:",
       "steps": [
         {
           "title": "A representative sample",
           "text": "You don’t audit the whole website (it isn’t feasible), but a sample that covers the home page, the booking process, forms, login and common templates. If a template fails, it fails on every page that uses it."
         },
         {
-          "title": "All 50 criteria, one by one",
-          "text": "I evaluate the 50 level A and AA criteria of WCAG 2.1 on the sample, not just the ones a machine detects. Each with its status: passes, fails or not applicable."
+          "title": "Every WCAG 2.2 criterion, one by one",
+          "text": "On the sample, I evaluate the 55 level A and AA criteria of WCAG 2.2 plus two more requirements from the European standard: 57 in all, not just the ones a machine detects. Each with its status: passes, fails or not applicable. You get two results: against WCAG 2.1 AA, which the law requires today, and against WCAG 2.2 AA, which it will require once the new version of the standard is published in the EU Official Journal. This case is from June 2026 and was audited against the 50 criteria of WCAG 2.1, the method at the time."
         },
         {
           "title": "By hand and with a real screen reader",
@@ -1042,7 +1042,7 @@
         },
         {
           "title": "Deliverables that prove the work",
-          "text": "A technical report, a conformance table for the 50 criteria, an accessibility statement ready to publish and, where relevant, a score in the style of Spain’s Web Accessibility Observatory."
+          "text": "A technical report, a conformance table for the 57 requirements, an accessibility statement ready to publish and, where relevant, a score in the style of Spain’s Web Accessibility Observatory."
         }
       ]
     },
@@ -1079,8 +1079,8 @@
           "text": "A verdict, findings by severity, the impact on people and a concrete fix, with code where it applies."
         },
         {
-          "title": "Conformance table for the 50 criteria",
-          "text": "The status of every level A and AA criterion. Proof that everything has been reviewed, not just what jumps out."
+          "title": "Conformance table for the 57 requirements",
+          "text": "The status of every level A and AA criterion, with the result for WCAG 2.1 and for WCAG 2.2. Proof that everything has been reviewed, not just what jumps out."
         },
         {
           "title": "Accessibility statement",
@@ -1091,8 +1091,8 @@
           "text": "An hour to go through it with you and your team and set priorities. I don’t send you a PDF and disappear."
         }
       ],
-      "imgTablaAlt": "A report page with the conformance table for the 50 WCAG criteria, each with its level and status.",
-      "imgTablaCaption": "A real (anonymised) extract of the conformance table, in Spanish: all 50 criteria, one by one.",
+      "imgTablaAlt": "A page of this case’s report with the conformance table for the 50 WCAG 2.1 criteria, each with its level and status.",
+      "imgTablaCaption": "A real (anonymised) extract of this case’s table, in Spanish, from June 2026: the 50 WCAG 2.1 criteria. Today the table has 57 rows, with the WCAG 2.2 criteria.",
       "imgPortadaAlt": "Cover of the accessibility report with Javier Piedra’s branding."
     },
     "cierre": {
