@@ -128,15 +128,17 @@ function sample(progress: number) {
   };
 }
 
+// Sin crear un contexto de prueba: abrir uno costaba ~270 ms de CPU en móvil
+// antes del primer pintado. Si el navegador lo anuncia pero no puede crearlo,
+// el renderer lanza un error y se queda el póster.
 export function canRunScene(): boolean {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  try {
-    const probe = document.createElement('canvas');
-    return Boolean(probe.getContext('webgl2'));
-  } catch {
-    return false;
-  }
+  return 'WebGL2RenderingContext' in window;
 }
+
+// Devuelve el hilo principal entre fases: cada una es una tarea corta y el
+// navegador puede atender el scroll y los toques entre medias.
+const yieldToMain = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 // Colores del cielo en CSS: el canvas es transparente y el degradado vive en
 // el contenedor, así la transición es gratis y el póster comparte cielo.
@@ -156,6 +158,8 @@ export async function createVillaScene(canvas: HTMLCanvasElement, onReady: () =>
   const THREE = await import('three');
   const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
   const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
+
+  await yieldToMain();
 
   const isSmall = window.matchMedia('(max-width: 768px)').matches;
   const renderer: WebGLRenderer = new THREE.WebGLRenderer({
@@ -214,7 +218,9 @@ export async function createVillaScene(canvas: HTMLCanvasElement, onReady: () =>
 
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
+  await yieldToMain();
   const gltf = await loader.loadAsync(MODEL_URL);
+  await yieldToMain();
   const model = gltf.scene;
   model.traverse((object) => {
     const mesh = object as Mesh;
@@ -267,7 +273,7 @@ export async function createVillaScene(canvas: HTMLCanvasElement, onReady: () =>
   let shown = 0;
   let frame = 0;
 
-  function apply(p: number) {
+  function pose(p: number) {
     const s = sample(p);
     const az = s.azimuth * toRad;
     const el = s.elevation * toRad;
@@ -309,7 +315,10 @@ export async function createVillaScene(canvas: HTMLCanvasElement, onReady: () =>
       mix(0.55, 0.72, Math.min(1, Math.max(0, (s.sunElevation + 6) / 40))) * (s.skyHorizon[2] / 255 * 0.25 + 0.75),
       THREE.SRGBColorSpace,
     );
+  }
 
+  function apply(p: number) {
+    pose(p);
     renderer.render(scene, camera);
   }
 
@@ -336,6 +345,14 @@ export async function createVillaScene(canvas: HTMLCanvasElement, onReady: () =>
     camera.updateProjectionMatrix();
     apply(shown);
   }
+  // Los shaders se compilan en segundo plano (KHR_parallel_shader_compile)
+  // antes del primer pintado, que si no los compila de golpe.
+  await yieldToMain();
+  pose(0);
+  scene.updateMatrixWorld();
+  await renderer.compileAsync(scene, camera);
+  await yieldToMain();
+
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();

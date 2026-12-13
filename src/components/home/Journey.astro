@@ -222,12 +222,15 @@ const [villa, ...videoScenes] = copy.scenes
             videoScenes.map((scene) => (
                 <div class="journey-layer" data-layer={scene.id}>
                     {/* Pantallas verticales: un recorte vertical a 1080 px de alto en vez
-                        del vídeo apaisado, que ahí se vería ampliado y borroso. */}
+                        del vídeo apaisado, que ahí se vería ampliado y borroso.
+                        Las capas están apiladas en la pantalla fija (solo cambia la
+                        opacidad), así que loading="lazy" no las frena: el script pone
+                        el póster cuando su capítulo se acerca. */}
                     <picture>
-                        <source media="(max-aspect-ratio: 1/1)" srcset={scene.posterMobile} />
+                        <source media="(max-aspect-ratio: 1/1)" data-srcset={scene.posterMobile} />
                         <img
                             class="journey-still"
-                            src={scene.poster}
+                            data-src={scene.poster}
                             alt=""
                             width="1920"
                             height="1080"
@@ -745,6 +748,7 @@ const [villa, ...videoScenes] = copy.scenes
         const chapters = [...root.querySelectorAll<HTMLElement>("[data-chapter]")]
         const triggers: ScrollTrigger[] = []
         let scene: Awaited<ReturnType<typeof createVillaScene>> | undefined
+        let stopWaiting = () => {}
 
         const activate = (id: string) => {
             layers.forEach((layer, key) => layer.classList.toggle("is-active", key === id))
@@ -782,15 +786,27 @@ const [villa, ...videoScenes] = copy.scenes
                 return
             }
 
-            if (!scrubber) return
-            // El vídeo se pide cuando se acerca su capítulo, no antes.
+            // El póster y el vídeo se piden cuando se acerca su capítulo, no antes.
+            const loadPoster = () => {
+                layer?.querySelectorAll<HTMLElement>("[data-srcset], [data-src]:not(video)").forEach((el) => {
+                    if (el.dataset.srcset) el.setAttribute("srcset", el.dataset.srcset)
+                    if (el.dataset.src) el.setAttribute("src", el.dataset.src)
+                })
+            }
             triggers.push(
                 ScrollTrigger.create({
                     trigger: chapter,
                     start: "top 250%",
                     once: true,
-                    onEnter: () => scrubber.load(),
+                    onEnter: () => {
+                        loadPoster()
+                        scrubber?.load()
+                    },
                 }),
+            )
+
+            if (!scrubber) return
+            triggers.push(
                 ScrollTrigger.create({
                     trigger: chapter,
                     start: "top bottom",
@@ -811,13 +827,26 @@ const [villa, ...videoScenes] = copy.scenes
                         handle.setProgress(villaTrigger.progress)
                     })
                     .catch(() => stage.classList.remove("is-live"))
-            if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2000 })
-            else setTimeout(start, 600)
+            const whenIdle = () => {
+                if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2000 })
+                else setTimeout(start, 600)
+            }
+            // En móvil, la escena (Three.js, la maqueta de ~900 KB y sus shaders)
+            // se pide con el primer scroll y hasta entonces se ve el póster: quien
+            // no baja no paga ni los datos ni la CPU, y el fundido al 3D ocurre
+            // mientras la cámara ya se mueve. Los textos sobre el póster se
+            // midieron el 13-12-2026 (≥ 6:1 a 375, 390 y 412 px).
+            const waitsForScroll = window.matchMedia("(max-width: 768px)").matches && window.scrollY === 0
+            if (waitsForScroll) {
+                window.addEventListener("scroll", whenIdle, { once: true, passive: true })
+                stopWaiting = () => window.removeEventListener("scroll", whenIdle)
+            } else whenIdle()
         }
 
         document.addEventListener(
             "astro:before-swap",
             () => {
+                stopWaiting()
                 triggers.forEach((trigger) => trigger.kill())
                 scene?.destroy()
             },
