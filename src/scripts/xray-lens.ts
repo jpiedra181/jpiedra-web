@@ -99,8 +99,17 @@ export function initXRayLens(figure: HTMLElement): () => void {
     introFrame = requestAnimationFrame(tick);
   };
 
+  // La lupa se coloca en su primer punto con la medida que ya trae el
+  // observador: medirla al arrancar obligaba a maquetar toda la página en
+  // mitad de la carga.
+  let placed = false;
   const observer = new IntersectionObserver(
     ([entry]) => {
+      if (!placed && !userTouched) {
+        const { width, height } = entry.boundingClientRect;
+        place(width * INTRO_PATH[0].x, height * INTRO_PATH[0].y);
+      }
+      placed = true;
       if (!entry.isIntersecting || introPlayed) return;
       introPlayed = true;
       observer.disconnect();
@@ -109,8 +118,6 @@ export function initXRayLens(figure: HTMLElement): () => void {
     { threshold: 0.6 },
   );
 
-  const bounds = stage.getBoundingClientRect();
-  place(bounds.width * INTRO_PATH[0].x, bounds.height * INTRO_PATH[0].y);
   observer.observe(stage);
   stage.addEventListener('pointermove', onPointerMove);
   stage.addEventListener('pointerdown', onPointerDown);

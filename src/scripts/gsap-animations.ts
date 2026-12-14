@@ -47,58 +47,114 @@ function scrollReveal(
   });
 }
 
-export function initScrollAnimations(): void {
-  mm.add(NO_REDUCED_MOTION, () => {
-    // Proyectos: cada uno es una hoja de plano que se descubre de abajo
-    // arriba, con sus marcas de corte y el número de hoja.
-    document.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
-      const timeline = gsap.timeline({
-        scrollTrigger: { trigger: card, start: 'top 80%', toggleActions: 'play none none none' },
+// Las animaciones de entrada se montan cuando su elemento está a pantalla y
+// media de aparecer, no todas al cargar: crear todos los ScrollTriggers y
+// partir los títulos en líneas de golpe bloqueaba la carga en móvil (unos
+// 260 ms con la CPU a 4x en /accesibilidad-web, 13-12-2026). Lo que ya está a
+// la vista cuando llega su turno (entrada por un #ancla, o subiendo) se queda
+// como está: animarlo sería esconder algo que ya se ve.
+const BUILD_AHEAD = '0px 0px 150% 0px';
+
+function whenNear(
+  context: gsap.Context,
+  elements: Element[],
+  build: (element: HTMLElement) => void,
+): () => void {
+  if (!elements.length) return () => {};
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        if (entry.boundingClientRect.top < window.innerHeight) return;
+        // Dentro del contexto de matchMedia, para que revert() también deshaga
+        // lo que se monta más tarde.
+        context.add(() => build(entry.target as HTMLElement));
       });
+    },
+    { rootMargin: BUILD_AHEAD },
+  );
+  elements.forEach((element) => observer.observe(element));
+  return () => observer.disconnect();
+}
 
-      const image = card.querySelector('.project-image');
-      if (image) {
-        timeline.fromTo(image,
-          { clipPath: 'inset(100% 0% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut' },
-          0,
-        );
-        const picture = image.querySelector('img');
-        if (picture) timeline.fromTo(picture, { scale: 1.2 }, { scale: 1, duration: 1.6, ease: EASE_OUT }, 0);
-      }
+// Proyectos: cada uno es una hoja de plano que se descubre de abajo arriba,
+// con sus marcas de corte y el número de hoja.
+function buildProjectCard(card: HTMLElement): void {
+  const timeline = gsap.timeline({
+    scrollTrigger: { trigger: card, start: 'top 80%', toggleActions: 'play none none none' },
+  });
 
-      const corners = card.querySelectorAll('.project-corner');
-      if (corners.length) {
-        timeline.fromTo(corners,
-          { opacity: 0, scale: 0.3 },
-          { opacity: 0.7, scale: 1, duration: 0.6, stagger: 0.06, ease: EASE_OUT },
-          0.55,
-        );
-      }
+  const image = card.querySelector('.project-image');
+  if (image) {
+    timeline.fromTo(image,
+      { clipPath: 'inset(100% 0% 0% 0%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut' },
+      0,
+    );
+    const picture = image.querySelector('img');
+    if (picture) timeline.fromTo(picture, { scale: 1.2 }, { scale: 1, duration: 1.6, ease: EASE_OUT }, 0);
+  }
 
-      const sheetMeta = card.querySelector('.project-sheet-meta');
-      if (sheetMeta) {
-        timeline.fromTo(sheetMeta,
-          { clipPath: 'inset(0 100% 0 0)' },
-          { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: EASE_IN_OUT },
-          0.15,
-        );
-      }
+  const corners = card.querySelectorAll('.project-corner');
+  if (corners.length) {
+    timeline.fromTo(corners,
+      { opacity: 0, scale: 0.3 },
+      { opacity: 0.7, scale: 1, duration: 0.6, stagger: 0.06, ease: EASE_OUT },
+      0.55,
+    );
+  }
 
-      const number = card.querySelector('.project-number');
-      if (number) timeline.fromTo(number, { yPercent: 35, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.2, ease: EASE_OUT }, 0.2);
+  const sheetMeta = card.querySelector('.project-sheet-meta');
+  if (sheetMeta) {
+    timeline.fromTo(sheetMeta,
+      { clipPath: 'inset(0 100% 0 0)' },
+      { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: EASE_IN_OUT },
+      0.15,
+    );
+  }
 
-      const copy = card.querySelectorAll('.project-category, .project-title, .project-description, .project-link');
-      timeline.fromTo(copy, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: EASE_OUT }, 0.25);
+  const number = card.querySelector('.project-number');
+  if (number) timeline.fromTo(number, { yPercent: 35, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.2, ease: EASE_OUT }, 0.2);
 
-      const tags = card.querySelectorAll('.project-tag');
-      if (tags.length) {
-        timeline.fromTo(tags, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: STAGGER_FAST, ease: EASE_OUT }, 0.6);
-      }
+  const copy = card.querySelectorAll('.project-category, .project-title, .project-description, .project-link');
+  timeline.fromTo(copy, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: EASE_OUT }, 0.25);
 
-      const waypoint = card.querySelector('.project-waypoint');
-      if (waypoint) timeline.fromTo(waypoint, { scale: 0 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' }, 0.5);
+  const tags = card.querySelectorAll('.project-tag');
+  if (tags.length) {
+    timeline.fromTo(tags, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: STAGGER_FAST, ease: EASE_OUT }, 0.6);
+  }
 
+  const waypoint = card.querySelector('.project-waypoint');
+  if (waypoint) timeline.fromTo(waypoint, { scale: 0 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' }, 0.5);
+}
+
+function buildContactReveal(): void {
+  scrollReveal('#contact .contact-eyebrow', '#contact',
+    { clipPath: 'inset(0 100% 0 0)' },
+    { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: EASE_IN_OUT },
+  );
+
+  scrollReveal('.contact-title', '#contact',
+    { y: 30, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.8, delay: 0.15, ease: EASE_OUT },
+  );
+
+  scrollReveal('.contact-subtitle', '#contact',
+    { y: 20, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.8, delay: 0.25, ease: EASE_OUT },
+  );
+
+  scrollReveal('.contact-form', '#contact',
+    { y: 30, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.8, delay: 0.35, ease: EASE_OUT },
+  );
+}
+
+export function initScrollAnimations(): void {
+  mm.add(NO_REDUCED_MOTION, (context) => {
+    const cards = gsap.utils.toArray<HTMLElement>('.project-card');
+    cards.forEach((card) => {
       // Parallax solo en capturas a sangre: una imagen "contain" se movería
       // dentro de su marco y dejaría a la vista el fondo.
       const img = card.querySelector('.project-parallax');
@@ -127,26 +183,11 @@ export function initScrollAnimations(): void {
       });
     });
 
-    // Contact section
-    scrollReveal('#contact .contact-eyebrow', '#contact',
-      { clipPath: 'inset(0 100% 0 0)' },
-      { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: EASE_IN_OUT },
-    );
-
-    scrollReveal('.contact-title', '#contact',
-      { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, delay: 0.15, ease: EASE_OUT },
-    );
-
-    scrollReveal('.contact-subtitle', '#contact',
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, delay: 0.25, ease: EASE_OUT },
-    );
-
-    scrollReveal('.contact-form', '#contact',
-      { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, delay: 0.35, ease: EASE_OUT },
-    );
+    const stops = [
+      whenNear(context, cards, buildProjectCard),
+      whenNear(context, gsap.utils.toArray<HTMLElement>('#contact'), buildContactReveal),
+    ];
+    return () => stops.forEach((stop) => stop());
   });
 }
 
@@ -179,15 +220,15 @@ function prepareSplitHeading(heading: HTMLElement): HTMLElement {
 // descubre de izquierda a derecha; `data-split` sube línea a línea desde una
 // máscara.
 export function initRevealAnimations(): void {
-  mm.add(NO_REDUCED_MOTION, () => {
-    gsap.utils.toArray<HTMLElement>('[data-wipe]').forEach((element) => {
+  mm.add(NO_REDUCED_MOTION, (context) => {
+    const wipes = whenNear(context, gsap.utils.toArray<HTMLElement>('[data-wipe]'), (element) => {
       gsap.fromTo(element, { clipPath: 'inset(0 100% 0 0)' }, {
         clipPath: 'inset(0 0% 0 0)', duration: 0.8, ease: EASE_IN_OUT,
         scrollTrigger: { trigger: element, start: SCROLL_TRIGGER_START, toggleActions: 'play none none none' },
       });
     });
 
-    gsap.utils.toArray<HTMLElement>('[data-split]').forEach((heading) => {
+    const splits = whenNear(context, gsap.utils.toArray<HTMLElement>('[data-split]'), (heading) => {
       // autoSplit vuelve a partir las líneas si cambian el ancho o las
       // fuentes; la animación devuelta en onSplit se sincroniza sola.
       SplitText.create(prepareSplitHeading(heading), {
@@ -206,19 +247,21 @@ export function initRevealAnimations(): void {
       });
     });
 
-    gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
+    const reveals = whenNear(context, gsap.utils.toArray<HTMLElement>('[data-reveal]'), (element) => {
       gsap.fromTo(element, { y: 30, opacity: 0 }, {
         y: 0, opacity: 1, duration: 0.8, ease: EASE_OUT,
         scrollTrigger: { trigger: element, start: SCROLL_TRIGGER_START, toggleActions: 'play none none none' },
       });
     });
 
-    gsap.utils.toArray<HTMLElement>('[data-reveal-stagger]').forEach((group) => {
+    const staggers = whenNear(context, gsap.utils.toArray<HTMLElement>('[data-reveal-stagger]'), (group) => {
       gsap.fromTo(group.children, { y: 40, opacity: 0 }, {
         y: 0, opacity: 1, duration: 0.8, stagger: STAGGER_MEDIUM, ease: EASE_OUT,
         scrollTrigger: { trigger: group, start: SCROLL_TRIGGER_START, toggleActions: 'play none none none' },
       });
     });
+
+    return () => [wipes, splits, reveals, staggers].forEach((stop) => stop());
   });
 }
 
@@ -325,11 +368,11 @@ const formatCount = (value: number, decimals: number, locale = pageLocale()) =>
   value.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
 export function initDataVisuals(): void {
-  mm.add(NO_REDUCED_MOTION, () => {
+  mm.add(NO_REDUCED_MOTION, (context) => {
     const cleanups: (() => void)[] = [];
     const once = (trigger: Element) => ({ trigger, start: DATA_VISUAL_START, toggleActions: 'play none none none' });
 
-    gsap.utils.toArray<HTMLElement>('[data-count]').forEach((element) => {
+    cleanups.push(whenNear(context, gsap.utils.toArray<HTMLElement>('[data-count]'), (element) => {
       const to = Number(element.dataset.count);
       const decimals = Number(element.dataset.countDecimals ?? 0);
       const suffix = element.dataset.countSuffix ?? '';
@@ -343,10 +386,10 @@ export function initDataVisuals(): void {
       cleanups.push(() => {
         element.textContent = original;
       });
-    });
+    }));
 
     // De 100 personas que encuentran una barrera, 92 se van sin decir nada.
-    gsap.utils.toArray<HTMLElement>('[data-people]').forEach((grid) => {
+    cleanups.push(whenNear(context, gsap.utils.toArray<HTMLElement>('[data-people]'), (grid) => {
       const silent = grid.querySelectorAll('.stat-person:not(.is-teller)');
       const tellers = grid.querySelectorAll('.stat-person.is-teller');
       gsap.set(grid.children, { opacity: 0.8 });
@@ -359,13 +402,13 @@ export function initDataVisuals(): void {
           duration: 0.5,
           stagger: 0.06,
         }, '-=0.3');
-    });
+    }));
 
-    gsap.utils.toArray<HTMLElement>('[data-bar] > span').forEach((fill) => {
+    cleanups.push(whenNear(context, gsap.utils.toArray<HTMLElement>('[data-bar] > span'), (fill) => {
       gsap.from(fill, { scaleX: 0, duration: 1.4, ease: EASE_OUT, scrollTrigger: once(fill) });
-    });
+    }));
 
-    gsap.utils.toArray<HTMLElement>('[data-scores]').forEach((scores) => {
+    cleanups.push(whenNear(context, gsap.utils.toArray<HTMLElement>('[data-scores]'), (scores) => {
       const ring = scores.querySelector<SVGCircleElement>('[data-ring]');
       const marks = scores.querySelector('[data-marks]');
       const timeline = gsap.timeline({ scrollTrigger: once(scores) });
@@ -376,7 +419,7 @@ export function initDataVisuals(): void {
       if (marks) {
         timeline.from(marks.children, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.4, stagger: 0.07, ease: 'back.out(2)' }, 0.9);
       }
-    });
+    }));
 
     return () => cleanups.forEach((cleanup) => cleanup());
   });
