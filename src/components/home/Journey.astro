@@ -743,6 +743,7 @@ const [villa, ...videoScenes] = copy.scenes
     import { ScrollTrigger } from "gsap/ScrollTrigger"
     import { applySky, canRunScene, createVillaScene } from "../../scripts/journey/villa-scene"
     import { createVideoScrubber } from "../../scripts/journey/video-scrub"
+    import { createVideoLoop, type VideoLoop } from "../../scripts/journey/video-loop"
 
     gsap.registerPlugin(ScrollTrigger)
 
@@ -752,23 +753,32 @@ const [villa, ...videoScenes] = copy.scenes
 
     if (root && stage && canvas) {
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        // Con ratón, el vídeo avanza con el scroll. En pantallas táctiles se
+        // reproduce en bucle: saltar de fotograma en fotograma es lo que hacía
+        // ir a tirones el recorrido en móvil (ver video-loop.ts).
+        const scrubsWithScroll = window.matchMedia("(hover: hover) and (pointer: fine)").matches
         const layers = new Map(
             [...stage.querySelectorAll<HTMLElement>("[data-layer]")].map((layer) => [layer.dataset.layer!, layer]),
         )
         const chapters = [...root.querySelectorAll<HTMLElement>("[data-chapter]")]
         const triggers: ScrollTrigger[] = []
+        const loops = new Map<string, VideoLoop>()
         let scene: Awaited<ReturnType<typeof createVillaScene>> | undefined
         let stopWaiting = () => {}
 
         const activate = (id: string) => {
             layers.forEach((layer, key) => layer.classList.toggle("is-active", key === id))
+            loops.forEach((loop, key) => (key === id ? loop.play() : loop.pause()))
         }
 
         chapters.forEach((chapter) => {
             const id = chapter.dataset.chapter!
             const layer = layers.get(id)
             const video = layer?.querySelector<HTMLVideoElement>("video")
-            const scrubber = video && !reduceMotion ? createVideoScrubber(video) : undefined
+            const animatesVideo = video && !reduceMotion
+            const scrubber = animatesVideo && scrubsWithScroll ? createVideoScrubber(video) : undefined
+            const loop = animatesVideo && !scrubsWithScroll ? createVideoLoop(video) : undefined
+            if (loop) loops.set(id, loop)
 
             // La capa cambia cuando el capítulo ocupa la mitad de la pantalla.
             triggers.push(
@@ -781,16 +791,18 @@ const [villa, ...videoScenes] = copy.scenes
             )
 
             if (id === "villa") {
+                // El cielo CSS solo asoma antes de que cargue el póster y en el
+                // fundido hacia la cocina: el póster y el canvas lo tapan entero.
+                // Se fija en esos dos momentos y no en cada fotograma de scroll,
+                // que repintaba la pantalla completa para nada.
                 applySky(stage, 0)
                 triggers.push(
                     ScrollTrigger.create({
                         trigger: chapter,
                         start: "top top",
                         end: "bottom bottom",
-                        onUpdate: (self) => {
-                            applySky(stage, self.progress)
-                            scene?.setProgress(self.progress)
-                        },
+                        onUpdate: (self) => scene?.setProgress(self.progress),
+                        onLeave: () => applySky(stage, 1),
                     }),
                 )
                 return
@@ -811,6 +823,7 @@ const [villa, ...videoScenes] = copy.scenes
                     onEnter: () => {
                         loadPoster()
                         scrubber?.load()
+                        loop?.load()
                     },
                 }),
             )
@@ -857,6 +870,7 @@ const [villa, ...videoScenes] = copy.scenes
             "astro:before-swap",
             () => {
                 stopWaiting()
+                loops.forEach((loop) => loop.pause())
                 triggers.forEach((trigger) => trigger.kill())
                 scene?.destroy()
             },

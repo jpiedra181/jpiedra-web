@@ -140,8 +140,8 @@ export function canRunScene(): boolean {
 // navegador puede atender el scroll y los toques entre medias.
 const yieldToMain = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
-// Colores del cielo en CSS: el canvas es transparente y el degradado vive en
-// el contenedor, así la transición es gratis y el póster comparte cielo.
+// Colores del cielo en CSS, en el contenedor: se ven antes de que cargue el
+// póster y en el fundido entre capas. Dentro del 3D, el cielo lo pinta la escena.
 export function applySky(stage: HTMLElement, progress: number) {
   const s = sample(progress);
   const rgb = (c: number[]) => `rgb(${c.map((v) => Math.round(v)).join(' ')})`;
@@ -162,13 +162,18 @@ export async function createVillaScene(canvas: HTMLCanvasElement, onReady: () =>
   await yieldToMain();
 
   const isSmall = window.matchMedia('(max-width: 768px)').matches;
+  // Opaco: la escena pinta su propio fondo, y un canvas transparente obliga al
+  // navegador a mezclarlo con lo de debajo en cada fotograma.
   const renderer: WebGLRenderer = new THREE.WebGLRenderer({
     canvas,
-    alpha: true,
+    alpha: false,
     antialias: !isSmall,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isSmall ? 1.5 : 2));
+  // En móvil la escena se ve tras un velo oscuro del 72-92 % (el texto ocupa
+  // toda la pantalla): a resolución nativa no se aprecia diferencia y cuesta
+  // más del doble de píxeles por fotograma, que se notan en el scroll.
+  renderer.setPixelRatio(isSmall ? 1 : Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -186,7 +191,8 @@ export async function createVillaScene(canvas: HTMLCanvasElement, onReady: () =>
   scene.add(hemi);
   const sun: DirectionalLight = new THREE.DirectionalLight(0xffffff, 2);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(isSmall ? 1024 : 2048, isSmall ? 1024 : 2048);
+  const shadowSize = isSmall ? 512 : 2048;
+  sun.shadow.mapSize.set(shadowSize, shadowSize);
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;
   scene.add(sun, sun.target);

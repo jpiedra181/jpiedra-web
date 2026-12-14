@@ -33,7 +33,7 @@ const homeLabel = lang === "es" ? "Javier Piedra, inicio" : "Javier Piedra, home
 
 <header
     id="site-header"
-    class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+    class="fixed top-0 left-0 w-full z-50 transition-colors duration-300"
 >
     <div
         class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20"
@@ -242,21 +242,23 @@ const homeLabel = lang === "es" ? "Javier Piedra, inicio" : "Javier Piedra, home
         }
     })
 
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-            header.classList.add(
-                "bg-bg-primary/80",
-                "backdrop-blur-xl",
-                "border-b",
-                "border-border",
-            )
-        } else {
-            header.classList.remove(
-                "bg-bg-primary/80",
-                "backdrop-blur-xl",
-                "border-b",
-                "border-border",
-            )
-        }
-    })
+    // En móvil, fondo casi opaco y sin desenfoque: el blur se recalcula en
+    // cada fotograma en que cambia lo de debajo (el 3D y los vídeos de la
+    // home), y le quitaba fluidez al scroll.
+    const SCROLLED_CLASSES = [
+        "bg-bg-primary/95",
+        "lg:bg-bg-primary/80",
+        "lg:backdrop-blur-xl",
+        "border-b",
+        "border-border",
+    ]
+    let isScrolled = false
+    const updateHeader = () => {
+        const scrolled = window.scrollY > 50
+        if (scrolled === isScrolled) return
+        isScrolled = scrolled
+        SCROLLED_CLASSES.forEach((name) => header.classList.toggle(name, scrolled))
+    }
+    updateHeader()
+    window.addEventListener("scroll", updateHeader, { passive: true })
 </script>
