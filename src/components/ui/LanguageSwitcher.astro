@@ -18,7 +18,7 @@ const href = pair ? pair[target] : routesFor(target).home
 const NAMES = { en: "English", es: "Español" } as const
 ---
 
-<a href={href} hreflang={target} lang={target} class={`language-switch ${className}`}>
+<a href={href} hreflang={target} lang={target} class={`language-switch ${className}`} data-language-switcher>
     <span>{target.toUpperCase()}</span>
     <span class="sr-only"> ({NAMES[target]})</span>
 </a>

@@ -265,7 +265,7 @@ const [villa, ...videoScenes] = copy.scenes
     </div>
 
     <div class="journey-steps">
-        <div class="journey-chapter" data-chapter="villa">
+        <div class="journey-chapter" data-chapter="villa" data-track-view="home-villa">
             <div class="journey-step journey-step--hook">
                 <div class="journey-copy">
                     <p class="journey-eyebrow">{copy.eyebrow}</p>
@@ -308,7 +308,7 @@ const [villa, ...videoScenes] = copy.scenes
 
         {
             videoScenes.map((scene) => (
-                <div class="journey-chapter" data-chapter={scene.id}>
+                <div class="journey-chapter" data-chapter={scene.id} data-track-view={`home-${scene.id}`}>
                     <div class="journey-step journey-step--scene">
                         <div class="journey-copy">
                             <p class="journey-label">{scene.label}</p>
@@ -333,7 +333,7 @@ const [villa, ...videoScenes] = copy.scenes
     </div>
 </section>
 
-<section id={lang === "en" ? "paths" : "caminos"} class="journey-close" aria-labelledby="journey-close-title">
+<section id={lang === "en" ? "paths" : "caminos"} class="journey-close" aria-labelledby="journey-close-title" data-track-view="home-caminos">
     <div class="journey-close-inner">
         <p class="journey-eyebrow">{copy.close.eyebrow}</p>
         <h2 id="journey-close-title" class="journey-close-title">{copy.close.title}</h2>

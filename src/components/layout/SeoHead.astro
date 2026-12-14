@@ -104,15 +104,45 @@ const schemas = structuredData ? (Array.isArray(structuredData) ? structuredData
 
 {schemas.map((schema) => <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />)}
 
-<!-- Umami stats -->
-<!-- Los navegadores automatizados (bots, rastreadores headless) declaran
-     navigator.webdriver: se descartan antes de enviar nada para que las
-     estadísticas reflejen solo visitas de personas. -->
+<!-- Umami. Para que las cifras sean de personas:
+     1. La visita no se cuenta al cargar sino al primer gesto (mover el ratón,
+        tocar, hacer scroll o usar el teclado). Los bots que abren la página y
+        se van sin tocar nada, que eran casi todo el tráfico de EE. UU., Asia y
+        «directo» con 0 s, ya no entran.
+     2. Se descartan los navegadores automatizados (navigator.webdriver) y las
+        herramientas de medición (Lighthouse/PageSpeed, GTmetrix, Pingdom…).
+     3. Javier no se cuenta: abrir jpiedra.com/?sin-estadisticas una vez en
+        cada navegador lo excluye para siempre (?con-estadisticas lo deshace). -->
 <script is:inline>
+    ;(function () {
+        try {
+            var q = location.search
+            if (/[?&]sin-estadisticas\b/.test(q)) localStorage.setItem("umami.disabled", "1")
+            if (/[?&]con-estadisticas\b/.test(q)) localStorage.removeItem("umami.disabled")
+        } catch (e) {}
+    })()
     window.umamiBeforeSend = function (type, payload) {
         if (navigator.webdriver) return false
+        if (/HeadlessChrome|Lighthouse|PageSpeed|PTST|GTmetrix|Pingdom|Speedcurve|Chrome-Lighthouse/i.test(navigator.userAgent)) return false
         return payload
     }
+    ;(function () {
+        var gestures = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"]
+        var counted = false
+        function count() {
+            if (counted) return
+            if (!window.umami) return void setTimeout(count, 250)
+            counted = true
+            window.umami.track()
+            window.__jpHuman = true
+            document.dispatchEvent(new Event("jp:human"))
+        }
+        function onGesture() {
+            gestures.forEach(function (t) { removeEventListener(t, onGesture, true) })
+            count()
+        }
+        gestures.forEach(function (t) { addEventListener(t, onGesture, { capture: true, passive: true }) })
+    })()
 </script>
 <script
     is:inline
@@ -120,7 +150,8 @@ const schemas = structuredData ? (Array.isArray(structuredData) ? structuredData
     src="https://cloud.umami.is/script.js"
     data-website-id="463d0611-811c-458b-89dc-66cc132f5038"
     data-domains="jpiedra.com,www.jpiedra.com"
-    data-tag="v2"
+    data-tag="v3"
+    data-auto-pageview="false"
     data-performance="true"
     data-errors="true"
     data-before-send="umamiBeforeSend"></script>

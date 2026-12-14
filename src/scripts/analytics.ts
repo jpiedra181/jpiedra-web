@@ -10,8 +10,19 @@
 //   enlace_externo    cualquier otro enlace que sale de la web
 //   cambio_idioma     clic en el selector ES/EN
 //   scroll_profundo   el visitante llega al 75 % de la página
+//   vista_<sección>   una sección clave llega a media pantalla (data-track-view),
+//                     una vez por página. Un nombre por sección para poder usarlas
+//                     como pasos de embudo: vista_home_villa, vista_home_cocina,
+//                     vista_home_superficies, vista_home_galeria, vista_home_caminos ·
+//                     vista_pruebalo, vista_proyectos, vista_pruebas · vista_sector,
+//                     vista_precio · vista_contacto.
+//   detalles_proyecto abre «Detalles» de un proyecto (landing 3D)
+//   prueba_luz        mueve la luz de la pieza «Pruébalo aquí» (landing 3D)
 //   formulario_inicio / formulario_envio / formulario_error
 //   selector_sector   cambio entre administración y empresa (landing de accesibilidad)
+//
+// La visita (pageview) no la manda Umami al cargar: la manda SeoHead al primer
+// gesto de una persona, para dejar fuera a los bots.
 
 type EventData = Record<string, string | number | boolean>;
 
@@ -125,17 +136,36 @@ export function getAttribution(): Attribution {
   return readAttribution() ?? captureAttribution();
 }
 
+// Hasta el primer gesto de una persona no se manda nada (ni la visita, ver
+// SeoHead): lo que pase antes (la primera sección a la vista al cargar) se
+// guarda y sale justo después de la visita. Un bot que carga y se va no deja
+// ni visita ni eventos.
+const pending: Array<[string, EventData]> = [];
+
+function isHuman(): boolean {
+  return (window as unknown as { __jpHuman?: boolean }).__jpHuman === true;
+}
+
+document.addEventListener('jp:human', () => {
+  pending.splice(0).forEach(([event, data]) => window.umami?.track(event, data));
+});
+
 // Umami carga con defer: si aún no está (o un bloqueador lo impide), el
 // evento se pierde en silencio en vez de romper la página.
 export function track(event: string, data: EventData = {}): void {
   const page = window.location.pathname;
-  window.umami?.track(event, {
+  const payload: EventData = {
     page,
     servicio: serviceFromPath(page),
     idioma: document.documentElement.lang || 'es',
     canal: getAttribution().canal,
     ...data,
-  });
+  };
+  if (!isHuman()) {
+    pending.push([event, payload]);
+    return;
+  }
+  window.umami?.track(event, payload);
 }
 
 function linkLabel(link: HTMLAnchorElement): string {
@@ -163,7 +193,9 @@ function handleLinkClick(event: MouseEvent): void {
     return;
   }
 
-  if (link.closest('[data-language-switcher]') || link.hasAttribute('hreflang')) {
+  // Solo el selector de idioma: otros enlaces llevan hreflang porque apuntan a
+  // una página en otro idioma (el making-of en inglés, las fichas en español).
+  if (link.closest('[data-language-switcher]')) {
     track('cambio_idioma', { destino: link.getAttribute('hreflang') || href });
     return;
   }
@@ -178,7 +210,9 @@ function handleLinkClick(event: MouseEvent): void {
   const isExternal = url.hostname !== window.location.hostname;
   if (isExternal) {
     const proyecto = projectFromLink(url);
-    if (proyecto) track('proyecto_abierto', { proyecto, label });
+    // El making-of de un proyecto no es abrir la demo: se distingue con «tipo».
+    const tipo = /making-of/i.test(url.pathname) ? 'making-of' : 'demo';
+    if (proyecto) track('proyecto_abierto', { proyecto, tipo, label });
     else track('enlace_externo', { destino: url.hostname, label });
     return;
   }
@@ -222,6 +256,50 @@ function watchFormStarts(): void {
   });
 }
 
+// Hasta dónde llega cada visita: una vez por sección y página, cuando su borde
+// superior cruza la mitad de la pantalla (vale para secciones más altas que
+// la pantalla, donde un umbral de visibilidad no se cumpliría nunca).
+function watchSections(): void {
+  const sections = document.querySelectorAll<HTMLElement>('[data-track-view]');
+  if (!sections.length || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target as HTMLElement;
+        observer.unobserve(element);
+        const name = (element.dataset.trackView || 'seccion').replace(/-/g, '_');
+        track(`vista_${name}`);
+      });
+    },
+    { rootMargin: '0px 0px -50% 0px', threshold: 0 },
+  );
+  sections.forEach((section) => observer.observe(section));
+}
+
+// Interés real: abrir «Detalles» de un proyecto y mover la luz de la pieza.
+function watchInteractions(): void {
+  document.addEventListener(
+    'toggle',
+    (event) => {
+      const details = event.target as HTMLDetailsElement;
+      if (details instanceof HTMLDetailsElement && details.open && details.dataset.trackDetails) {
+        track('detalles_proyecto', { proyecto: details.dataset.trackDetails });
+      }
+    },
+    true,
+  );
+  document.querySelectorAll<HTMLElement>('[data-track-interaction]').forEach((element) => {
+    const name = element.dataset.trackInteraction || 'interaccion';
+    const kinds = ['pointerdown', 'pointermove', 'input', 'keydown'];
+    const once = () => {
+      kinds.forEach((kind) => element.removeEventListener(kind, once));
+      track(name);
+    };
+    kinds.forEach((kind) => element.addEventListener(kind, once, { passive: true }));
+  });
+}
+
 let initialized = false;
 
 export function initAnalytics(): void {
@@ -230,5 +308,7 @@ export function initAnalytics(): void {
   captureAttribution();
   document.addEventListener('click', handleLinkClick, { capture: true });
   watchScrollDepth();
+  watchSections();
+  watchInteractions();
   watchFormStarts();
 }
