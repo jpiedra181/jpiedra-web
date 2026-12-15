@@ -15,7 +15,11 @@
 //                     como pasos de embudo: vista_home_villa, vista_home_cocina,
 //                     vista_home_superficies, vista_home_galeria, vista_home_caminos ·
 //                     vista_pruebalo, vista_proyectos, vista_pruebas · vista_sector,
-//                     vista_precio · vista_contacto.
+//                     vista_precio · vista_contacto. Y vista_landing_3d /
+//                     vista_landing_accesibilidad en la portada de cada landing (ES y
+//                     EN): la visita de una persona a esa landing, con su `canal`.
+//                     Es el primer paso de los embudos (Umami no deja filtrar el
+//                     primer paso por propiedad, por eso un nombre por landing).
 //   detalles_proyecto abre «Detalles» de un proyecto (landing 3D)
 //   prueba_luz        mueve la luz de la pieza «Pruébalo aquí» (landing 3D)
 //   formulario_inicio / formulario_envio / formulario_error
