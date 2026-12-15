@@ -287,6 +287,13 @@
       "role": "Web design and development · 3D experiences and accessibility",
       "text": "You write to me and I answer. I design and build every project from start to finish, and I check accessibility by hand, with a keyboard and a screen reader. I work from Spain, in Spanish and English."
     },
+    "review": {
+      "ratingLabel": "5 out of 5 stars",
+      "quote": "“Javier coded the design as required and did revisions as asked. Thanks for the work.”",
+      "source": "Client on Upwork · Design to HTML, CSS and JavaScript · May 2025.",
+      "translated": "",
+      "linkText": "See the review on Upwork"
+    },
     "privacyIntro": "By submitting this message you accept the ",
     "privacyLinkText": "privacy policy",
     "privacyOutro": ".",
@@ -300,7 +307,7 @@
       "emailPlaceholder": "you@email.com",
       "website": "Your website",
       "websitePlaceholder": "So I can take a look before we talk",
-      "websiteHint": "(optional)",
+      "optionalHint": "(optional)",
       "message": "In a few lines: what you have and what you need",
       "messagePlaceholder": "What you have, what you need, what worries you…",
       "submit": "Let’s talk",

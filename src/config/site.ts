@@ -6,8 +6,9 @@ export const siteConfig = {
   url: 'https://jpiedra.com',
   email: 'contacto@jpiedra.com',
   socials: {
-    github: 'https://github.com/javierpiedra',
-    linkedin: 'https://linkedin.com/in/javierpiedra',
+    github: 'https://github.com/jpiedra181',
+    linkedin: 'https://www.linkedin.com/in/javier-piedra/',
+    upwork: 'https://www.upwork.com/freelancers/~01dcc642cf0821cc43',
   },
   defaultLang: 'es' as const,
 };

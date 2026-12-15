@@ -287,6 +287,13 @@
       "role": "Diseño y desarrollo web · Experiencias 3D y accesibilidad",
       "text": "Me escribes a mí y te contesto yo. Diseño y programo cada proyecto de principio a fin, y la accesibilidad la reviso a mano, con teclado y con lector de pantalla. Trabajo desde España, en castellano y en inglés."
     },
+    "review": {
+      "ratingLabel": "5 de 5 estrellas",
+      "quote": "«Javier programó el diseño tal como se pedía e hizo las revisiones que se le pidieron. Gracias por el trabajo».",
+      "source": "Cliente en Upwork · Paso de un diseño a HTML, CSS y JavaScript · Mayo de 2025.",
+      "translated": "Traducida del inglés.",
+      "linkText": "Ver la reseña en Upwork"
+    },
     "privacyIntro": "Al enviar este mensaje aceptas la ",
     "privacyLinkText": "política de privacidad",
     "privacyOutro": ".",
@@ -300,7 +307,7 @@
       "emailPlaceholder": "tu@email.com",
       "website": "Tu web",
       "websitePlaceholder": "Para ir mirando antes de hablar",
-      "websiteHint": "(opcional)",
+      "optionalHint": "(opcional)",
       "message": "Cuéntame en pocas líneas qué tienes y qué necesitas",
       "messagePlaceholder": "Qué tienes, qué necesitas, qué te preocupa…",
       "submit": "Hablemos",
