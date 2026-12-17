@@ -168,8 +168,9 @@ const es: AccessibilityOfferCopy = {
       'Recorro tu home y tus tres recorridos clave como lo haría alguien con teclado o con lector de pantalla, y te digo qué está roto y a quién deja fuera.',
     includesLabel: 'Qué recibes',
     includes: [
+      'Si en tu web se puede comprar, reservar o escribirte con teclado, con lector de pantalla y desde el móvil',
       'Tu home y hasta 3 recorridos clave, revisados a mano',
-      'Los 10 problemas con más impacto, ordenados por prioridad',
+      'Los 10 problemas con más impacto, por orden, con cómo comprobar cada uno',
       'Informe corto en PDF, sin jerga, que entiende cualquiera de tu equipo',
       '20 minutos de videollamada para repasarlo',
     ],
@@ -324,8 +325,9 @@ const en: AccessibilityOfferCopy = {
       "I go through your home page and three key journeys the way someone with a keyboard or a screen reader would, and tell you what's broken and who it leaves out.",
     includesLabel: 'What you get',
     includes: [
+      'Whether people can buy, book or contact you on your website with a keyboard, a screen reader and a phone',
       'Your home page and up to 3 key journeys, checked by hand',
-      'The 10 problems with the most impact, in order of priority',
+      'The 10 problems with the most impact, in order, with how to check each one',
       'A short PDF report, no jargon, that anyone on your team can follow',
       'A 20-minute video call to go through it',
     ],

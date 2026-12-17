@@ -3,6 +3,7 @@
 import { getCollection, render, type CollectionEntry } from "astro:content"
 import BaseLayout from "../../components/layout/BaseLayout.astro"
 import ArticleSchema from "../../components/layout/ArticleSchema.astro"
+import DiagnosticCta from "../../components/ui/DiagnosticCta.astro"
 import "../../styles/article-prose.css"
 
 export async function getStaticPaths() {
@@ -100,6 +101,8 @@ const seoTitle =
             <div class="article-prose max-w-3xl">
                 <Content />
             </div>
+
+            <DiagnosticCta />
         </div>
     </article>
 </BaseLayout>

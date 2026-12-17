@@ -67,15 +67,18 @@ Si el borrador empieza con cualquiera de estos, reescribir el primer párrafo en
 
 ## Cierres
 
-**Una CTA por post. Una sola. Sobria.**
+**Una CTA por post. Una sola. Sobria. Siempre hacia el diagnóstico exprés.**
+
+El último párrafo lleva el tema del post a la web del lector y enlaza al diagnóstico
+(`/accesibilidad-web/#precios`). Debajo, la plantilla añade sola la tarjeta con precio,
+plazo y botón: no se repite en el texto. La auditoría no se vende en los cierres: no
+tiene precio publicado y llega después del diagnóstico.
 
 Patrones que funcionan:
 
-> Si tu web está en el 96% que incumple, sabes a quién escribir.
+> Si quieres saber por dónde se escapa el foco en tu web, es lo primero que pruebo en un [diagnóstico exprés](/accesibilidad-web/#precios): tu home y tus recorridos clave, solo con teclado.
 
-> Si necesitas saber dónde está exactamente tu web hoy, [hago auditorías](/accesibilidad-web#precios).
-
-> Te ahorras la búsqueda si ya tienes este informe: [pídeme una auditoría](/accesibilidad-web#precios).
+> Si quieres saber en qué estado está tu tienda hoy, empieza por donde cobras: en un [diagnóstico exprés](/accesibilidad-web/#precios) recorro tu proceso de compra con teclado, con lector de pantalla y desde el móvil.
 
 Patrones PROHIBIDOS en cierres:
 

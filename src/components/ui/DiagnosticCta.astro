@@ -1,0 +1,96 @@
+---
+import { accessibilityOffer } from "../../i18n/accessibility-offer"
+import { routes } from "../../config/site"
+
+// Cierre fijo de los posts del blog: el diagnóstico exprés, que es lo único
+// que vende la web de accesibilidad. El último párrafo de cada post lo trae a
+// cuento con su tema; esta tarjeta pone el precio, el plazo y el botón. Precio
+// y plazo salen de la oferta para que no se desalineen nunca.
+const offer = accessibilityOffer("es").diagnostic
+---
+
+<aside class="diagnostic-cta" aria-labelledby="diagnostic-cta-title">
+    <p class="diagnostic-cta-label">
+        {offer.name} · <span aria-hidden="true">{offer.price}</span><span class="sr-only"
+            >{offer.priceAriaLabel}</span
+        > · {offer.deadline}
+    </p>
+    <h2 id="diagnostic-cta-title" class="diagnostic-cta-title">¿Y tu web? Te lo digo en 48 horas.</h2>
+    <p class="diagnostic-cta-text">
+        Recorro tu home y tus recorridos clave —comprar, reservar, escribirte— con teclado y lector de
+        pantalla. Te digo qué está roto, a quién deja fuera y por dónde empezar.
+    </p>
+    <div class="diagnostic-cta-actions">
+        <a href={routes.pricing} class="diagnostic-cta-button">
+            {offer.cta} <span aria-hidden="true">→</span>
+        </a>
+    </div>
+</aside>
+
+<style>
+    .diagnostic-cta {
+        display: grid;
+        gap: 1rem;
+        max-width: 48rem;
+        margin-top: 4rem;
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        border: 1px solid var(--color-border-hover);
+        border-radius: 1.25rem;
+        background: var(--color-bg-surface);
+    }
+
+    .diagnostic-cta-label {
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+    }
+
+    .diagnostic-cta-title {
+        font-family: var(--font-heading);
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        line-height: 1.15;
+        color: var(--color-text-primary);
+    }
+
+    .diagnostic-cta-text {
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        color: var(--color-text-secondary);
+    }
+
+    .diagnostic-cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.75rem;
+        margin-top: 0.5rem;
+    }
+
+    .diagnostic-cta-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0.875rem 1.75rem;
+        border-radius: 999px;
+        background: var(--color-accent);
+        font-weight: 500;
+        color: var(--color-bg-primary);
+        text-decoration: none;
+        transition:
+            background-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .diagnostic-cta-button:hover {
+        background: var(--color-accent-hover);
+        box-shadow: 0 10px 24px -10px rgb(232 200 114 / 0.45);
+    }
+
+    .diagnostic-cta-button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+        border-radius: 999px;
+    }
+</style>
