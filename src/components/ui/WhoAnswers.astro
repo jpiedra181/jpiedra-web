@@ -14,7 +14,8 @@ interface Props {
 }
 
 const { lang } = Astro.props
-const copy = useTranslations(lang).contact.who
+const t = useTranslations(lang)
+const copy = t.contact.who
 
 const portraits = import.meta.glob<{ default: ImageMetadata }>(
     "../../assets/images/javier-piedra.{jpg,jpeg,png,webp}",
@@ -45,6 +46,18 @@ const PORTRAIT_SIZE = 72
         <p class="who-name">{siteConfig.name}</p>
         <p class="who-role">{copy.role}</p>
         <p class="who-text">{copy.text}</p>
+        <!-- Para comprobar quién hay detrás antes de escribir. -->
+        <a
+            class="who-link"
+            href={siteConfig.socials.linkedin}
+            target="_blank"
+            rel="noopener"
+            aria-describedby="who-new-window"
+        >
+            {copy.linkedin}
+            <span aria-hidden="true">↗</span>
+        </a>
+        <span id="who-new-window" hidden>{t.projectSheet.newWindow}</span>
     </div>
 </div>
 
@@ -94,5 +107,36 @@ const PORTRAIT_SIZE = 72
         font-size: 0.9375rem;
         line-height: 1.6;
         color: var(--color-text-secondary);
+    }
+
+    /* Como los enlaces del pie: 44 px de alto en pantallas táctiles y
+       compacto desde 1024 px. */
+    .who-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+        min-height: 2.75rem;
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .who-link:hover {
+        color: var(--color-accent-hover);
+    }
+
+    .who-link:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    @media (min-width: 64rem) {
+        .who-link {
+            min-height: 0;
+            margin-top: 0.75rem;
+        }
     }
 </style>

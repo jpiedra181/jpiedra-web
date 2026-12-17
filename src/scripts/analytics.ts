@@ -62,9 +62,22 @@ export function serviceFromPath(path: string): Service {
 }
 
 // --- Atribución -----------------------------------------------------------
-// Umami ya guarda referrer y UTM por visita, pero no los une a los eventos ni
-// a los formularios. Se guarda el primer origen de la sesión (la página de
-// entrada manda) para que cada evento y cada contacto lleven su canal.
+// Umami ya guarda referrer y UTM por visita, pero no los une a los eventos.
+// Aquí se guardan dos orígenes, cada uno solo con su canal y su campaña:
+//
+//   · Primer toque (localStorage, FIRST_TOUCH_DAYS días): el canal que trajo
+//     a la persona la primera vez. Lo comparten todas las pestañas: quien
+//     llega por LinkedIn, abre una demo en otra pestaña y vuelve por el botón
+//     de la demo sigue siendo `canal: linkedin`. Con sessionStorage (una
+//     memoria por pestaña) ese contacto quedaba como `canal: demo`.
+//   · Toque de la sesión (sessionStorage): por dónde ha entrado esta pestaña.
+//     Cuando no coincide con el primero viaja como `ultimo_canal` (en el
+//     ejemplo, `demo`): dice qué ayudó, no qué trajo a la persona.
+//
+// El origen va solo a las estadísticas (los eventos de Umami). No se envía con
+// el formulario ni se une al nombre o al correo de quien escribe: la medición
+// se queda en estadística anónima, que es la condición de la guía de la AEPD
+// sobre medición de audiencia (enero de 2024) para no pedir consentimiento.
 //
 // Convención de UTM para los enlaces que publique Javier:
 //   Instagram:  ?utm_source=instagram&utm_medium=social&utm_campaign=<pieza>
@@ -74,11 +87,21 @@ export function serviceFromPath(path: string): Service {
 export interface Attribution {
   canal: string;
   campana: string;
-  referente: string;
-  pagina_entrada: string;
+  ultimo_canal: string;
+  ultima_campana: string;
 }
 
-const ATTRIBUTION_KEY = 'jp:attribution';
+interface Touch {
+  canal: string;
+  campana: string;
+}
+
+const FIRST_TOUCH_KEY = 'jp:first-touch';
+const SESSION_TOUCH_KEY = 'jp:attribution';
+// El plazo figura también en las políticas de cookies (ES y EN, apartado 3):
+// si cambia aquí, hay que cambiarlo allí.
+const FIRST_TOUCH_DAYS = 30;
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 const REFERRER_CHANNELS: Array<[RegExp, string]> = [
   [/instagram\.com$/, 'instagram'],
@@ -99,19 +122,37 @@ function channelFromReferrer(host: string): string {
   return host;
 }
 
-function readAttribution(): Attribution | null {
+// De lo guardado solo se leen el canal y la campaña, aunque una versión
+// anterior hubiera dejado algo más.
+function toTouch(value: unknown): Touch | null {
+  if (!value || typeof value !== 'object') return null;
+  const { canal, campana } = value as Record<string, unknown>;
+  return typeof canal === 'string' && typeof campana === 'string' ? { canal, campana } : null;
+}
+
+function readSessionTouch(): Touch | null {
   try {
-    const raw = sessionStorage.getItem(ATTRIBUTION_KEY);
-    return raw ? (JSON.parse(raw) as Attribution) : null;
+    return toTouch(JSON.parse(sessionStorage.getItem(SESSION_TOUCH_KEY) || 'null'));
   } catch {
     return null;
   }
 }
 
-function captureAttribution(): Attribution {
-  const stored = readAttribution();
-  if (stored) return stored;
+// Pasado el plazo, el primer toque caduca y manda el origen de la visita nueva.
+function readFirstTouch(): Touch | null {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(FIRST_TOUCH_KEY) || 'null');
+    const touch = toTouch(stored);
+    if (!touch) return null;
+    const savedAt = (stored as { guardado?: unknown }).guardado;
+    if (typeof savedAt !== 'number') return null;
+    return Date.now() - savedAt > FIRST_TOUCH_DAYS * MS_PER_DAY ? null : touch;
+  } catch {
+    return null;
+  }
+}
 
+function touchOfThisVisit(): Touch {
   const params = new URLSearchParams(window.location.search);
   let referrerHost = '';
   try {
@@ -122,22 +163,46 @@ function captureAttribution(): Attribution {
   // Un referrer de la propia web no es un origen: es navegación interna.
   if (referrerHost === window.location.hostname) referrerHost = '';
 
-  const attribution: Attribution = {
+  return {
     canal: (params.get('utm_source') || channelFromReferrer(referrerHost)).toLowerCase().slice(0, 40),
     campana: (params.get('utm_campaign') || '').toLowerCase().slice(0, 60),
-    referente: referrerHost.slice(0, 80),
-    pagina_entrada: window.location.pathname.slice(0, 120),
   };
-  try {
-    sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(attribution));
-  } catch {
-    // Sin sessionStorage (modo privado estricto) la atribución vive solo en esta página.
-  }
-  return attribution;
 }
 
+function captureAttribution(): Attribution {
+  let session = readSessionTouch();
+  if (!session) {
+    session = touchOfThisVisit();
+    try {
+      sessionStorage.setItem(SESSION_TOUCH_KEY, JSON.stringify(session));
+    } catch {
+      // Sin sessionStorage (modo privado estricto) el toque de la sesión vive solo en esta página.
+    }
+  }
+
+  let first = readFirstTouch();
+  if (!first) {
+    first = session;
+    try {
+      localStorage.setItem(FIRST_TOUCH_KEY, JSON.stringify({ ...session, guardado: Date.now() }));
+    } catch {
+      // Sin localStorage el primer toque es el de esta pestaña, como antes.
+    }
+  }
+
+  return {
+    canal: first.canal,
+    campana: first.campana,
+    ultimo_canal: session.canal,
+    ultima_campana: session.campana,
+  };
+}
+
+let attribution: Attribution | null = null;
+
 export function getAttribution(): Attribution {
-  return readAttribution() ?? captureAttribution();
+  if (!attribution) attribution = captureAttribution();
+  return attribution;
 }
 
 // Hasta el primer gesto de una persona no se manda nada (ni la visita, ver
@@ -158,11 +223,14 @@ document.addEventListener('jp:human', () => {
 // evento se pierde en silencio en vez de romper la página.
 export function track(event: string, data: EventData = {}): void {
   const page = window.location.pathname;
+  const { canal, ultimo_canal } = getAttribution();
   const payload: EventData = {
     page,
     servicio: serviceFromPath(page),
     idioma: document.documentElement.lang || 'es',
-    canal: getAttribution().canal,
+    canal,
+    // Solo cuando esta sesión entró por otro sitio que el primer toque (p. ej. `demo`).
+    ...(ultimo_canal !== canal ? { ultimo_canal } : {}),
     ...data,
   };
   if (!isHuman()) {
@@ -309,7 +377,7 @@ let initialized = false;
 export function initAnalytics(): void {
   if (initialized) return;
   initialized = true;
-  captureAttribution();
+  getAttribution();
   document.addEventListener('click', handleLinkClick, { capture: true });
   watchScrollDepth();
   watchSections();

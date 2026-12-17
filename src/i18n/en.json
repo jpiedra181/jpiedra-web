@@ -283,9 +283,12 @@
     "cta": "Let’s talk",
     "available": "Available for new projects",
     "note": "I get back to you in under 24 hours. Business days.",
+    "emailIntro": "Prefer email? Write to me at ",
+    "emailEnd": ".",
     "who": {
       "role": "Web design and development · 3D experiences and accessibility",
-      "text": "You write to me and I answer. I design and build every project from start to finish, and I check accessibility by hand, with a keyboard and a screen reader. I work from Spain, in Spanish and English."
+      "text": "You write to me and I answer. I design and build every project from start to finish, and I check accessibility by hand, with a keyboard and a screen reader. I work from Spain, in Spanish and English.",
+      "linkedin": "My LinkedIn profile"
     },
     "review": {
       "ratingLabel": "5 out of 5 stars",

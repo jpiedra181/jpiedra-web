@@ -2,6 +2,7 @@
 //@ts-nocheck
 import type { Lang } from "../../types"
 import { useTranslations } from "../../i18n/utils"
+import { siteConfig } from "../../config/site"
 import WhoAnswers from "../ui/WhoAnswers.astro"
 import ClientReview from "../ui/ClientReview.astro"
 
@@ -74,7 +75,9 @@ const privacyHref =
         <!-- Form -->
         <!-- Netlify Forms detecta el formulario en el HTML generado al desplegar
              (data-netlify) y guarda cada envío en su panel, con aviso por email.
-             Los campos ocultos dicen desde dónde llegó cada contacto. -->
+             Los campos ocultos dicen desde qué página y servicio se escribe. El
+             canal de llegada no viaja con el formulario: va solo a las
+             estadísticas, sin unirse al nombre ni al correo (docs/analitica.md). -->
         <form
             id="contact-form"
             name="contacto"
@@ -101,10 +104,6 @@ const privacyHref =
             {!budget && <input type="hidden" name="presupuesto" value="" />}
             <input type="hidden" name="pagina" value="" />
             <input type="hidden" name="idioma" value={lang} />
-            <input type="hidden" name="canal" value="" />
-            <input type="hidden" name="campana" value="" />
-            <input type="hidden" name="referente" value="" />
-            <input type="hidden" name="pagina_entrada" value="" />
             <input type="hidden" name="privacidad_aceptada_en" value="" />
 
             <!-- Name -->
@@ -336,6 +335,17 @@ const privacyHref =
 
             <p class="text-sm text-text-muted font-body">
                 {t.contact.note}
+            </p>
+
+            <!-- Para quien no quiere rellenar un formulario. Va debajo y en
+                 pequeño: el formulario sigue siendo la acción principal. El
+                 clic ya se cuenta como contacto_directo (analytics.ts). -->
+            <p class="text-sm text-text-secondary font-body">
+                {t.contact.emailIntro}<a
+                    href={`mailto:${siteConfig.email}`}
+                    class="text-text-primary underline underline-offset-2 hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-sm"
+                    >{siteConfig.email}</a
+                >{t.contact.emailEnd}
             </p>
 
             <div class="flex items-center gap-3">
@@ -604,14 +614,9 @@ const privacyHref =
         let outcome: "success" | "error" = "error"
 
         try {
-            const attribution = getAttribution()
             const hidden: Record<string, string> = {
                 servicio: serviceFromPath(window.location.pathname),
                 pagina: window.location.pathname,
-                canal: attribution.canal,
-                campana: attribution.campana,
-                referente: attribution.referente,
-                pagina_entrada: attribution.pagina_entrada,
                 privacidad_aceptada_en: new Date().toISOString(),
             }
             for (const [name, value] of Object.entries(hidden)) {
@@ -638,10 +643,16 @@ const privacyHref =
             outcome = "success"
             const sector = (form.elements.namedItem("sector") as HTMLInputElement | null)?.value
             const presupuesto = (form.elements.namedItem("presupuesto") as HTMLInputElement | null)?.value
+            // El canal va solo al evento de Umami, nunca con los datos del formulario.
+            const attribution = getAttribution()
             track("formulario_envio", {
                 formulario: "contacto",
                 canal: attribution.canal,
                 campana: attribution.campana,
+                // Qué demo o enlace ayudó cuando la sesión no entró por el primer canal.
+                ...(attribution.ultimo_canal !== attribution.canal
+                    ? { ultima_campana: attribution.ultima_campana }
+                    : {}),
                 ...(sector ? { sector } : {}),
                 ...(presupuesto ? { presupuesto } : {}),
             })
