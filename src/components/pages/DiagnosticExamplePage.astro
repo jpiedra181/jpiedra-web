@@ -81,9 +81,10 @@ const pad = (n: number) => String(n).padStart(2, "0")
                         {c.hero.titleStart}{" "}
                         <span class="text-accent">{c.hero.titleHighlight}</span>{c.hero.titleEnd}
                     </h1>
-                    <p class="text-base md:text-lg text-text-secondary leading-relaxed mb-10 max-w-xl">
+                    <p class="text-base md:text-lg text-text-secondary leading-relaxed mb-6 max-w-xl">
                         {c.hero.subtitle}
                     </p>
+                    <p class="sample-note">{c.hero.note}</p>
                     <div class="flex flex-wrap items-center gap-4">
                         <Button href="#contact" variant="primary">
                             {c.hero.cta} <span aria-hidden="true">→</span>
@@ -379,6 +380,15 @@ const pad = (n: number) => String(n).padStart(2, "0")
 </script>
 
 <style>
+    .sample-note {
+        max-width: 36rem;
+        margin-bottom: 2.5rem;
+        padding-left: 1rem;
+        border-left: 2px solid var(--color-accent);
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: var(--color-text-primary);
+    }
     .report-cover {
         transition: transform 0.4s ease;
     }

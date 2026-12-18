@@ -54,6 +54,8 @@ const es = {
     titleEnd: '.',
     subtitle:
       'Es un diagnóstico exprés completo sobre la web de un hotel. Lo que ves aquí es lo que recibes: si se puede reservar, los 10 problemas que más le cuestan y cómo comprobar cada uno sin fiarte de mí.',
+    note:
+      'Es un ejemplo: el Hotel Vientoclaro no existe. Su web la he construido yo, con fallos que encuentro a menudo en webs de hoteles. El informe es exactamente el que recibirías.',
     cta: 'Quiero el de mi web',
     pdf: 'Leer el informe completo',
     pdfMeta: 'PDF, 10 páginas',
@@ -300,9 +302,11 @@ const en: DiagnosticExampleCopy = {
     titleEnd: '.',
     subtitle:
       "It's a full express check on a hotel's website. What you see here is what you get: whether people can book, the 10 problems costing it most and how to check each one without taking my word for it.",
+    note:
+      "It's a sample: Hotel Vientoclaro doesn't exist. I built its website myself, with failures I often find on hotel websites. The report is exactly the one you would get.",
     cta: 'I want one for my website',
     pdf: 'Read the full report',
-    pdfMeta: 'PDF, 10 pages',
+    pdfMeta: 'PDF, 11 pages',
     priceLine: '€290 + VAT · Report in 48 working hours',
     coverAlt: 'Report cover: "Express accessibility check", Hotel Vientoclaro, 18 December 2026.',
   },
