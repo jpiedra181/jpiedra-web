@@ -7,7 +7,7 @@
 //   cta_servicio      clic hacia una de las dos landings (3D o accesibilidad)
 //   proyecto_abierto  clic en una demo externa (configurador, VETA, Inside the Frame…)
 //   contacto_directo  clic en email, teléfono o WhatsApp
-//   descarga          clic en un PDF de la web (los recursos), con su `archivo`
+//   descarga          clic en un PDF de la web (el ejemplo del diagnóstico, los recursos), con su `archivo`
 //   enlace_externo    cualquier otro enlace que sale de la web
 //   cambio_idioma     clic en el selector ES/EN
 //   scroll_profundo   el visitante llega al 75 % de la página

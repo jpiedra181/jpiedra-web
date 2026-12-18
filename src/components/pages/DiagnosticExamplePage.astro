@@ -1,0 +1,715 @@
+---
+import BaseLayout from "../layout/BaseLayout.astro"
+import SectionLabel from "../ui/SectionLabel.astro"
+import Button from "../ui/Button.astro"
+import Contact from "../sections/Contact.astro"
+import { Image } from "astro:assets"
+import type { Lang } from "../../types"
+import { routesFor } from "../../config/site"
+import { breadcrumbSchema, ogImageFor } from "../../lib/seo-schema"
+import { useTranslations } from "../../i18n/utils"
+import { diagnosticExample, type Verdict } from "../../data/diagnostic-example"
+import reportCoverEs from "../../assets/ejemplo-diagnostico/informe-portada.png"
+import reportVerdictPageEs from "../../assets/ejemplo-diagnostico/informe-veredicto.png"
+import reportCoverEn from "../../assets/ejemplo-diagnostico/report-cover-en.png"
+import reportVerdictPageEn from "../../assets/ejemplo-diagnostico/report-verdict-en.png"
+import shotRates from "../../assets/ejemplo-diagnostico/01-tarifas-ultimo-estado.png"
+import shotPrivacy from "../../assets/ejemplo-diagnostico/02-casilla-privacidad.png"
+import shotCalendar from "../../assets/ejemplo-diagnostico/03-calendario-dia-enfocado.png"
+
+// Página de venta del diagnóstico exprés con un ejemplo completo: enseña el
+// producto en vez de describirlo. Un solo objetivo, que pidan el diagnóstico,
+// por eso lleva el formulario al final y no reparte a otros servicios. La
+// auditoría solo aparece para decir lo que el diagnóstico NO hace.
+// Las capturas de los hallazgos son las mismas en los dos idiomas: la web del
+// hotel está en español. La portada y la página del informe, no.
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+const c = diagnosticExample(lang)
+const routes = routesFor(lang)
+const reportCover = lang === "en" ? reportCoverEn : reportCoverEs
+const reportVerdictPage = lang === "en" ? reportVerdictPageEn : reportVerdictPageEs
+
+const FINDING_IMAGES = {
+    tarifas: shotRates,
+    privacidad: shotPrivacy,
+    calendario: shotCalendar,
+}
+
+const VERDICT_CLASS: Record<Verdict, string> = {
+    no: "verdict-no",
+    dificultad: "verdict-hard",
+    "sin-bloqueos": "verdict-clear",
+    "sin-revisar": "verdict-skip",
+}
+
+// Solo la miga de pan, que la cuelga de /accesibilidad-web/. El Service con
+// precio vive únicamente en esa página: declararlo aquí también le diría a
+// Google que hay dos URL para la misma oferta.
+const structuredData = breadcrumbSchema([
+    { name: "Javier Piedra", path: routes.home },
+    { name: t.nav.accessibility, path: routes.accessibility },
+    { name: c.meta.breadcrumb, path: routes.diagnosticExample },
+])
+
+const pad = (n: number) => String(n).padStart(2, "0")
+---
+
+<BaseLayout
+    lang={lang}
+    title={c.meta.title}
+    description={c.meta.description}
+    ogImage={ogImageFor("ejemplo-diagnostico-accesibilidad", lang)}
+    ogImageAlt={c.meta.ogAlt}
+    structuredData={structuredData}
+>
+    <!-- HERO -->
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-28" aria-labelledby="ejemplo-title">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-20 items-center">
+                <div class="min-w-0">
+                    <SectionLabel text={c.hero.eyebrow} />
+                    <h1
+                        id="ejemplo-title"
+                        class="font-heading text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.08] text-text-primary mb-8"
+                        style="text-wrap: balance;"
+                    >
+                        {c.hero.titleStart}{" "}
+                        <span class="text-accent">{c.hero.titleHighlight}</span>{c.hero.titleEnd}
+                    </h1>
+                    <p class="text-base md:text-lg text-text-secondary leading-relaxed mb-10 max-w-xl">
+                        {c.hero.subtitle}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <Button href="#contact" variant="primary">
+                            {c.hero.cta} <span aria-hidden="true">→</span>
+                        </Button>
+                        <Button href={c.pdfHref} variant="outline">
+                            <span>{c.hero.pdf} <span class="text-text-secondary whitespace-nowrap">({c.hero.pdfMeta})</span></span>
+                        </Button>
+                    </div>
+                    <p class="text-sm text-text-secondary mt-6">{c.hero.priceLine}</p>
+                </div>
+                <div class="report-cover">
+                    <Image
+                        src={reportCover}
+                        alt=""
+                        widths={[320, 480, 640, 960]}
+                        sizes="(min-width: 1024px) 24rem, 18rem"
+                        loading="eager"
+                        class="w-full max-w-[18rem] lg:max-w-sm mx-auto rounded-lg border border-accent-line shadow-2xl shadow-black/50"
+                    />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VEREDICTO -->
+    <section class="relative py-20 md:py-28 bg-bg-surface" aria-labelledby="veredicto-title">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div data-wipe><SectionLabel text={c.verdict.eyebrow} /></div>
+                <h2
+                    id="veredicto-title"
+                    class="font-heading text-[clamp(1.875rem,4vw,3.25rem)] leading-tight text-text-primary mb-6"
+                >
+                    {c.verdict.title}
+                </h2>
+                <p class="text-base md:text-lg text-text-secondary leading-relaxed mb-12">
+                    {c.verdict.intro}
+                </p>
+            </div>
+
+            <div class="verdict-wrap" data-reveal>
+                <table class="verdict-table" role="table">
+                    <caption class="sr-only">{c.verdict.caption}</caption>
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <th role="columnheader" scope="col">{c.verdict.headers.journey}</th>
+                            <th role="columnheader" scope="col">{c.verdict.headers.keyboard}</th>
+                            <th role="columnheader" scope="col">{c.verdict.headers.screenReader}</th>
+                            <th role="columnheader" scope="col">{c.verdict.headers.mobile}</th>
+                        </tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                        {
+                            c.verdict.rows.map((row) => (
+                                <tr role="row">
+                                    <th role="rowheader" scope="row">{row.journey}</th>
+                                    {[row.keyboard, row.screenReader, row.mobile].map((cell, i) => (
+                                        <td role="cell">
+                                            <span class="verdict-cell-label" aria-hidden="true">
+                                                {[c.verdict.headers.keyboard, c.verdict.headers.screenReader, c.verdict.headers.mobile][i]}
+                                            </span>
+                                            <span class={`verdict ${VERDICT_CLASS[cell.verdict]}`}>
+                                                <span class="verdict-dot" aria-hidden="true" />
+                                                {c.verdict.labels[cell.verdict]}
+                                            </span>
+                                            {cell.text && <span class="verdict-ref">({cell.text})</span>}
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 mt-16 md:mt-20 items-start">
+                <blockquote class="verdict-quote" data-reveal>
+                    <p>{c.verdict.quote}</p>
+                </blockquote>
+                <div data-reveal>
+                    <p class="text-xs font-body font-medium tracking-[0.3em] text-accent uppercase mb-4">
+                        {c.verdict.moneyLabel}
+                    </p>
+                    <h3 class="font-heading text-2xl md:text-3xl text-text-primary leading-tight mb-5">
+                        {c.verdict.moneyTitle}
+                    </h3>
+                    <p class="text-text-secondary leading-relaxed mb-6">{c.verdict.moneyText}</p>
+                    <ul role="list" class="money-questions">
+                        {c.verdict.moneyQuestions.map((q) => <li>{q}</li>)}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HALLAZGOS -->
+    <section class="relative py-20 md:py-28" aria-labelledby="hallazgos-title">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div data-wipe><SectionLabel text={c.findings.eyebrow} /></div>
+                <h2
+                    id="hallazgos-title"
+                    class="font-heading text-[clamp(1.875rem,4vw,3.25rem)] leading-tight text-text-primary mb-6"
+                    style="text-wrap: balance;"
+                >
+                    {c.findings.title}
+                </h2>
+                <p class="text-base md:text-lg text-text-secondary leading-relaxed mb-16">
+                    {c.findings.intro}
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-16 md:gap-24">
+                {
+                    c.findings.featured.map((f) => (
+                        <article class="finding" aria-labelledby={`hallazgo-${f.number}`} data-reveal>
+                            <div class="min-w-0">
+                                <p class="finding-number">
+                                    <span aria-hidden="true">{pad(f.number)}</span>
+                                    <span class="finding-of">
+                                        {c.findings.labels.finding} {f.number} {c.findings.labels.of}
+                                    </span>
+                                </p>
+                                <h3 id={`hallazgo-${f.number}`} class="font-heading text-2xl md:text-3xl text-text-primary leading-tight mb-6">
+                                    {f.title}
+                                </h3>
+                                <dl class="finding-facts">
+                                    <div>
+                                        <dt>{c.findings.labels.what}</dt>
+                                        <dd>{f.what}</dd>
+                                    </div>
+                                    <div class="finding-cost">
+                                        <dt>{c.findings.labels.cost}</dt>
+                                        <dd>{f.cost}</dd>
+                                    </div>
+                                    <div>
+                                        <dt>{c.findings.labels.check}</dt>
+                                        <dd>{f.check}</dd>
+                                    </div>
+                                    <div>
+                                        <dt>{c.findings.labels.fix}</dt>
+                                        <dd>{f.fix}</dd>
+                                    </div>
+                                </dl>
+                                <p class="finding-ref">{c.findings.labels.reference}: {f.reference}</p>
+                            </div>
+                            <figure class="finding-figure">
+                                <Image
+                                    src={FINDING_IMAGES[f.image]}
+                                    alt={f.imageAlt}
+                                    widths={[480, 720, 1000, 1280]}
+                                    sizes="(min-width: 1024px) 36rem, calc(100vw - 3rem)"
+                                    class="w-full h-auto rounded-lg border border-accent-line"
+                                />
+                            </figure>
+                        </article>
+                    ))
+                }
+            </div>
+
+            <div class="mt-20 md:mt-28" data-reveal>
+                <h3 class="font-heading text-2xl md:text-3xl text-text-primary mb-8">{c.findings.restTitle}</h3>
+                <ol role="list" class="rest-list">
+                    {
+                        c.findings.rest.map((f) => (
+                            <li>
+                                <span class="rest-number" aria-hidden="true">{pad(f.number)}</span>
+                                <span class="sr-only">{c.findings.labels.finding} {f.number}:</span>
+                                <span class="rest-title">{f.title}</span>
+                                <span class="rest-cost">{f.cost}</span>
+                            </li>
+                        ))
+                    }
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- LA HISTORIA -->
+    <section class="relative py-20 md:py-28 bg-bg-surface" aria-labelledby="historia-title">
+        <div class="max-w-3xl mx-auto px-6 lg:px-8">
+            <div data-wipe><SectionLabel text={c.story.eyebrow} /></div>
+            <h2 id="historia-title" class="font-heading text-[clamp(1.875rem,4vw,3.25rem)] leading-tight text-text-primary mb-10">
+                {c.story.title}
+            </h2>
+            <div class="story" data-reveal>
+                {c.story.paragraphs.map((p) => <p>{p}</p>)}
+                <p class="story-closing">{c.story.closing}</p>
+            </div>
+            <p class="text-sm text-text-secondary mt-8">{c.story.note}</p>
+        </div>
+    </section>
+
+    <!-- LO QUE FUNCIONA Y LO QUE NO SE HA MIRADO -->
+    <section class="relative py-20 md:py-28" aria-labelledby="honestidad-title">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div data-wipe><SectionLabel text={c.honesty.eyebrow} /></div>
+                <h2 id="honestidad-title" class="font-heading text-[clamp(1.875rem,4vw,3.25rem)] leading-tight text-text-primary mb-6">
+                    {c.honesty.title}
+                </h2>
+                <p class="text-base md:text-lg text-text-secondary leading-relaxed mb-14">{c.honesty.intro}</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10 lg:gap-16">
+                <div class="honesty-col" data-reveal>
+                    <h3 class="font-heading text-2xl text-text-primary mb-6">{c.honesty.worksTitle}</h3>
+                    <ul role="list" class="honesty-list honesty-works">
+                        {c.honesty.works.map((item) => <li>{item}</li>)}
+                    </ul>
+                </div>
+                <div class="honesty-col" data-reveal>
+                    <h3 class="font-heading text-2xl text-text-primary mb-6">{c.honesty.limitsTitle}</h3>
+                    <ul role="list" class="honesty-list honesty-limits">
+                        {c.honesty.limits.map((item) => <li>{item}</li>)}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUÉ RECIBES -->
+    <section class="relative py-20 md:py-28 bg-bg-surface" aria-labelledby="recibes-title">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-20 items-start">
+                <div class="min-w-0">
+                    <div data-wipe><SectionLabel text={c.offer.eyebrow} /></div>
+                    <h2 id="recibes-title" class="font-heading text-[clamp(1.875rem,4vw,3.25rem)] leading-tight text-text-primary mb-6">
+                        {c.offer.title}
+                    </h2>
+                    <p class="text-base md:text-lg text-text-secondary leading-relaxed mb-10">{c.offer.intro}</p>
+                    <ol role="list" class="parts-list">
+                        {
+                            c.offer.parts.map((part, i) => (
+                                <li>
+                                    <span class="parts-number" aria-hidden="true">{pad(i + 1)}</span>
+                                    <span>
+                                        <strong class="parts-title">{part.title}.</strong>{" "}
+                                        <span class="text-text-secondary">{part.text}</span>
+                                    </span>
+                                </li>
+                            ))
+                        }
+                    </ol>
+
+                    <div class="offer-box" data-reveal>
+                        <p class="offer-box-price">
+                            <span aria-hidden="true">{c.offer.price}</span>
+                            <span class="sr-only">{c.offer.priceAriaLabel}</span>
+                        </p>
+                        <p class="offer-box-deadline">{c.offer.deadline}</p>
+                        <p class="offer-box-discount">{c.offer.discount}</p>
+                        <div>
+                            <Button href="#contact" variant="primary">
+                                {c.offer.cta} <span aria-hidden="true">→</span>
+                            </Button>
+                        </div>
+                        <p class="text-sm text-text-secondary">
+                            {c.offer.landingLead}{" "}
+                            <a
+                                href={routes.accessibility}
+                                class="text-accent underline underline-offset-4 decoration-1 hover:text-accent-hover rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                            >{c.offer.landingLink}</a>.
+                        </p>
+                    </div>
+                </div>
+                <figure class="m-0" data-reveal>
+                    <Image
+                        src={reportVerdictPage}
+                        alt={c.offer.pageAlt}
+                        widths={[400, 600, 800, 1240]}
+                        sizes="(min-width: 1024px) 30rem, calc(100vw - 3rem)"
+                        class="w-full max-w-md mx-auto rounded-lg border border-accent-line shadow-2xl shadow-black/50"
+                    />
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <Contact
+        lang={lang}
+        title={c.contact.title}
+        subtitle={c.contact.subtitle}
+        submitLabel={c.contact.submit}
+        diagnostic
+    />
+</BaseLayout>
+
+<script>
+    import { initRevealAnimations, destroyAnimations } from "../../scripts/gsap-animations"
+
+    initRevealAnimations()
+    document.addEventListener("astro:before-swap", () => destroyAnimations(), { once: true })
+</script>
+
+<style>
+    .report-cover {
+        transition: transform 0.4s ease;
+    }
+    .report-cover:hover {
+        transform: translateY(-4px) rotate(-0.5deg);
+    }
+
+    /* Veredicto: tabla real en escritorio; en móvil, cada fila es una tarjeta
+       y cada celda repite su cabecera (solo a la vista: el lector ya la anuncia,
+       porque los role explícitos del marcado mantienen
+       la tabla aunque el CSS la pase a bloques). */
+    .verdict-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1rem;
+    }
+    .verdict-table th,
+    .verdict-table td {
+        text-align: left;
+        padding: 1.125rem 1.25rem;
+        border-bottom: 1px solid var(--color-accent-line);
+        vertical-align: top;
+    }
+    .verdict-table thead th {
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+    }
+    .verdict-table tbody th {
+        font-family: var(--font-heading);
+        font-weight: 400;
+        font-size: 1.25rem;
+        color: var(--color-text-primary);
+    }
+    .verdict-cell-label {
+        display: none;
+    }
+    .verdict {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+    }
+    .verdict-dot {
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 50%;
+        flex: none;
+        background: currentColor;
+    }
+    .verdict-no {
+        color: #fca5a5;
+    }
+    .verdict-hard {
+        color: var(--color-accent);
+    }
+    .verdict-clear {
+        color: var(--color-text-primary);
+    }
+    .verdict-skip {
+        color: var(--color-text-secondary);
+        font-weight: 500;
+    }
+    .verdict-skip .verdict-dot {
+        background: transparent;
+        border: 1.5px solid currentColor;
+    }
+    .verdict-ref {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 47.99rem) {
+        .verdict-table thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+        .verdict-table,
+        .verdict-table tbody,
+        .verdict-table tr,
+        .verdict-table th,
+        .verdict-table td {
+            display: block;
+        }
+        .verdict-table tr {
+            border: 1px solid var(--color-accent-line);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .verdict-table tbody th {
+            border-bottom: 1px solid var(--color-accent-line);
+        }
+        .verdict-table td {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.25rem 1rem;
+            border-bottom: 0;
+            padding: 0.75rem 1.25rem;
+        }
+        .verdict-cell-label {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+        .verdict-ref {
+            grid-column: 1 / -1;
+            margin-top: 0;
+        }
+    }
+
+    .verdict-quote {
+        margin: 0;
+        padding-left: 1.5rem;
+        border-left: 2px solid var(--color-accent);
+    }
+    .verdict-quote p {
+        font-family: var(--font-heading);
+        font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+        line-height: 1.3;
+        color: var(--color-text-primary);
+    }
+
+    .money-questions {
+        display: grid;
+        gap: 0.75rem;
+    }
+    .money-questions li {
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--color-border-hover);
+        border-radius: 0.75rem;
+        background: rgb(232 200 114 / 0.05);
+        color: var(--color-text-primary);
+        line-height: 1.5;
+    }
+
+    .finding {
+        display: grid;
+        gap: 2.5rem;
+        align-items: center;
+    }
+    @media (min-width: 64rem) {
+        .finding {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            gap: 4rem;
+        }
+        .finding:nth-child(even) .finding-figure {
+            order: -1;
+        }
+    }
+    .finding-number {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+        font-family: var(--font-heading);
+        font-size: 3.5rem;
+        line-height: 1;
+        color: rgb(232 200 114 / 0.7);
+    }
+    .finding-of {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+    }
+    .finding-facts {
+        display: grid;
+        gap: 1.25rem;
+    }
+    .finding-facts dt {
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+        margin-bottom: 0.375rem;
+    }
+    .finding-facts dd {
+        margin: 0;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+    .finding-cost dd {
+        color: var(--color-text-primary);
+    }
+    .finding-ref {
+        margin-top: 1.5rem;
+        font-family: var(--font-mono, monospace);
+        font-size: 0.8125rem;
+        color: var(--color-text-secondary);
+    }
+    .finding-figure {
+        margin: 0;
+        padding: 0.75rem;
+        border-radius: 0.875rem;
+        background: var(--color-bg-elevated);
+    }
+
+    .rest-list {
+        display: grid;
+        gap: 0;
+        border-top: 1px solid var(--color-accent-line);
+    }
+    .rest-list li {
+        display: grid;
+        grid-template-columns: 3rem minmax(0, 1fr);
+        gap: 0.25rem 1rem;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--color-accent-line);
+    }
+    .rest-number {
+        grid-row: span 2;
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        color: rgb(232 200 114 / 0.7);
+    }
+    .rest-title {
+        color: var(--color-text-primary);
+        font-weight: 600;
+    }
+    .rest-cost {
+        color: var(--color-text-secondary);
+        line-height: 1.55;
+    }
+    @media (min-width: 64rem) {
+        .rest-list li {
+            grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.2fr);
+            align-items: baseline;
+        }
+        .rest-number {
+            grid-row: auto;
+        }
+    }
+
+    .story p {
+        font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+        line-height: 1.75;
+        color: var(--color-text-secondary);
+        margin-bottom: 1.25rem;
+    }
+    .story .story-closing {
+        font-family: var(--font-heading);
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        line-height: 1.3;
+        color: var(--color-text-primary);
+        margin-top: 2rem;
+    }
+
+    .honesty-list {
+        display: grid;
+        gap: 1rem;
+    }
+    .honesty-list li {
+        position: relative;
+        padding-left: 2rem;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+    .honesty-list li::before {
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-weight: 700;
+    }
+    .honesty-works li::before {
+        content: "✓";
+        color: var(--color-accent);
+    }
+    .honesty-limits li::before {
+        content: "—";
+        color: var(--color-text-secondary);
+    }
+
+    .parts-list {
+        display: grid;
+        gap: 1rem;
+    }
+    .parts-list li {
+        display: grid;
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        gap: 1rem;
+        line-height: 1.6;
+    }
+    .parts-number {
+        font-family: var(--font-heading);
+        font-size: 1.25rem;
+        color: rgb(232 200 114 / 0.7);
+    }
+    .parts-title {
+        color: var(--color-text-primary);
+        font-weight: 600;
+    }
+
+    .offer-box {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 3rem;
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+        border: 1px solid var(--color-border-hover);
+        border-radius: 1.25rem;
+        background: var(--color-bg-primary);
+    }
+    .offer-box-price {
+        font-family: var(--font-heading);
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+        line-height: 1;
+        color: var(--color-accent);
+        white-space: nowrap;
+    }
+    .offer-box-deadline {
+        align-self: flex-start;
+        padding: 0.25rem 0.75rem;
+        border: 1px solid var(--color-border-hover);
+        border-radius: 999px;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        color: var(--color-text-secondary);
+    }
+    .offer-box-discount {
+        padding: 1rem 1.25rem;
+        border-left: 2px solid var(--color-accent);
+        background: rgb(232 200 114 / 0.06);
+        line-height: 1.55;
+        color: var(--color-text-primary);
+    }
+</style>

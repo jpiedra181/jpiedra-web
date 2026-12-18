@@ -2,7 +2,7 @@
 //@ts-nocheck
 import type { Lang } from "../../../types"
 import { accessibilityOffer } from "../../../i18n/accessibility-offer"
-import { pricingId } from "../../../config/site"
+import { pricingId, routesFor } from "../../../config/site"
 import SectionLabel from "../../ui/SectionLabel.astro"
 
 // La única oferta de la página: el diagnóstico exprés, con precio cerrado. La
@@ -16,6 +16,7 @@ interface Props {
 const { lang } = Astro.props
 const copy = accessibilityOffer(lang).diagnostic
 const sectionId = pricingId(lang)
+const exampleHref = routesFor(lang).diagnosticExample
 ---
 
 <section
@@ -60,6 +61,12 @@ const sectionId = pricingId(lang)
                     {copy.cta}
                     <span aria-hidden="true">→</span>
                 </a>
+
+                <p class="offer-example">
+                    {copy.exampleLead}{" "}
+                    <a href={exampleHref}>{copy.exampleLink}</a><span
+                        aria-hidden="true"> →</span>
+                </p>
             </article>
 
             <div class="diagnostic-next" data-reveal>
@@ -223,6 +230,29 @@ const sectionId = pricingId(lang)
     .offer-cta:hover {
         background: var(--color-accent-hover);
         box-shadow: 0 10px 24px -10px rgb(232 200 114 / 0.45);
+    }
+
+    .offer-example {
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+    }
+
+    .offer-example a {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1px;
+        border-radius: 2px;
+    }
+
+    .offer-example a:hover {
+        color: var(--color-accent-hover);
+    }
+
+    .offer-example a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 4px;
     }
 
     .offer-cta:focus-visible {

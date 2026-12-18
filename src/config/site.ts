@@ -27,6 +27,8 @@ export const routes = {
   pricing: '/accesibilidad-web/#precios',
   caseStudy: '/caso-auditoria-accesibilidad/',
   configuratorCase: '/caso-configurador-cocina-3d/',
+  // El ejemplo del diagnóstico exprés (en inglés, su informe traducido).
+  diagnosticExample: '/ejemplo-diagnostico-accesibilidad/',
 };
 
 export type SiteRoutes = typeof routes;
@@ -42,6 +44,7 @@ export const routesEn: SiteRoutes = {
   pricing: '/en/web-accessibility/#pricing',
   caseStudy: '/en/accessibility-audit-case/',
   configuratorCase: '/en/3d-kitchen-configurator-case/',
+  diagnosticExample: '/en/accessibility-check-example/',
 };
 
 // Ancla de la sección de precios de accesibilidad en cada idioma.

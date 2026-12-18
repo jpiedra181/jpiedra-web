@@ -24,6 +24,7 @@ const offer = accessibilityOffer("es").diagnostic
         <a href={routes.pricing} class="diagnostic-cta-button">
             {offer.cta} <span aria-hidden="true">→</span>
         </a>
+        <a href={routes.diagnosticExample} class="diagnostic-cta-link">Ver un diagnóstico de ejemplo</a>
     </div>
 </aside>
 
@@ -88,9 +89,28 @@ const offer = accessibilityOffer("es").diagnostic
         box-shadow: 0 10px 24px -10px rgb(232 200 114 / 0.45);
     }
 
-    .diagnostic-cta-button:focus-visible {
+    .diagnostic-cta-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1px;
+    }
+
+    .diagnostic-cta-link:hover {
+        color: var(--color-accent-hover);
+    }
+
+    .diagnostic-cta-button:focus-visible,
+    .diagnostic-cta-link:focus-visible {
         outline: 2px solid #fff;
         outline-offset: 3px;
         border-radius: 999px;
+    }
+
+    .diagnostic-cta-link:focus-visible {
+        border-radius: 2px;
     }
 </style>

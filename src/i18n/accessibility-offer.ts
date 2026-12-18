@@ -56,6 +56,9 @@ export interface AccessibilityOfferCopy {
     discount: string;
     note: string;
     cta: string;
+    // El ejemplo: enseñar el informe vende más que describirlo.
+    exampleLead: string;
+    exampleLink: string;
     nextLabel: string;
     nextTitle: string;
     nextText: string;
@@ -177,6 +180,8 @@ const es: AccessibilityOfferCopy = {
     discount: 'Si después contratas la auditoría completa en los 30 días siguientes, te descuento los 290 €.',
     note: 'El diagnóstico localiza lo que más te está costando. No evalúa todos los criterios WCAG ni sustituye a una auditoría completa.',
     cta: 'Pedir el diagnóstico',
+    exampleLead: '¿Quieres verlo antes de pedirlo?',
+    exampleLink: 'Lee un diagnóstico completo, el de la web de un hotel',
     nextLabel: 'Después',
     nextTitle: 'Si hace falta ir más allá.',
     nextText: 'El diagnóstico te dice si tienes un problema y de qué tamaño. Si lo tienes, esto es lo que viene:',
@@ -334,6 +339,8 @@ const en: AccessibilityOfferCopy = {
     discount: 'If you then book the full audit within 30 days, the €290 comes off its price.',
     note: "The check finds what is costing you most. It doesn't assess every WCAG criterion and doesn't replace a full audit.",
     cta: 'Request the check',
+    exampleLead: 'Want to see one first?',
+    exampleLink: 'Read a full one, on a hotel website',
     nextLabel: 'Next',
     nextTitle: 'If you need to go further.',
     nextText: "The check tells you whether you have a problem and how big it is. If you do, here's what comes next:",
