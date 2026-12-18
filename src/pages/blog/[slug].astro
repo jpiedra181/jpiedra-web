@@ -7,7 +7,12 @@ import DiagnosticCta from "../../components/ui/DiagnosticCta.astro"
 import "../../styles/article-prose.css"
 
 export async function getStaticPaths() {
-    const posts = await getCollection("blog")
+    // Los borradores (draft: true) no se publican: en producción no se genera
+    // su página, así que tampoco entran en el sitemap. En desarrollo sí, para
+    // poder revisarlos antes de publicarlos.
+    const posts = (await getCollection("blog")).filter((post) =>
+        import.meta.env.PROD ? !post.data.draft : true,
+    )
     return posts.map((post) => ({
         params: { slug: post.id },
         props: { post },

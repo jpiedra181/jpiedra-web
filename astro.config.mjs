@@ -1,5 +1,5 @@
 // @ts-check
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
@@ -27,6 +27,23 @@ const SITE = 'https://jpiedra.com';
 const pagePairs = JSON.parse(readFileSync(new URL('./src/config/page-pairs.json', import.meta.url), 'utf8'));
 const trimSlash = (/** @type {string} */ path) => (path.length > 1 ? path.replace(/\/+$/, '') : path);
 const withSlash = (/** @type {string} */ path) => (trimSlash(path) === '/' ? '/' : `${trimSlash(path)}/`);
+
+// Fecha de última modificación de cada artículo, leída de su frontmatter
+// (updatedDate o, si falta, pubDate). El sitemap la declara como lastmod para
+// que Google sepa qué artículos han cambiado desde su última visita. El resto
+// de páginas no la llevan: no hay una fecha fiable que darles.
+const blogDir = new URL('./src/content/blog/', import.meta.url);
+const frontmatterDate = (/** @type {string} */ source, /** @type {string} */ key) =>
+  source.match(new RegExp(`^${key}:\\s*["']?(\\d{4}-\\d{2}-\\d{2})`, 'm'))?.[1];
+const blogLastmod = new Map(
+  readdirSync(blogDir)
+    .filter((file) => /\.mdx?$/.test(file))
+    .map((file) => {
+      const source = readFileSync(new URL(file, blogDir), 'utf8');
+      const date = frontmatterDate(source, 'updatedDate') ?? frontmatterDate(source, 'pubDate');
+      return [`/blog/${file.replace(/\.mdx?$/, '')}`, date];
+    }),
+);
 
 // Los enlaces internos de los artículos (/blog/otro-post) van a la URL
 // canónica, con barra final: sin ella, Netlify responde a cada clic con una
@@ -121,6 +138,8 @@ export default defineConfig({
           { lang: 'en', url: `${SITE}${withSlash(pair.en)}` },
         ];
       }
+      const lastmod = blogLastmod.get(path);
+      if (lastmod) item.lastmod = new Date(lastmod).toISOString();
       return item;
     },
   }), mdx(), react()],

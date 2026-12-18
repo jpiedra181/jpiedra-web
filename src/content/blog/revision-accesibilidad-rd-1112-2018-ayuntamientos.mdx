@@ -1,0 +1,90 @@
+---
+title: "Revisión de accesibilidad RD 1112/2018 para ayuntamientos"
+description: "Qué revisión de accesibilidad exige el RD 1112/2018 a la web de tu ayuntamiento, quién puede hacerla, qué informe debe quedar y cómo afecta a tu declaración."
+pubDate: 2026-12-18
+category: "normativa"
+tags: ["rd-1112-2018", "sector-publico", "revision-accesibilidad", "declaracion-accesibilidad", "ayuntamientos", "une-en-301-549"]
+draft: true
+---
+
+{/* BORRADOR sin validar: no se publica mientras lleve draft: true. La estructura y lo pendiente están en docs/plan-blog/01-estructura-revision-rd-1112-ayuntamientos.md. Antes de publicar: 1) analizar el top 3 en Google España y ajustar la longitud; 2) cambiar el ejemplo del PDF por un hallazgo real si lo hay; 3) pasar verificador-fuentes, sobre todo el alcance de la STC 100/2019 para entidades locales; 4) decidir si se menciona el contrato menor; 5) imagen de cabecera. */}
+
+La declaración de accesibilidad de tu ayuntamiento dice «parcialmente conforme». ¿En qué se basa? Si la respuesta es «en un escáner automático» o «no lo sé», el artículo 17 del RD 1112/2018 tiene algo que decir.
+
+Y lo lleva diciendo años. Todas las webs del sector público deben cumplir la norma desde 2020, y las apps desde 2021.
+
+## Qué pide el artículo 17, sin adornos
+
+El [RD 1112/2018](https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699) obliga a revisar la accesibilidad de la web en tres momentos: en el diseño, antes de ponerla en funcionamiento y, después, de forma periódica (art. 17.1 y 17.2). Si la web de tu ayuntamiento lleva años publicada, los dos primeros ya pasaron. Queda el tercero.
+
+El apartado que importa es el 17.3. La revisión de accesibilidad debe abarcar todos los requisitos, combinar una revisión automática con una revisión manual experta y dejar un informe de revisión.
+
+Tres condiciones. Ninguna es opcional.
+
+- **Todos los requisitos.** No la home y poco más. La referencia es la norma UNE-EN 301 549, que remite a WCAG 2.1 nivel AA: quien cumple la norma armonizada se presume conforme (art. 6).
+- **Automática y manual.** Las dos. Una sin la otra no es la revisión que pide el decreto.
+- **Con informe.** Sin documento no hay revisión que enseñar.
+
+## Por qué pasar un escáner no es una revisión
+
+El escáner automático es rápido, barato y útil. También es solo una de las dos partes que exige el 17.3.
+
+Una herramienta te dice que una imagen no tiene texto alternativo. No te dice si un vecino puede pedir cita previa sin ratón, ni si el lector de pantalla anuncia el error cuando el formulario de la sede rechaza un dato. Eso solo se sabe probándolo a mano. Lo cuento en [qué detecta Lighthouse y qué no](/blog/lighthouse-no-es-auditoria-accesibilidad): un 100 en la herramienta y un trámite imposible con teclado conviven sin problema.
+
+Es el patrón del «esto ya nos lo revisaron». Alguien pasó una herramienta hace dos años, salió un número alto y el tema se dio por cerrado. Nadie engañó al ayuntamiento a propósito. Simplemente, nadie hizo la parte manual.
+
+## Quién puede hacerla
+
+La norma no obliga a contratar a nadie. El modelo europeo de declaración admite las dos vías: una autoevaluación del propio organismo o la evaluación de un tercero, que es lo que el sector llama auditoría de accesibilidad web ([Decisión de Ejecución (UE) 2018/1523](https://www.boe.es/buscar/doc.php?id=DOUE-L-2018-81649), art. 3.1).
+
+Lo que el decreto sí exige es que la parte manual sea experta. Si en tu ayuntamiento hay alguien capaz de recorrer la web con un lector de pantalla y de asociar cada fallo a su requisito, puede hacerse en casa. Si no lo hay, se encarga fuera. Lo que no vale es saltársela.
+
+## Qué tiene que quedar por escrito
+
+El informe de revisión es interno y técnico. Para que sirva, cada problema debe decir tres cosas: qué requisito incumple, dónde está y cómo comprobar que se ha arreglado.
+
+No es burocracia. El propio modelo de declaración pide describir el contenido no accesible sin tecnicismos y citando el requisito incumplido. Si el informe no lo recoge así, la declaración no se puede rellenar bien.
+
+## La declaración sale de la revisión, no al revés
+
+La declaración de accesibilidad (art. 15) es el documento público. El informe de revisión (art. 17.3) es el trabajo que la sostiene. Son dos cosas distintas, y la segunda va antes. Lo explico con más detalle en [el artículo sobre la declaración de accesibilidad](/blog/declaracion-accesibilidad-obligatoria).
+
+La Decisión de Ejecución (UE) 2018/1523 lo deja por escrito:
+
+- Lo que afirma la declaración tiene que basarse en una evaluación efectiva (art. 3.1).
+- La declaración debe decir qué método se usó (art. 3.2).
+- Solo hay tres estados posibles: «plenamente conforme», si se cumplen todos los requisitos sin excepción; «parcialmente conforme», si se cumple la mayoría; y «aún no es conforme», si no se cumple la mayoría.
+- Hay que revisarla, como mínimo, una vez al año.
+
+Dicho de otro modo: el estado de tu declaración no se elige. Se deduce de lo que encontró la revisión. Una declaración que dice «parcialmente conforme» sin una revisión detrás no es prudencia. Es una afirmación sin pruebas, publicada en la web del ayuntamiento.
+
+## Cuatro recorridos para empezar a mirar
+
+En una web municipal hay cuatro recorridos que un vecino hace una y otra vez. Son los primeros que reviso:
+
+1. **La home.**
+2. **Hacer un trámite en la sede electrónica.**
+3. **Pedir cita previa.**
+4. **Encontrar y abrir un documento:** una ordenanza, una convocatoria, un PDF.
+
+El cuarto merece un aparte. Te pongo un ejemplo que se repite: se publica hoy la memoria anual en PDF, ochenta páginas, sin etiquetas ni orden de lectura. Un lector de pantalla la convierte en miles de celdas sueltas. En el sector público eso ya es incumplir el RD 1112/2018, aunque la web que lo enlaza esté impecable. Cómo se arregla está en [la guía del PDF accesible](/blog/pdf-accesible).
+
+## Qué pasa si nadie lo revisa
+
+El RD 1112/2018 no trae una tabla de multas propia. La responsabilidad es administrativa y disciplinaria.
+
+Lo que sí trae es un mecanismo que pone el problema en manos de cualquier vecino:
+
+- La web debe ofrecer un canal para comunicar problemas de accesibilidad y pedir información accesible (art. 10).
+- El decreto fija 20 días hábiles para responder (art. 12).
+- Si la respuesta no llega o no convence, la persona puede presentar una reclamación ante la Unidad responsable de accesibilidad (arts. 13 y 16).
+
+Un matiz: la Sentencia del Tribunal Constitucional 100/2019 dejó parte de ese procedimiento en manos de las comunidades autónomas, así que los plazos concretos conviene confirmarlos con la tuya.
+
+Y hay una puerta que el decreto cierra expresamente. La carga desproporcionada existe (art. 7), pero la falta de prioridad, de tiempo o de conocimientos no son motivos legítimos para invocarla. «No tenemos personal» no es una excepción. Es el diagnóstico.
+
+## Por dónde empezar
+
+No por un informe de trescientas filas. Por saber si los cuatro recorridos de arriba funcionan para quien no usa ratón o no ve la pantalla.
+
+Si quieres saber si la declaración de tu ayuntamiento dice la verdad, es lo primero que compruebo en un [diagnóstico exprés](/accesibilidad-web/#precios): la home, un trámite de la sede, la cita previa y un documento, con teclado y lector de pantalla.

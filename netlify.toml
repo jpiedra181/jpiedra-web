@@ -26,38 +26,55 @@
 
 # Limpieza de accesibilidad (oct-2026): todo lo comercial vive ahora en
 # /accesibilidad-web. Las páginas fusionadas redirigen a su oferta.
+# Los destinos llevan barra final: sin ella, Netlify encadena un segundo 301
+# hasta la URL canónica. Las anclas #auditoria-completa y #full-audit ya no
+# existen en la página; esas dos reglas van a los precios.
 [[redirects]]
   from = "/servicios"
-  to = "/accesibilidad-web#precios"
+  to = "/accesibilidad-web/#precios"
   status = 301
 
 [[redirects]]
   from = "/auditoria-accesibilidad"
-  to = "/accesibilidad-web#auditoria-completa"
+  to = "/accesibilidad-web/#precios"
   status = 301
 
 # /recursos tenía un solo PDF. El PDF sigue en su URL; la página lleva al
 # artículo donde se ofrece.
 [[redirects]]
   from = "/recursos"
-  to = "/blog/declaracion-accesibilidad-obligatoria"
+  to = "/blog/declaracion-accesibilidad-obligatoria/"
   status = 301
 
 # Versión inglesa (oct-2026): las páginas antiguas solo de accesibilidad se
 # fusionan en /en/web-accessibility; el blog solo existe en castellano.
 [[redirects]]
   from = "/en/services"
-  to = "/en/web-accessibility#pricing"
+  to = "/en/web-accessibility/#pricing"
   status = 301
 
 [[redirects]]
   from = "/en/accessibility-audit"
-  to = "/en/web-accessibility#full-audit"
+  to = "/en/web-accessibility/#pricing"
   status = 301
 
 [[redirects]]
   from = "/en/blog"
-  to = "/blog"
+  to = "/blog/"
+  status = 301
+
+# Los artículos nunca tuvieron versión inglesa, pero Google llegó a pedir
+# /en/blog/<artículo> y recibía un 404: va al artículo en castellano.
+[[redirects]]
+  from = "/en/blog/*"
+  to = "/blog/:splat"
+  status = 301
+
+# El aviso legal en inglés es /en/legal-notice. Search Console tenía
+# /en/aviso-legal como 404.
+[[redirects]]
+  from = "/en/aviso-legal"
+  to = "/en/legal-notice/"
   status = 301
 
 # Agentes de IA deja de ser una especialidad (oct-2026): era la misma
