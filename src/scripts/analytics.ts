@@ -105,9 +105,12 @@ const FIRST_TOUCH_DAYS = 30;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 const REFERRER_CHANNELS: Array<[RegExp, string]> = [
-  [/instagram\.com$/, 'instagram'],
-  [/linkedin\.com$|lnkd\.in$/, 'linkedin'],
-  [/facebook\.com$|fb\.me$/, 'facebook'],
+  // Las apps de Android mandan como origen su paquete (com.linkedin.android…),
+  // no el dominio: sin estas variantes la visita quedaba con canal
+  // "com.linkedin.android" y no sumaba en LinkedIn.
+  [/instagram\.com$|^com\.instagram\./, 'instagram'],
+  [/linkedin\.com$|lnkd\.in$|^com\.linkedin\./, 'linkedin'],
+  [/facebook\.com$|fb\.me$|^com\.facebook\./, 'facebook'],
   [/(^|\.)google\.|bing\.com$|duckduckgo\.com$|search\.yahoo\.com$|ecosia\.org$/, 'buscador'],
   [/discourse\.threejs\.org$/, 'foro-threejs'],
   [/upwork\.com$/, 'upwork'],

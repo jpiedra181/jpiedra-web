@@ -100,7 +100,7 @@ La imagen *es* un enlace o el contenido de un botón. Lo que importa no es qué 
 
 ### Compleja
 
-Un gráfico, un mapa, una infografía con mucha información. No cabe en un `alt` de una línea, y forzarlo deja fuera datos. La solución es doble: un `alt` corto que identifica la imagen y una descripción larga cerca, en el propio texto de la página.
+Un gráfico, un mapa, [el plano de una vivienda](/blog/accesibilidad-web-inmobiliaria), una infografía con mucha información. No cabe en un `alt` de una línea, y forzarlo deja fuera datos. La solución es doble: un `alt` corto que identifica la imagen y una descripción larga cerca, en el propio texto de la página.
 
 ```html
 <img src="ventas-2025.png"
@@ -142,6 +142,8 @@ El caso raro que nadie cubre. Un CAPTCHA visual es una imagen que, por definici�
 Aquí está el límite que conviene tener claro. Una herramienta automática te dice si *falta* el `alt`. No te dice si el `alt` es basura.
 
 `alt="imagen"`, `alt="foto"`, `alt="DSC_0042"` o `alt="zapatos zapatillas calzado comprar barato online"` pasan la validación automática con nota: técnicamente el atributo existe. Y los cuatro son inservibles para quien depende de ellos. Por eso [Lighthouse no es una auditoría de accesibilidad](/blog/lighthouse-no-es-auditoria-accesibilidad): valida la presencia, no la calidad. La calidad del `alt` solo la juzga una persona leyendo la página con criterio.
+
+Donde más pesa es en [las galerías de una web de hotel](/blog/accesibilidad-web-hoteles) y en [las fotos de producto de una tienda online](/blog/accesibilidad-web-ecommerce): ahí la imagen es lo que vende.
 
 ## Checklist rápido
 

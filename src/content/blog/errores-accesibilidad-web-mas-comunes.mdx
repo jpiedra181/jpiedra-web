@@ -22,7 +22,7 @@ En este artículo te explico cuáles son, a quién afectan, qué criterio concre
 
 El WebAIM Million usa una herramienta automática (WAVE) para escanear un millón de páginas. Eso tiene una implicación importante que conviene entender antes de seguir.
 
-Las herramientas automáticas **solo detectan una parte de los problemas de accesibilidad**: los que se pueden comprobar mediante reglas de código. No detectan si el orden de tabulación tiene sentido, si una imagen tiene un texto alternativo correcto (solo si lo tiene o no), o si tu web es navegable de principio a fin con el teclado. Eso requiere revisión manual.
+Las herramientas automáticas **solo detectan una parte de los problemas de accesibilidad**: los que se pueden comprobar mediante reglas de código. No detectan si el orden de tabulación tiene sentido, si una imagen tiene [un texto alternativo correcto](/blog/texto-alternativo-imagenes) (solo si lo tiene o no), o si tu web es [navegable de principio a fin con el teclado](/blog/navegacion-por-teclado-accesible). Eso requiere revisión manual.
 
 Por eso, cuando el WebAIM Million dice que el 96% de errores se concentran en seis categorías, está hablando de **los errores automáticamente detectables**. Los reales, contando los que solo se ven con pruebas manuales, son más. Si quieres profundizar en por qué el testing automático no basta, lo expliqué en detalle en [por qué Lighthouse no es una auditoría de accesibilidad](/blog/lighthouse-no-es-auditoria-accesibilidad).
 
@@ -50,7 +50,7 @@ En el estudio, una parte significativa de las imágenes carecía de texto altern
 
 ## 3. Campos de formulario sin etiqueta
 
-Un formulario donde los campos no tienen una etiqueta correctamente asociada es una trampa para quien usa lector de pantalla: oye "campo de texto" sin saber si le piden el nombre, el email o el teléfono. El placeholder (ese texto gris dentro del campo) no cuenta como etiqueta: desaparece al escribir y muchos lectores no lo anuncian.
+Un formulario donde los campos no tienen [una etiqueta correctamente asociada](/blog/formulario-accesible) es una trampa para quien usa lector de pantalla: oye "campo de texto" sin saber si le piden el nombre, el email o el teléfono. El placeholder (ese texto gris dentro del campo) no cuenta como etiqueta: desaparece al escribir y muchos lectores no lo anuncian.
 
 Este error es especialmente grave porque los formularios son justo el punto donde el usuario tiene que **hacer algo**: comprar, contactar, registrarse. Si el formulario no es accesible, pierdes la conversión directamente.
 

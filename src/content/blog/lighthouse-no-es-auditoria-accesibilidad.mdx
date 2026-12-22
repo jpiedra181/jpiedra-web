@@ -58,15 +58,17 @@ El score no está roto. Hace exactamente lo que dice hacer. El problema es que e
 
 Los chequeos que Lighthouse no hace no son rincones oscuros del WCAG. Son los que más impacto tienen en usuarios reales. Estos son los que veo fallar más en auditorías.
 
-**Texto alternativo que existe pero no sirve.** Lighthouse comprueba si una `<img>` tiene atributo `alt`. No puede comprobar si ese alt describe lo que la imagen aporta al contenido. Un `alt="imagen1.jpg"` pasa la auditoría. Un `alt="foto"` también. Lo segundo es peor que no tener alt, porque le hace perder el tiempo al lector de pantalla sin aportar información.
+**Texto alternativo que existe pero no sirve.** Lighthouse comprueba si una `<img>` tiene atributo `alt`. No puede comprobar [si ese alt describe lo que la imagen aporta](/blog/texto-alternativo-imagenes) al contenido. Un `alt="imagen1.jpg"` pasa la auditoría. Un `alt="foto"` también. Lo segundo es peor que no tener alt, porque le hace perder el tiempo al lector de pantalla sin aportar información.
 
-**Orden de tabulación y foco visible.** Que los elementos tengan `tabindex` válido no significa que el orden tenga sentido. He visto formularios donde tabular saltaba del nombre al asunto, del asunto al teléfono, y volvía atrás al email. Lighthouse no lo nota. Tampoco nota si el foco visible es realmente visible: muchas webs eliminan el outline por estética y dejan al usuario de teclado navegando a ciegas. La regla automatizable detecta `:focus { outline: none }` solo en algunos casos.
+**Orden de tabulación y foco visible.** Que los elementos tengan `tabindex` válido no significa que el orden tenga sentido. He visto formularios donde tabular saltaba del nombre al asunto, del asunto al teléfono, y volvía atrás al email. Lighthouse no lo nota. Tampoco nota si [el foco visible](/blog/navegacion-por-teclado-accesible) es realmente visible: muchas webs eliminan el outline por estética y dejan al usuario de teclado navegando a ciegas. La regla automatizable detecta `:focus { outline: none }` solo en algunos casos.
 
 **ARIA mal aplicado.** Lighthouse detecta atributos ARIA inválidos. No detecta atributos ARIA correctos sintácticamente pero inútiles o contraproducentes. Un `role="button"` puesto sobre un `<div>` sin gestionar el evento de teclado pasa la validación y rompe la experiencia de cualquiera que use NVDA o JAWS.
 
 **Formularios.** La auditoría comprueba si los inputs tienen `<label>` asociada. No comprueba si los campos obligatorios están correctamente marcados ni si los mensajes de error se anuncian al lector de pantalla.
 
 **Comprensibilidad del contenido.** Esto es la pauta 3.1 del WCAG entera, y no se puede automatizar. Que el texto se entienda. Que las instrucciones tengan sentido. Que los enlaces digan a dónde llevan en lugar de "más info". Lighthouse no puede leer. Solo verifica que haya cosas que leer.
+
+Lo comprobé en casa: [mi propia web sacaba 100 en Lighthouse y tenía 12 problemas reales](/blog/audite-mi-propia-web).
 
 ## Lighthouse, axe, WAVE y Pa11y: dónde encaja cada uno
 
