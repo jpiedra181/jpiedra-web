@@ -158,19 +158,31 @@ etiquetan).
   motivos y art. 7).
 - **Mecanismo de comunicación, art. 10**: dos modalidades: a) comunicaciones
   sobre requisitos de accesibilidad; b) solicitudes de información accesible y
-  quejas (art. 12: se registran conforme a la Ley 39/2015; **respuesta en 20
-  días hábiles**).
-- **Procedimiento de reclamación, art. 13**: si la solicitud o queja se
-  desestima, no se está de acuerdo o no hay respuesta en 20 días hábiles;
-  dirigida a la Unidad responsable de accesibilidad (o a su superior).
+  quejas. Art. 12: se registran conforme a la Ley 39/2015 (12.1); **respuesta
+  en 20 días hábiles** (12.3); contenido mínimo de la respuesta (12.5). Los
+  apartados 12.1, 12.3, 12.4 y 12.6 **no son legislación básica** (STC
+  100/2019, ver §3.1).
+- **Procedimiento de reclamación, art. 13**: cabe si la solicitud o queja se
+  desestima, no se está de acuerdo, la respuesta no cumple el art. 12.5 o no
+  hay respuesta en plazo (13.1); se dirige a la Unidad responsable de
+  accesibilidad o a su superior (13.2), que responde en dos meses (13.4). El
+  inciso «de veinte días hábiles» del 13.1 y los apartados 13.2 a 13.6 **no
+  son legislación básica** (STC 100/2019, ver §3.1).
 - **Declaración de accesibilidad, art. 15**; modelo: DT única → el de la
   Comisión Europea, es decir, la Decisión de Ejecución (UE) 2018/1523 (§8).
-- **Unidad responsable de accesibilidad, art. 16.**
+  El 15.3 y la DT única están afectados por la STC 100/2019 (ver §3.1); el
+  15.1 y el 15.2, no.
+- **Unidad responsable de accesibilidad, art. 16** (el 16.2 no es legislación
+  básica, ver §3.1).
 - **Revisión de la accesibilidad, art. 17**: en diseño, antes de la puesta en
   funcionamiento y periódica (17.1-17.2); **debe abarcar todos los requisitos
   y combinar revisión automática y revisión manual experta, con informe de
   revisión** (17.3). Esto es lo que legitima una auditoría manual completa
-  frente a un escáner.
+  frente a un escáner. Las revisiones deben respetar las condiciones mínimas
+  que la metodología europea exija a las revisiones en profundidad (17.4,
+  segunda frase; la primera no es básica, §3.1). **Primera revisión (17.6)**:
+  webs, antes de dos años desde la entrada en vigor del RD; apps, antes de tres
+  años. Las fechas que da la PAe están en §3.2.
 - **Seguimiento e informes, arts. 18-19**: el Observatorio de Accesibilidad Web
   (skill `revision-oaw`).
 - **Vigencia (DF 5ª)**: en vigor el 20-09-2018. Para sitios web, los arts.
@@ -182,7 +194,108 @@ etiquetan).
   administrativa y disciplinaria, y para los asimilados de la DA 1ª opera vía
   las condiciones de la financiación o del contrato.
 
-`[Fuente: texto consolidado BOE-A-2018-12699 · VERIFICADO 2026-09-02]`
+`[Fuente: texto consolidado BOE-A-2018-12699 · VERIFICADO 2026-09-02; arts. 17.4 y 17.6 añadidos el 2026-12-22]`
+
+### 3.1 STC 100/2019 — qué parte del RD 1112/2018 no es legislación básica
+
+Sentencia 100/2019, de 18 de julio, del Pleno del Tribunal Constitucional
+(BOE-A-2019-11912, BOE de 12-08-2019). Conflicto positivo de competencia
+259-2019, planteado por el Gobierno Vasco y estimado en parte. El texto
+consolidado del RD recoge el fallo en una nota bajo cada precepto afectado:
+
+| Precepto | Qué regula | Fallo |
+|---|---|---|
+| Art. 12, apartados 1, 3, 4 y 6 | Registro conforme a la Ley 39/2015; respuesta en 20 días hábiles; suspensión del plazo para aclaraciones; silencio | No básico |
+| Art. 13.1, inciso «de veinte días hábiles» | Plazo sin respuesta tras el que cabe reclamar | No básico |
+| Art. 13, apartados 2 a 6 | A quién se dirige la reclamación; dato en la declaración; respuesta en dos meses; suspensión; silencio | No básico |
+| Art. 15.3, inciso «de aplicación en todo el territorio nacional» | Alcance de las instrucciones ministeriales sobre la declaración | **Inconstitucional y nulo** |
+| Art. 15.3, resto | Orden ministerial con instrucciones para generar y publicar las declaraciones | No básico |
+| Art. 16.2 | Modelo de funcionamiento de la Unidad responsable | No básico |
+| Art. 17.4, primera frase | Orden ministerial con modelo y condiciones para las revisiones | No básico |
+| Art. 19.3, inciso sobre la definición ministerial de modelos, condicionantes y procedimientos | Coordinación de los informes | No básico |
+| DA 2ª, inciso «de las Asambleas legislativas de las comunidades autónomas» | Aplicación del RD a los parlamentos autonómicos | **Inconstitucional y nulo** |
+| DT única | Modelo de declaración por defecto (el europeo) mientras no haya modelo ministerial | No básico |
+
+«No básico» = la nota del BOE dice que el precepto «invade las competencias
+autonómicas y carece de carácter de legislación básica». No se anula: sigue en
+el texto consolidado.
+
+El fallo inadmite el conflicto sobre el art. 8.3.a) y b) y lo desestima en todo
+lo demás: siguen siendo básicos los arts. 10.2, 11, 12.2, 12.5, el resto del
+13.1, el 16.1 y el 16.3. Los arts. 15.1, 15.2 y 17.1 a 17.3 no estaban
+impugnados.
+
+Cómo usarlo:
+
+- **Se puede afirmar de cualquier organismo público**: debe ofrecer el
+  mecanismo de comunicación (art. 10); la respuesta debe incluir lo que pide el
+  art. 12.5; la persona puede reclamar si su solicitud se desestima, no está de
+  acuerdo o no recibe respuesta (art. 13.1); la declaración debe contener lo
+  del art. 15.2.
+- **No afirmar como obligación general** los 20 días hábiles (12.3), los dos
+  meses (13.4) ni que la reclamación va a la Unidad responsable (13.2).
+  Fórmula: «el RD fija 20 días hábiles (art. 12.3), pero ese apartado no es
+  legislación básica (STC 100/2019): la comunidad autónoma puede haber regulado
+  otro plazo».
+- Según la sentencia, regular estos procedimientos corresponde a las
+  comunidades autónomas para sus propios sitios web y los de las entidades que
+  dependen de ellas (FJ 5 d), y la organización de los entes locales
+  corresponde a los propios entes, dentro de una legislación en principio
+  autonómica (FJ 6 c y 7 b). Es paráfrasis: no citar literal sin releer el BOE.
+- El contenido obligatorio de la declaración no depende de la DT única: la
+  Decisión (UE) 2018/1523 obliga a los Estados miembros (arts. 3.1 y 4.1, §8).
+- `[VERIFICAR]` Qué plazo y qué órgano de reclamación rigen en una entidad
+  local cuya comunidad autónoma no ha regulado nada. La sentencia no lo
+  resuelve de forma expresa: remitir a asesoramiento jurídico.
+
+`[Fuente: notas del texto consolidado BOE-A-2018-12699 (cacheado) y fallo y
+FJ 5 a 7 de la STC 100/2019, BOE-A-2019-11912, leída en boe.es · VERIFICADO
+2026-12-22. La sentencia no está cacheada en .claude/sources/]`
+
+### 3.2 Criterio oficial sobre las revisiones (PAe, Observatorio de Accesibilidad Web)
+
+No es texto legal: es la página «Revisiones de accesibilidad» del Portal de
+Administración Electrónica, que desarrolla el art. 17. Dice:
+
+- Revisiones periódicas exhaustivas **cada 3 años** una vez la web está en
+  funcionamiento.
+- Deben respetar los condicionantes de las revisiones en profundidad de la
+  Decisión de Ejecución (UE) 2018/1524: periodicidad, selección de la muestra
+  de páginas y revisión de los procesos.
+- Primera revisión: sitios web, «antes del 21 de septiembre de 2020»; apps,
+  «antes del 20 de septiembre de 2021».
+- Vía: autoevaluación o auditoría externa.
+- El resultado se recoge en el **Informe de Revisión de la Accesibilidad
+  (IRA)**, con plantilla oficial en ODS y XLSX; hay además una Guía de
+  Validación de accesibilidad web.
+- El Servicio de diagnóstico en línea del Observatorio genera un borrador del
+  IRA con las verificaciones automáticas; después hay que completar la revisión
+  comprobando a mano todos los criterios de conformidad.
+
+`[Fuente: https://administracionelectronica.gob.es/estrategias/accesibilidad/implantacion-rd-1112-2018/revisiones-accesibilidad,
+leída el 2026-12-22. No cacheada. La Decisión (UE) 2018/1524 no está cacheada
+ni verificada: citarla solo a través de la PAe]`
+
+### 3.3 Contratar la revisión: contrato menor (Ley 9/2017, LCSP)
+
+- **Art. 118.1**: son contratos menores los de valor estimado inferior a 40.000
+  euros (obras) o a 15.000 euros (suministro o servicios).
+- **Art. 118.2**: el expediente exige un informe del órgano de contratación que
+  justifique la necesidad del contrato y que no se altera su objeto para evitar
+  los umbrales. **118.3**: aprobación del gasto e incorporación de la factura.
+  **118.5**: el 118.2 no se aplica a los pagos por anticipo de caja fija o
+  similar si el valor estimado no excede de 5.000 euros. **118.6**: publicación
+  según el art. 63.4.
+- **Art. 131.3**: pueden adjudicarse directamente a cualquier empresario con
+  capacidad de obrar y la habilitación profesional necesaria.
+- **Art. 29.8**: duración máxima de un año, sin prórroga.
+- Uso: informar de que encargar una revisión cabe en un contrato menor de
+  servicios. No afirmar cómo lo tramita un ayuntamiento concreto: eso lo decide
+  su secretaría o su intervención.
+
+`[Fuente: texto consolidado BOE-A-2017-12902, última actualización publicada
+el 21/11/2026, leído en boe.es el 2026-12-22. No cacheado. Art. 118 en la
+redacción del Real Decreto-ley 3/2020]`
 
 ## 4. Ley 11/2023 — sector privado (European Accessibility Act)
 
@@ -429,3 +542,9 @@ del BOE están en ISO-8859-1; abrir con `errors='ignore'` o `latin-1`).
 
 - [ ] Fecha exacta de publicación en el DOUE de la referencia de EN 301 549
       V3.2.1 (2021), por si un cliente la pide.
+- [ ] Cachear la STC 100/2019 (BOE-A-2019-11912) en `.claude/sources/`. El
+      §3.1 se verificó leyéndola en boe.es el 2026-12-22.
+- [ ] Plazo y órgano de reclamación en entidades locales cuando la comunidad
+      autónoma no ha regulado el procedimiento (§3.1).
+- [ ] Cachear la página de la PAe sobre revisiones (§3.2) y el art. 118 de la
+      Ley 9/2017 (§3.3); se leyeron en línea el 2026-12-22.

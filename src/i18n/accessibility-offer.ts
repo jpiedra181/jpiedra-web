@@ -114,7 +114,7 @@ const es: AccessibilityOfferCopy = {
           {
             value: '20 días',
             label:
-              'Hábiles, para responder a quien comunica un problema de accesibilidad. Sin respuesta, la persona puede presentar una reclamación.',
+              'Hábiles: el plazo que fija el decreto para responder a quien comunica un problema de accesibilidad. Tu comunidad autónoma puede fijar otro. Sin respuesta, la persona puede reclamar.',
           },
         ],
         journeysLabel: 'Lo que reviso en tu web',
@@ -274,7 +274,7 @@ const en: AccessibilityOfferCopy = {
           {
             value: '20 days',
             label:
-              'Working days to answer anyone who reports an accessibility problem. With no answer, they can file a complaint.',
+              'Working days: the deadline the decree sets for answering anyone who reports an accessibility problem. Your autonomous community may set a different one. With no answer, they can file a complaint.',
           },
         ],
         journeysLabel: 'What I check on your website',

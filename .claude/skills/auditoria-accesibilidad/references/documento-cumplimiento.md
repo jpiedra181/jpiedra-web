@@ -81,6 +81,10 @@ Sección 1, contenido obligatorio (art. 4.1 de la Decisión), en este orden:
 6. **Procedimiento de aplicación.** Reclamación del art. 13 del RD 1112/2018
    ante la Unidad responsable (o su superior), con enlace; y datos del
    organismo de ejecución.
+   Ojo con 5 y 6: los 20 días hábiles (art. 12.3) y el destinatario de la
+   reclamación (art. 13.2) no son legislación básica (STC 100/2019,
+   `marco-legal-es.md` §3.1). En comunidades autónomas y entidades locales,
+   usar el plazo y el órgano que confirme el organismo.
 
 Sección 2, opcional: compromiso más allá de lo exigido; medidas correctoras
 con calendario (recomendado: sale del plan de remediación); respaldo
