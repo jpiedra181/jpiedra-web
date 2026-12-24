@@ -1,8 +1,8 @@
 ---
 title: "Tienda online accesible: qué exige la ley a tu ecommerce"
-description: "Desde el 28 de junio de 2025 tu tienda online debe ser accesible. Qué te obliga, qué falla en el checkout y por qué el \"plazo hasta 2030\" no es para ti."
+description: "Tu tienda online debe ser accesible desde el 28 de junio de 2025. Quién se libra por ser microempresa, qué falla en el checkout y cómo comprobarlo tú mismo."
 pubDate: 2026-06-10
-updatedDate: 2026-06-10
+updatedDate: 2026-12-24
 category: "normativa"
 tags: ["accesibilidad-ecommerce", "tienda-online", "european-accessibility-act", "ley-11-2023", "checkout-accesible", "wcag"]
 heroImage: "/blog/accesibilidad-web-ecommerce/hero.webp"
@@ -16,9 +16,11 @@ El comercio electrónico está nombrado, con todas las letras, entre los servici
 
 ## ¿A tu tienda online le aplica? Casi seguro que sí
 
-El comercio electrónico aparece explícitamente en la lista de servicios cubiertos por la [Ley 11/2023](/blog/ley-11-2023-empresas-espanolas), la norma que traspone en España la [directiva europea de accesibilidad](/blog/european-accessibility-act-espana). No hay letra pequeña que te salve por vender zapatillas en vez de muebles: si tienes una tienda online dirigida a consumidores en la UE, estás dentro.
+El comercio electrónico aparece explícitamente en la lista de servicios cubiertos por la [Ley 11/2023](/blog/ley-11-2023-empresas-espanolas) (art. 2.2.f, [texto en el BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2023-11022)), la norma que traspone en España la [directiva europea de accesibilidad](/blog/european-accessibility-act-espana). No hay letra pequeña que te salve por vender zapatillas en vez de muebles: si tienes una tienda online dirigida a consumidores en la UE, estás dentro.
 
-La única puerta de salida real es ser **microempresa que solo presta servicios**: menos de 10 personas empleadas **y** menos de 2 millones de euros de volumen de negocio anual. Las dos condiciones a la vez. Si superas cualquiera de las dos, la excepción no es para ti. Y ojo, porque mucha tienda pequeña de un solo dueño factura más de 2 millones sin tener a nadie en plantilla: en ese caso, dentro.
+La única puerta de salida es ser **microempresa**, y la cuenta hay que hacerla bien. La ley la define así (anexo VII, definición 16): menos de 10 personas empleadas **y**, además, un volumen de negocios anual que no supere los 2 millones de euros **o** un balance anual que no supere los 2 millones. La plantilla manda: con 10 personas o más estás dentro, factures lo que factures. Con menos de 10, solo estás obligado si superas los 2 millones tanto en facturación como en balance.
+
+Y librarte hoy no es librarte siempre. Esa exención es de la Ley 11/2023 (art. 3.3). El [RD 193/2023](https://www.boe.es/buscar/act.php?id=BOE-A-2023-7417) no distingue por tamaño: alcanza a cualquier web privada que ofrezca bienes o servicios al público (art. 14.2), con su propio calendario. Desde el 1 de enero de 2029 para los servicios nuevos y, para los que ya existen, con el 1 de enero de 2030 como límite para hacer los ajustes razonables (disposición final sexta).
 
 Si no tienes claro de qué lado caes, en la [página de accesibilidad](/accesibilidad-web/#tu-caso) tienes resumido qué exige la ley a cada caso.
 
@@ -30,23 +32,49 @@ Esa fecha sale de la disposición transitoria de la ley, que protege dos cosas m
 
 Lo desarrollo con el texto del BOE delante en [por qué la prórroga de 2030 no existe](/blog/mito-prorroga-2030-ley-11-2023), pero el resumen para un ecommerce es directo: tu tienda tiene que cumplir desde el 28 de junio de 2025, sea nueva o lleve diez años online. Quien te diga que vas con cinco años de margen te está dando una media verdad que sale cara.
 
-## Qué tiene que cumplir tu tienda, en concreto
+El único 2030 que existe para una web es el del RD 193/2023, y es para quien no está obligado por la Ley 11/2023: la microempresa del apartado anterior. Mezclar los dos calendarios es el origen del mito.
 
-La vara de medir es la **WCAG 2.1, nivel AA**, a través de la norma europea UNE-EN 301 549 que la ley toma como referencia técnica. Un matiz que conviene fijar, porque también lo verás mal contado: el listón legal **hoy es la 2.1, no la 2.2**. Hay quien ya te exige la 2.2 como si fuera obligatoria; no lo es todavía, aunque [adelantarse tenga sentido por otros motivos](/blog/wcag-2-2-merece-la-pena-adelantarse).
+## Qué tiene que cumplir un ecommerce accesible, en concreto
+
+La vara de medir es la **WCAG 2.1, nivel AA**, a través de la norma europea UNE-EN 301 549 que la ley toma como referencia técnica. Un matiz que conviene fijar, porque también lo verás mal contado: el listón legal **hoy es la 2.1, no la 2.2**. La versión nueva de la norma (EN 301 549 V4.1.1, publicada en septiembre de 2026) ya incorpora la WCAG 2.2, pero no cuenta como referencia legal hasta que el Diario Oficial de la UE la cite, y en diciembre de 2026 sigue sin citarla. Mientras tanto, [adelantarse tiene sentido por otros motivos](/blog/wcag-2-2-merece-la-pena-adelantarse), pero no es obligatorio.
 
 En cristiano, y bajando al terreno de una tienda, esto es lo que más se incumple:
 
 - **El checkout.** El proceso de pago tiene que poder completarse entero con el teclado y con un lector de pantalla. Cada campo, etiquetado. Cada error, anunciado y explicado. Es la parte más crítica y, casualmente, la que más falla.
 
-- **Los formularios.** Registro, login, contacto, dirección de envío. Si la única pista de qué va en cada campo es el texto gris del `placeholder`, lo estás haciendo mal: en cuanto el usuario escribe, ese texto desaparece y ya no sabe qué pedía cada casilla.
+- **Los formularios.** Registro, login, contacto, dirección de envío. Si la única pista de qué va en cada campo es el texto gris del `placeholder`, lo estás haciendo mal: en cuanto el usuario escribe, ese texto desaparece y ya no sabe qué pedía cada casilla. Lo explico en [cómo se hace un formulario accesible](/blog/formulario-accesible).
 
-- **Los filtros y el buscador.** Filtrar por talla, color o precio tiene que funcionar sin ratón. Muchos configuradores y filtros de tienda son inservibles con teclado.
+- **Los filtros y el buscador.** Filtrar por talla, color o precio tiene que funcionar sin ratón. Muchos configuradores y filtros de tienda son inservibles con teclado, y la [navegación por teclado](/blog/navegacion-por-teclado-accesible) es lo primero que se comprueba.
 
 - **El "botón que no es botón".** El clásico del sector. Te pongo el caso que veo constantemente: el botón "Añadir al carrito" se ve perfecto —fondo de color, texto blanco, contrastado— pero por dentro es un `<div>` con un `onclick`, no un botón de verdad. Para tu ratón funciona. Para un lector de pantalla, ese elemento no existe como botón, y quien navega con teclado no llega a él. Es decir: el usuario no puede comprar.
 
 - **Las imágenes de producto.** Cada foto necesita [un texto alternativo](/blog/texto-alternativo-imagenes) que describa lo que muestra. Una galería preciosa sin `alt` es, para quien usa lector de pantalla, una sucesión de "imagen, imagen, imagen".
 
 Si quieres el panorama completo de fallos típicos, lo tienes en [los errores de accesibilidad más comunes](/blog/errores-accesibilidad-web-mas-comunes). Pero si solo vas a mirar una cosa, mira el checkout.
+
+## Lo que casi ninguna tienda tiene: decirlo por escrito
+
+Ser accesible no basta. La ley también te pide contarlo. El artículo 13.2 obliga a incluir en las condiciones generales de tu tienda, o en un documento equivalente, la información sobre cómo cumple el servicio los requisitos de accesibilidad. Como mínimo:
+
+- Una descripción general del servicio, en formatos accesibles.
+- Las explicaciones necesarias para entender cómo funciona.
+- Una descripción de cómo la prestación del servicio y su seguimiento garantizan que cumple los requisitos.
+
+Esa información tiene que estar al día mientras la tienda esté en funcionamiento (art. 13.4). No es la «declaración de accesibilidad» de las webs públicas, aunque se le parece: en [a quién obliga cada documento](/blog/declaracion-accesibilidad-obligatoria) está la diferencia. Y no es un texto que se copia de otra tienda. Tiene que describir la tuya, y eso exige haber revisado antes el proceso de compra.
+
+El artículo 13.5 añade una obligación que se olvida: tener procedimientos para que la tienda siga cumpliendo. Cumplir el día del lanzamiento y romperlo con el siguiente cambio de tema no cuenta.
+
+## Cómo comprobar si tu tienda online es accesible en diez minutos
+
+Es lo primero que hago cuando reviso una tienda, y no hace falta saber programar. Deja el ratón a un lado y compra un producto en tu propia tienda:
+
+1. **Llega al producto solo con el tabulador.** Pulsa Tab desde la portada. ¿Ves en todo momento dónde estás? Si el foco se pierde, quien navega con teclado se pierde con él.
+2. **Elige talla o color y añade al carrito** con Intro o con la barra espaciadora. Si no puedes, has encontrado el botón que no es botón.
+3. **Rellena mal el pago a propósito.** Deja el email sin arroba. ¿El error dice qué campo falla y cómo arreglarlo, o solo aparece un borde rojo?
+4. **Amplía la página al 200 %.** ¿Se sigue leyendo y se puede pagar, o hay que desplazarse de lado para encontrar el botón?
+5. **Activa el lector de pantalla del móvil** (VoiceOver en iPhone, TalkBack en Android) y toca el botón de compra. Debería decir algo como «Añadir al carrito, botón». Si dice «botón» a secas, o nada, ahí tienes otro fallo.
+
+Si te atascas en cualquiera de los cinco pasos, un cliente también. Esto no sustituye a una revisión completa, pero en diez minutos te dice si el problema es de detalle o de fondo.
 
 ## Lo que NO te salva (aunque te lo vendan)
 
@@ -60,9 +88,11 @@ La accesibilidad no es una casilla que activas. Es el resultado de cómo está c
 
 ## Qué te juegas de verdad
 
-Vamos con las cifras, porque también circulan exageradas. Habrás visto titulares de "multas de hasta un millón de euros". Ese millón es el tope teórico del sistema sancionador completo, reservado a las infracciones muy graves y reincidentes. No es lo que le cae a una tienda media por tener el checkout inaccesible.
+Vamos con las cifras, porque también circulan exageradas. Habrás visto titulares de "multas de hasta un millón de euros". Ese millón es el tope teórico del sistema sancionador completo, reservado a las infracciones muy graves. No es lo que le cae a una tienda media por tener el checkout inaccesible.
 
-Para un ecommerce, el incumplimiento de los requisitos de accesibilidad es, de partida, una infracción **grave**, con sanciones de hasta **90.000 euros**. Lo desgloso tramo a tramo, con los artículos del BOE, en [sanciones de la Ley 11/2023](/blog/sanciones-ley-11-2023). Suficiente para que duela, sin necesidad de inflar la cifra.
+Para un ecommerce, el incumplimiento de los requisitos de accesibilidad es, de partida, una infracción **grave**: de 30.001 a **90.000 euros**. Lo desgloso tramo a tramo, con los artículos del BOE, en [sanciones de la Ley 11/2023](/blog/sanciones-ley-11-2023). Suficiente para que duela, sin necesidad de inflar la cifra.
+
+Y hay una consecuencia que casi nadie menciona. Con una infracción grave, la norma prevé además proponer que no puedas concurrir a subvenciones ni a otras ayudas oficiales de tu sector de actividad durante un máximo de un año ([RDL 1/2013](https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632), art. 85.1). Para una tienda que cuenta con ayudas a la digitalización, eso puede pesar más que la multa.
 
 Y hay un riesgo que no aparece en ningún régimen sancionador pero que llega antes que la multa: **el cliente que te exige cumplir**. Cada vez más empresas grandes y administraciones piden a sus proveedores prueba de accesibilidad antes de firmar. Si vendes B2B o aspiras a contratos con cierto tamaño, el día que te pidan esa prueba y no la tengas, el problema deja de ser hipotético. Es un pedido que se cae.
 
@@ -73,10 +103,12 @@ Para que no te la cuelen, este es el resumen de las medias verdades que más cir
 | Lo que te cuentan | Lo que dice la ley |
 |---|---|
 | "Tienes hasta 2030 para adaptar la web" | Tu tienda cumple **desde el 28 de junio de 2025**; la prórroga es para hardware y contratos, no para webs |
-| "Hay que cumplir la WCAG 2.2" | El listón legal hoy es la **WCAG 2.1 AA**; la 2.2 aún no obliga |
+| "Hay que cumplir la WCAG 2.2" | El listón legal hoy es la **WCAG 2.1 AA**; la 2.2 no obliga hasta que el Diario Oficial de la UE cite la norma nueva |
 | "Con el plugin de accesibilidad ya cumples" | El overlay no te hace accesible ni te cubre legalmente |
 | "Mi plataforma ya es accesible" | La plataforma son los cimientos; tu tema, apps y contenido pueden romperla |
-| "Las multas llegan al millón de euros" | Para un ecommerce, la infracción grave llega hasta **90.000 €** |
+| "Las multas llegan al millón de euros" | Para un ecommerce, la infracción grave va de 30.001 a **90.000 €** |
+| "Soy una tienda pequeña, no me afecta" | Solo si eres **microempresa**: menos de 10 personas y 2 millones de facturación o de balance. Y el RD 193/2023 te alcanza en 2029 o 2030 |
+| "Con que la web funcione, ya cumplo" | Además hay que explicar por escrito cómo cumple, en las condiciones generales (art. 13.2) |
 
 Ninguna de esas frases es del todo inventada. El problema es que todas se quedan a medias, y a medias tranquilizan en la dirección equivocada.
 
@@ -84,9 +116,10 @@ Ninguna de esas frases es del todo inventada. El problema es que todas se quedan
 
 No hace falta el drama de "rehacer la tienda entera". Hace falta orden:
 
-1. **Saber dónde estás.** Una auditoría real, con pruebas manuales de teclado y lector de pantalla, no solo el informe automático que detecta una parte. Sin esto, arreglas a ciegas.
+1. **Saber dónde estás.** Con pruebas manuales de teclado y lector de pantalla, no solo con el informe automático, que detecta una parte. Sin esto, arreglas a ciegas.
 2. **Arreglar primero el checkout y los formularios.** Es donde se cae el dinero y donde más usuarios se quedan fuera. Prioriza el embudo de compra antes que la página "Sobre nosotros".
 3. **Que no se vuelva a romper.** Cada cambio de tema, cada app nueva, cada subida de productos puede reintroducir barreras. La accesibilidad se mantiene, no se termina.
+4. **Dejarlo por escrito.** La información de accesibilidad de tus condiciones generales sale de los tres pasos anteriores, no al revés.
 
 Empezar por el checkout no es solo cumplimiento: es la parte de la tienda que, si funciona para todos, convierte para todos.
 

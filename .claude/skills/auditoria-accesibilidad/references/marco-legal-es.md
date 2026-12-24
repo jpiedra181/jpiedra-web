@@ -409,6 +409,122 @@ en `_linkedin/post-tenemos-hasta-2030.md` («Defensa»).
 
 `[Fuente: texto consolidado BOE-A-2023-7417 arts. 2, 3, 4, 5, 14, 15 y DF 6ª; RDL 1/2013 art. 2.m; Ley 56/2007 art. 2.2 · VERIFICADO 2026-09-02, ampliado 2026-09-05]`
 
+## 5 bis. RD 707/2026 — condiciones básicas de accesibilidad cognitiva
+
+Real Decreto 707/2026, de 2 de septiembre (BOE-A-2026-18509, BOE núm. 218 de
+03-09-2026). Aprueba el Reglamento de las condiciones básicas de accesibilidad
+cognitiva, por mandato de la Ley 6/2022. **En vigor el 2 de enero de 2027**
+(DF 8ª). No tiene disposiciones transitorias.
+
+- **Objeto y ámbito, arts. 1 y 2**: condiciones básicas de accesibilidad
+  cognitiva, «su exigencia y aplicación», en todo el territorio español y en
+  los ámbitos del art. 5 del RDL 1/2013; sin perjuicio del resto del
+  ordenamiento. Título competencial: art. 149.1.1ª, 5ª y 6ª CE (DF 6ª).
+- **Definiciones, art. 3**: dificultades cognitivas (3.e: derivadas de
+  discapacidad, salud, edad, factores socioeconómicos como la pobreza o el
+  analfabetismo, o contextuales como el desconocimiento del idioma); lectura
+  fácil (3.i: método con pautas de redacción, diseño y validación de la
+  comprensibilidad; recomienda UNE 153101); lenguaje claro (3.j: recomienda
+  UNE-ISO 24495-1); lenguaje sencillo (3.k: frases cortas, palabras de uso
+  común, sustitución de acrónimos, apoyo en imágenes).
+- **Principios, art. 4**: los del art. 3 del RDL 1/2013 y, además, los de uso
+  derivados del diseño universal (uso equitativo, flexible, intuitivo y
+  sencillo, información perceptible, tolerancia al error, reducción del
+  esfuerzo, control de estímulos, tamaño y espacio), orientación, seguridad,
+  diversidad de necesidades, autonomía, adaptación y validación.
+- **Requisitos de la información, art. 5**: contenido de fácil comprensión, en
+  formato escrito, pictográfico, sonoro, con apoyos o mediante TIC (5.1.a); sin
+  coste adicional y sin dilación indebida (5.1.b); donde la lectura fácil o el
+  lenguaje claro no sean obligatorios, **al menos lenguaje sencillo** (5.2).
+- **Telecomunicaciones y sociedad de la información, art. 6**: las
+  Administraciones Públicas, los proveedores privados de telecomunicaciones y
+  los **prestadores de servicios de la sociedad de la información establecidos
+  en España (Ley 34/2002), incluidas las actividades publicitarias**, «deberán
+  implementar medidas suficientes» (6.1). Las medidas consisten en aplicar los
+  arts. 4 y 5 a: contenidos textuales y no textuales; documentos y formularios;
+  contenidos multimedia; y sistemas de interacción, «especialmente» el
+  consentimiento, la identificación, la autentificación, la firma y el pago, y
+  los formularios o herramientas digitales de contratación y aceptación de
+  condiciones (6.2). Si el servicio se presta por sitio web o app, debe cumplir
+  los requisitos y estándares técnicos de la normativa sectorial (6.3). Canales
+  de atención con diversidad de formatos y comunicación aumentativa y
+  alternativa (6.4). El 6.5 solo dice «se promoverá» (perfil, ayuda, facturas,
+  pasarela de pagos, contacto, reclamaciones): no es obligación.
+- **Bienes y servicios a disposición del público, art. 9**: sin perjuicio del
+  RD 193/2023 y de la Ley 11/2023. Los proveedores del capítulo III del RD
+  193/2023 (consumo, comercio minorista, financieros, sanitarios, sociales,
+  educativos, culturales, deportivos y de ocio, turísticos y de hostelería,
+  entre otros, arts. 16-28) aplican los arts. 4 y 5 y deben difundir la
+  información de sus servicios en formatos cognitivamente accesibles, habilitar
+  comunicación aumentativa y alternativa y disponer de medios o personal de
+  apoyo (9.1). Información comercial básica en lenguaje sencillo y, cuando sea
+  posible, con apoyos visuales (9.2.a); **hoja de reclamaciones en lectura
+  fácil** (9.2.b); contratación, consentimiento e instrucciones de uso en
+  lenguaje sencillo (9.3).
+- **Relaciones con las Administraciones Públicas, art. 10**: formularios,
+  solicitudes y guías de cumplimentación **en lectura fácil** (10.2.a); apoyos
+  auditivos o visuales en las guías de uso de webs y apps del sector público,
+  en las instrucciones de los procedimientos y en la cumplimentación de
+  formularios (10.2.b); opciones de comunicación cognitivamente accesibles, que
+  en el entorno digital «se podrá» implementar con chat en directo o IA
+  (10.2.c); formación del personal para la atención presencial (10.2.d);
+  **diseño cognitivamente accesible de los trámites electrónicos**, respetando
+  el RD 1112/2018 (10.2.e). El 10.3 solo dice «promoverán» (unificar la
+  interfaz de las sedes electrónicas, guías de procedimientos con buscador
+  accesible, traducción de documentos a formatos accesibles): no es
+  obligación. A petición de una persona con discapacidad intelectual
+  acreditada (33 % o más), o de quien la represente, el procedimiento sigue
+  con medidas de accesibilidad cognitiva: como mínimo, comunicaciones en
+  lenguaje sencillo, «pudiendo hacer uso de medios como la lectura fácil o el
+  lenguaje claro» (10.4.a), y acompañamiento por una persona de su elección
+  (10.4.b). Convocatorias de empleo público en lectura fácil (10.5).
+- **Empleo, art. 14**: se aplica cuando la persona trabajadora acredita un 33 %
+  o más de discapacidad y una discapacidad intelectual (14.1). La documentación
+  de la formación en prevención de riesgos y sobre protocolos de emergencia «se
+  elaborará en lenguaje claro y deberá tener una versión en lectura fácil»
+  (14.2). Es el único punto del reglamento en que el lenguaje claro es
+  obligatorio (búsqueda en el texto completo).
+- **Entidades locales**: el art. 10 habla de «las Administraciones Públicas»
+  sin distinguir nivel. El preámbulo dice que las condiciones son mínimos que
+  comunidades autónomas y corporaciones locales pueden ampliar. La DA 5ª
+  (financiación): el real decreto «no implica incremento de dotaciones» y sus
+  obligaciones se atienden «mediante la reasignación de los créditos
+  disponibles»; comunidades autónomas y entidades locales tendrán en cuenta la
+  estabilidad presupuestaria.
+- **Régimen sancionador, art. 21**: lo tipificado en el título III del RDL
+  1/2013 o en la legislación autonómica se sanciona conforme a esas normas
+  (cuantías de §4). No crea sanciones propias.
+- **Qué NO hace**: no fija criterios técnicos nuevos para webs (remite a la
+  normativa sectorial, 6.3) ni calendario escalonado para los arts. 6, 9 y 10.
+  El único plazo largo es el del art. 8.1 (transportes): en señales y avisos,
+  aplicación progresiva y «en cualquier caso, en un plazo máximo de quince
+  años». El art. 7 (espacios públicos y edificación) no fija plazos. La DA 2ª
+  (catálogo de pictogramas, tres años) y la DA 3ª (infraestructuras y medios
+  de transporte, dos años) tienen plazos propios, leídas solo en parte.
+- **Quién es «prestador de servicios de la sociedad de la información»** (Ley
+  34/2002, BOE-A-2002-13758, texto consolidado, última actualización
+  23-01-2025): servicio de la sociedad de la información es «todo servicio
+  prestado normalmente a título oneroso, a distancia, por vía electrónica y a
+  petición individual del destinatario»; comprende también los no remunerados
+  por sus destinatarios «en la medida en que constituyan una actividad
+  económica para el prestador» (anexo, a). Ejemplos del anexo: contratación de
+  bienes o servicios por vía electrónica, envío de comunicaciones comerciales,
+  suministro de información por vía telemática. Prestador: persona física o
+  jurídica que proporciona uno de esos servicios (anexo, c). Establecido en
+  España: residencia o domicilio social en territorio español, si coincide con
+  el lugar donde se centraliza la gestión (art. 2.1). El art. 10 es el de la
+  información general que el prestador debe tener accesible (base del aviso
+  legal). `[Fuente: boe.es, anexo a) y c), arts. 2.1 y 10.1, leídos el
+  2026-12-24. No cacheado]`
+- `[VERIFICAR]` Cómo convive el calendario 2029/2030 del RD 193/2023 (§5) con
+  la entrada en vigor del 02-01-2027. No afirmarlo: dar cada norma con su
+  fecha.
+
+`[Fuente: texto consolidado BOE-A-2026-18509 (sin modificaciones), arts. 1 a 6,
+8.1, 9, 10, 14.1, 14.2 y 21, DA 5ª, DF 6ª y DF 8ª, y el párrafo del preámbulo
+sobre corporaciones locales, leídos literalmente en boe.es el 2026-12-24. No
+cacheado]`
+
 ## 6. Disposición transitoria única de la Ley 11/2023 — el «mito de 2030»
 
 REGLA OPERATIVA: una web de un servicio cubierto **no tiene prórroga hasta
@@ -452,6 +568,9 @@ dos calendarios es el origen del mito.
   referencia se cite en el DOUE. **A 2026-10-08 no está citada.** Comprobar
   antes de cada auditoría (buscar «EN 301 549 V4.1.1 Official Journal») y
   anotar la fecha de la comprobación en el informe.
+  Recomprobado el 2026-12-24 con búsqueda web y un seguimiento de terceros
+  fechado el 23-12-2026 (fuentes no primarias): sigue sin citarse. El
+  calendario de ETSI apunta ahora al 22-01-2027; la Comisión no ha dado fecha.
 - **Qué se hace (desde el 8-10-2026):** una sola pasada y dos veredictos
   (`SKILL.md`, «Doble veredicto»): 2.1 AA, el legal, que va a la declaración y
   al documento de cumplimiento; y 2.2 AA + 9.7, lo que pedirá la norma.
@@ -548,3 +667,6 @@ del BOE están en ISO-8859-1; abrir con `errors='ignore'` o `latin-1`).
       autónoma no ha regulado el procedimiento (§3.1).
 - [ ] Cachear la página de la PAe sobre revisiones (§3.2) y el art. 118 de la
       Ley 9/2017 (§3.3); se leyeron en línea el 2026-12-22.
+- [ ] Cachear el RD 707/2026 (BOE-A-2026-18509) y la Ley 34/2002
+      (BOE-A-2002-13758) en `.claude/sources/`; el §5 bis se verificó
+      leyéndolos en boe.es el 2026-12-24.
