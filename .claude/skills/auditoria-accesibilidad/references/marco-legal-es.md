@@ -520,10 +520,51 @@ cognitiva, por mandato de la Ley 6/2022. **En vigor el 2 de enero de 2027**
   la entrada en vigor del 02-01-2027. No afirmarlo: dar cada norma con su
   fecha.
 
+- **Relectura del 2026-12-29** (texto literal en boe.es; única redacción:
+  «Texto inicial publicado el 03/09/2026»):
+  - El art. 3 **no define «accesibilidad cognitiva»**. La definición está en
+    el art. 2.k del RDL 1/2013 (fuente cacheada `rdl1-2013.html`): la
+    accesibilidad universal incluye la cognitiva «para permitir la fácil
+    comprensión, la comunicación e interacción a todas las personas», y se
+    hace efectiva con lectura fácil, sistemas alternativos y aumentativos de
+    comunicación, pictogramas y otros medios humanos y tecnológicos.
+  - Origen: Ley 6/2022, de 31 de marzo, de modificación del RDL 1/2013 «para
+    establecer y regular la accesibilidad cognitiva y sus condiciones de
+    exigencia y aplicación»; su DA 2ª manda al Gobierno aprobar el reglamento
+    (artículo único y preámbulo del RD 707/2026). Su referencia BOE no está
+    verificada: no enlazarla.
+  - Art. 6.1 literal: «deberán implementar medidas suficientes para la
+    garantía y disfrute plenos de la accesibilidad cognitiva». La televisión
+    se rige por la Ley 13/2022 y la Ley 11/2023.
+  - Art. 6.2.d literal: «las formas de prestación del consentimiento, procesos
+    de identificación, autentificación, firma y pago y todo tipo de
+    formularios o herramientas digitales vinculadas a la contratación, a la
+    aceptación de condiciones o a la asimilación de condiciones».
+  - Art. 9: además de 9.1 a-c, 9.2 y 9.3, el 9.4 fija obligaciones para
+    centros sanitarios y veterinarios, y el 9.5 pide a las asociaciones de
+    consumidores valorar el cumplimiento en sus informes anuales.
+  - Art. 10.2: las obligaciones rigen «con independencia del canal». La letra
+    c) obliga al «uso de opciones de comunicación cognitivamente accesibles»;
+    el chat en directo o la IA son solo una forma posible («se podrá
+    implementar»).
+  - Art. 10.5 literal: la información de las convocatorias de empleo público
+    «se comunicará a través de una versión en lectura fácil».
+  - Art. 21, segundo párrafo: las infracciones del orden social siguen
+    rigiéndose por el RDL 5/2000.
+  - «Administraciones Públicas»: el reglamento no las define. Definición
+    general: Ley 40/2015, art. 2.3 (BOE-A-2015-10566, última actualización
+    02-08-2024, leído en boe.es), que incluye «las Entidades que integran la
+    Administración Local».
+  - Cuantías: «de 30.001 a 90.000 €» es el tramo de las graves en el ámbito
+    AGE (art. 96 RDL 1/2013). El tope general de las graves es 90.000 €
+    (art. 83.3). Citar cada cifra con su artículo.
+  - WCAG 2.1 (fuente cacheada `wcag21.html`): 3.1.1, 3.3.1 y 3.3.2 son nivel
+    A; 3.1.3, 3.1.4 y 3.1.5 son nivel AAA.
+
 `[Fuente: texto consolidado BOE-A-2026-18509 (sin modificaciones), arts. 1 a 6,
 8.1, 9, 10, 14.1, 14.2 y 21, DA 5ª, DF 6ª y DF 8ª, y el párrafo del preámbulo
-sobre corporaciones locales, leídos literalmente en boe.es el 2026-12-24. No
-cacheado]`
+sobre corporaciones locales, leídos literalmente en boe.es el 2026-12-24 y
+releídos artículo por artículo el 2026-12-29. No cacheado]`
 
 ## 6. Disposición transitoria única de la Ley 11/2023 — el «mito de 2030»
 
